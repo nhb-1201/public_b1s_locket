@@ -51,6 +51,9 @@ fly-app.local.json
 ca-rotated/
 ca-new/
 
+# Photobooth source cache (ảnh gốc tải từ locketdvk — chỉ dùng để xử lý cục bộ)
+assets/photobooth/src-cache/
+
 # Root CA public certificate (không chứa private key) — được commit để gen-mobileconfig chạy được.
 certs/*.key
 certs/b1steam-root-ca.key

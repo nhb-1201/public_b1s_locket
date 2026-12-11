@@ -15,6 +15,8 @@ func TestIsOverlayOrPhotoboothFilter(t *testing.T) {
 		"sticker_trend_tic_toc",
 		"photobooth_4cut",
 		"photobooth_cute",
+		"b1spotobot_4o_001",
+		"b1spotobot_hanquoc_012",
 	}
 	no := []string{
 		"",

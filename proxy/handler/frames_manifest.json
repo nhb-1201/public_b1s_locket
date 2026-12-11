@@ -1,6 +1,6 @@
 {
  "version": "5.1.0",
- "updated": "2026-11-16",
+ "updated": "2026-12-11",
  "brand": "B1sTeam",
  "frames": [
   {
@@ -1738,6 +1738,3936 @@
    "height": 640,
    "worker_path": "",
    "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/frames/frame_royal_gold.png"
+  },
+  {
+   "id": "b1spotobot_ghepdoi_001",
+   "name": "Ghép Đôi Màu Hồng",
+   "group": "photoboot_ghepdoi",
+   "file": "B1sPotoBot_ghepdoi_001_photobooth_pair_match.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "ghepdoi"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/ghepdoi/B1sPotoBot_ghepdoi_001_photobooth_pair_match.png"
+  },
+  {
+   "id": "b1spotobot_ghepdoi_002",
+   "name": "Ghép Đôi Hoa Hồng Đỏ",
+   "group": "photoboot_ghepdoi",
+   "file": "B1sPotoBot_ghepdoi_002_photobooth_pair_match_red.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "ghepdoi"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/ghepdoi/B1sPotoBot_ghepdoi_002_photobooth_pair_match_red.png"
+  },
+  {
+   "id": "b1spotobot_ghepdoi_003",
+   "name": "Ghép Đôi Tím Mộng Mơ",
+   "group": "photoboot_ghepdoi",
+   "file": "B1sPotoBot_ghepdoi_003_photobooth_pair_match_purple.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "ghepdoi"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/ghepdoi/B1sPotoBot_ghepdoi_003_photobooth_pair_match_purple.png"
+  },
+  {
+   "id": "b1spotobot_ghepdoi_004",
+   "name": "Ghép Đôi Vũ Trụ Xanh",
+   "group": "photoboot_ghepdoi",
+   "file": "B1sPotoBot_ghepdoi_004_photobooth_pair_match_blue.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "ghepdoi"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/ghepdoi/B1sPotoBot_ghepdoi_004_photobooth_pair_match_blue.png"
+  },
+  {
+   "id": "b1spotobot_ghepdoi_005",
+   "name": "Ghép Đôi Gấu Mật Ong",
+   "group": "photoboot_ghepdoi",
+   "file": "B1sPotoBot_ghepdoi_005_photobooth_pair_match_yellow.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "ghepdoi"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/ghepdoi/B1sPotoBot_ghepdoi_005_photobooth_pair_match_yellow.png"
+  },
+  {
+   "id": "b1spotobot_ghepdoi_006",
+   "name": "Ghép Đôi Thỏ Hồng",
+   "group": "photoboot_ghepdoi",
+   "file": "B1sPotoBot_ghepdoi_006_photobooth_pair_match_pink.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "ghepdoi"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/ghepdoi/B1sPotoBot_ghepdoi_006_photobooth_pair_match_pink.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_001",
+   "name": "Photobooth 4 Ô (Life 4 Cuts)",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_001_photobooth_4cut.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_001_photobooth_4cut.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_002",
+   "name": "Khung Kỷ Niệm Polaroid Lidi",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_002_photobooth_lidi_memories.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_002_photobooth_lidi_memories.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_003",
+   "name": "Polaroid Cổ Điển Lidi",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_003_photobooth_lidi_polaroid.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_003_photobooth_lidi_polaroid.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_004",
+   "name": "Phong Cách Y2K Lidi",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_004_photobooth_lidi_y2k.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_004_photobooth_lidi_y2k.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_005",
+   "name": "Dải Phim Đôi Lidi",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_005_photobooth_lidi_filmstrip.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_005_photobooth_lidi_filmstrip.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_006",
+   "name": "Khung Ngang Đôi Lidi",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_006_photobooth_lidi_duet.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_006_photobooth_lidi_duet.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_007",
+   "name": "Ô Caro Trắng Đen Lidi",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_007_photobooth_lidi_checker.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_007_photobooth_lidi_checker.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_008",
+   "name": "Khung 4 Ô Tối Giản Lidi",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_008_photobooth_lidi_grid4.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_008_photobooth_lidi_grid4.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_009",
+   "name": "Bảng Màu Locket 4 Ô",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_009_photobooth_locket_palette.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_009_photobooth_locket_palette.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_010",
+   "name": "Lưới Ảnh Locket 4 Ô",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_010_photobooth_locket_photo_grid.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_010_photobooth_locket_photo_grid.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_011",
+   "name": "Denim Xanh Đại Dương",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_011_photobooth_denim_b_n_trong_su_t.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_011_photobooth_denim_b_n_trong_su_t.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_012",
+   "name": "Hồng Pastel Ngọt Ngào",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_012_photobooth_pastel_pink.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_012_photobooth_pastel_pink.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_013",
+   "name": "Dải Phim Đôi 2 Ảnh",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_013_photobooth_dual_film.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_013_photobooth_dual_film.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_014",
+   "name": "Khung Đôi Tinh Tế 2 Ảnh",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_014_photobooth_elegant_strip.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_014_photobooth_elegant_strip.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_015",
+   "name": "Ánh Sao Bạc Lấp Lánh",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_015_photobooth_silver_stars.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_015_photobooth_silver_stars.png"
+  },
+  {
+   "id": "b1spotobot_hanquoc_016",
+   "name": "Hiện Đại Tối Giản",
+   "group": "photoboot_hanquoc",
+   "file": "B1sPotoBot_hanquoc_016_photobooth_modern_minimal.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "hanquoc"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/hanquoc/B1sPotoBot_hanquoc_016_photobooth_modern_minimal.png"
+  },
+  {
+   "id": "b1spotobot_cute_001",
+   "name": "Cinnamoroll Trắng Xanh",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_001_photobooth_cute_cinnamoroll.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1024,
+   "height": 1024,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_001_photobooth_cute_cinnamoroll.png"
+  },
+  {
+   "id": "b1spotobot_cute_002",
+   "name": "My Melody Nơ Hồng",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_002_photobooth_cute_mymelody.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1024,
+   "height": 1024,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_002_photobooth_cute_mymelody.png"
+  },
+  {
+   "id": "b1spotobot_cute_003",
+   "name": "Sweet Photobooth Nơ Hồng",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_003_photobooth_cute.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_003_photobooth_cute.png"
+  },
+  {
+   "id": "b1spotobot_cute_004",
+   "name": "Photobooth Trái Tim Y2K",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_004_photoboot.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_004_photoboot.png"
+  },
+  {
+   "id": "b1spotobot_cute_005",
+   "name": "Khung Bình Luận Locket",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_005_cmt_locket.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_005_cmt_locket.png"
+  },
+  {
+   "id": "b1spotobot_cute_006",
+   "name": "Trend Bình Luận Minh Tuệ",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_006_sticker_b_nh_lu_n_minh_tu.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_006_sticker_b_nh_lu_n_minh_tu.png"
+  },
+  {
+   "id": "b1spotobot_cute_007",
+   "name": "Khung Lốp Xe Tình Yêu",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_007_lop_xe.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 722,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_007_lop_xe.png"
+  },
+  {
+   "id": "b1spotobot_cute_008",
+   "name": "Hello Kitty Hoài Niệm",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_008_khung_nh_hello_kitty_pastel_retro.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_008_khung_nh_hello_kitty_pastel_retro.png"
+  },
+  {
+   "id": "b1spotobot_cute_009",
+   "name": "Khủng Long Vàng Dễ Thương",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_009_khung_photobooth_kh_ng_long_v_ng.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_009_khung_photobooth_kh_ng_long_v_ng.png"
+  },
+  {
+   "id": "b1spotobot_cute_010",
+   "name": "Gia Đình Nhà Cá",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_010_khung_gia_dinh_nha_ca.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_010_khung_gia_dinh_nha_ca.png"
+  },
+  {
+   "id": "b1spotobot_cute_011",
+   "name": "Cún Con Tiệm Bánh",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_011_khung_photobooth_c_n_con_ti_m_b_nh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_011_khung_photobooth_c_n_con_ti_m_b_nh.png"
+  },
+  {
+   "id": "b1spotobot_cute_012",
+   "name": "Gấu Bông Ngọt Ngào",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_012_khung_nh_g_u_pastel_ng_t_ng_o.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_012_khung_nh_g_u_pastel_ng_t_ng_o.png"
+  },
+  {
+   "id": "b1spotobot_cute_013",
+   "name": "Locket Tự Hào Việt Nam",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_013_khung_v_ng_b_n_n_t_ch_p_tr_n.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1024,
+   "height": 1024,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_013_khung_v_ng_b_n_n_t_ch_p_tr_n.png"
+  },
+  {
+   "id": "b1spotobot_cute_014",
+   "name": "Hello Kitty Ngọt Ngào",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_014_khung_hello_kitty_pastel_ng_t_ng_o.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_014_khung_hello_kitty_pastel_ng_t_ng_o.png"
+  },
+  {
+   "id": "b1spotobot_cute_015",
+   "name": "Khung Hello Kitty Hồng",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_015_khung_hello_kitty_h_ng_pastel.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_015_khung_hello_kitty_h_ng_pastel.png"
+  },
+  {
+   "id": "b1spotobot_cute_016",
+   "name": "Shin Chan Bút Chì",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_016_khung_nh_shin_chan_vi_n_m_nh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_016_khung_nh_shin_chan_vi_n_m_nh.png"
+  },
+  {
+   "id": "b1spotobot_cute_017",
+   "name": "Đỏ Anh Đào Kitty & Sao",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_017_khung_anh_o_kitty_v_sao.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_017_khung_anh_o_kitty_v_sao.png"
+  },
+  {
+   "id": "b1spotobot_cute_018",
+   "name": "Sinh Nhật Hello Kitty Hoài Cổ",
+   "group": "photoboot_cute",
+   "file": "B1sPotoBot_cute_018_sinh_nh_t_hello_kitty_ho_i_c.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "cute"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/cute/B1sPotoBot_cute_018_sinh_nh_t_hello_kitty_ho_i_c.png"
+  },
+  {
+   "id": "b1spotobot_pastel_001",
+   "name": "Chấm Bi Pastel Lidi",
+   "group": "photoboot_pastel",
+   "file": "B1sPotoBot_pastel_001_photobooth_lidi_polkadot.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "pastel"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/pastel/B1sPotoBot_pastel_001_photobooth_lidi_polkadot.png"
+  },
+  {
+   "id": "b1spotobot_pastel_002",
+   "name": "Hoa Xinh Pastel Viền Xanh",
+   "group": "photoboot_pastel",
+   "file": "B1sPotoBot_pastel_002_khung_nh_hoa_pastel_vi_n_xanh_m_nh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "pastel"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/pastel/B1sPotoBot_pastel_002_khung_nh_hoa_pastel_vi_n_xanh_m_nh.png"
+  },
+  {
+   "id": "b1spotobot_pastel_003",
+   "name": "Mạng Nhện Đỏ Bạc",
+   "group": "photoboot_pastel",
+   "file": "B1sPotoBot_pastel_003_khung_nh_vu_ng_m_ng_nh_n_b_c.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "pastel"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/pastel/B1sPotoBot_pastel_003_khung_nh_vu_ng_m_ng_nh_n_b_c.png"
+  },
+  {
+   "id": "b1spotobot_pastel_004",
+   "name": "Không Gian Xanh Pastel",
+   "group": "photoboot_pastel",
+   "file": "B1sPotoBot_pastel_004_khung_kh_ng_gian_xanh_pastel.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "pastel"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/pastel/B1sPotoBot_pastel_004_khung_kh_ng_gian_xanh_pastel.png"
+  },
+  {
+   "id": "b1spotobot_pastel_005",
+   "name": "Ngôi Sao Hồng Pastel",
+   "group": "photoboot_pastel",
+   "file": "B1sPotoBot_pastel_005_khung_vu_ng_ng_i_sao_h_ng_pastel.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "pastel"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/pastel/B1sPotoBot_pastel_005_khung_vu_ng_ng_i_sao_h_ng_pastel.png"
+  },
+  {
+   "id": "b1spotobot_pastel_006",
+   "name": "Hải Cẩu Dangiu",
+   "group": "photoboot_pastel",
+   "file": "B1sPotoBot_pastel_006_khung_nh_pastel_vi_n_s_h_i_c_u.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "pastel"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/pastel/B1sPotoBot_pastel_006_khung_nh_pastel_vi_n_s_h_i_c_u.png"
+  },
+  {
+   "id": "b1spotobot_pastel_007",
+   "name": "Xanh Vẽ Tay Sao Vàng",
+   "group": "photoboot_pastel",
+   "file": "B1sPotoBot_pastel_007_khung_xanh_v_tay_sao_v_ng.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "pastel"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/pastel/B1sPotoBot_pastel_007_khung_xanh_v_tay_sao_v_ng.png"
+  },
+  {
+   "id": "b1spotobot_pastel_008",
+   "name": "Khung Ảnh Nơ Viền Ren",
+   "group": "photoboot_pastel",
+   "file": "B1sPotoBot_pastel_008_khung_nh_n_pastel_vi_n_ren.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "pastel"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/pastel/B1sPotoBot_pastel_008_khung_nh_n_pastel_vi_n_ren.png"
+  },
+  {
+   "id": "b1spotobot_codien_001",
+   "name": "Ngày Chung Đôi Wedding",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_001_photobooth_wedding_forever.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1024,
+   "height": 1024,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_001_photobooth_wedding_forever.png"
+  },
+  {
+   "id": "b1spotobot_codien_002",
+   "name": "Nhật Báo Retro Lidi",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_002_photobooth_lidi_newspaper.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_002_photobooth_lidi_newspaper.png"
+  },
+  {
+   "id": "b1spotobot_codien_003",
+   "name": "Khung Cổ Điển Viền Đậm Lidi",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_003_photobooth_lidi_classic.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 948,
+   "height": 948,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_003_photobooth_lidi_classic.png"
+  },
+  {
+   "id": "b1spotobot_codien_004",
+   "name": "Sổ Tay Du Lịch Cổ Điển",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_004_scrapbook_du_l_ch_vintage_b_n_nh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_004_scrapbook_du_l_ch_vintage_b_n_nh.png"
+  },
+  {
+   "id": "b1spotobot_codien_005",
+   "name": "Hoàng Kim Sang Trọng",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_005_photobooth_golden_royal.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_005_photobooth_golden_royal.png"
+  },
+  {
+   "id": "b1spotobot_codien_006",
+   "name": "Pha Lê Tím Lung Linh",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_006_photobooth_violet_amethyst.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_006_photobooth_violet_amethyst.png"
+  },
+  {
+   "id": "b1spotobot_codien_007",
+   "name": "Du Ngoạn Cổ Điển",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_007_photobooth_vintage_travel.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_007_photobooth_vintage_travel.png"
+  },
+  {
+   "id": "b1spotobot_codien_008",
+   "name": "Báo Cũ Retro Vintage",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_008_photobooth_retro_newsprint.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_008_photobooth_retro_newsprint.png"
+  },
+  {
+   "id": "b1spotobot_codien_009",
+   "name": "Chấm Bi Nâu Vintage",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_009_photobooth_brown_polka.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_009_photobooth_brown_polka.png"
+  },
+  {
+   "id": "b1spotobot_codien_010",
+   "name": "Shinchan Bút Chì 4 Ô",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_010_photobooth_crayon_shinchan.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_010_photobooth_crayon_shinchan.png"
+  },
+  {
+   "id": "b1spotobot_codien_011",
+   "name": "Hello Kitty Nơ Hồng 4 Ô",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_011_photobooth_hello_kitty_pink.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_011_photobooth_hello_kitty_pink.png"
+  },
+  {
+   "id": "b1spotobot_codien_012",
+   "name": "Photobooth J97 Đom Đóm",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_012_photobooth_j97_fandom.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_012_photobooth_j97_fandom.png"
+  },
+  {
+   "id": "b1spotobot_codien_013",
+   "name": "Giáng Sinh Rực Rỡ 4 Ô",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_013_photobooth_christmas_vintage.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_013_photobooth_christmas_vintage.png"
+  },
+  {
+   "id": "b1spotobot_codien_014",
+   "name": "My Melody & Bạn Bè 4 Ô",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_014_photobooth_mymelody_pastel_friends.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_014_photobooth_mymelody_pastel_friends.png"
+  },
+  {
+   "id": "b1spotobot_codien_015",
+   "name": "Free Fire Huyền Thoại 4 Ô",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_015_photobooth_free_fire.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_015_photobooth_free_fire.png"
+  },
+  {
+   "id": "b1spotobot_codien_016",
+   "name": "Xuân 2027 Năm Mùi 4 Ô",
+   "group": "photoboot_codien",
+   "file": "B1sPotoBot_codien_016_photobooth_nam_mui_2027.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "codien"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/codien/B1sPotoBot_codien_016_photobooth_nam_mui_2027.png"
+  },
+  {
+   "id": "b1spotobot_giangsinh_001",
+   "name": "Giáng Sinh Vòng Nguyệt Quế",
+   "group": "photoboot_giangsinh",
+   "file": "B1sPotoBot_giangsinh_001_photobooth_xmas_wreath.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "giangsinh"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/giangsinh/B1sPotoBot_giangsinh_001_photobooth_xmas_wreath.png"
+  },
+  {
+   "id": "b1spotobot_giangsinh_002",
+   "name": "Giáng Sinh Merry Christmas",
+   "group": "photoboot_giangsinh",
+   "file": "B1sPotoBot_giangsinh_002_khung_giang_sinh_merry_christmas.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "giangsinh"
+   ],
+   "width": 500,
+   "height": 500,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/giangsinh/B1sPotoBot_giangsinh_002_khung_giang_sinh_merry_christmas.png"
+  },
+  {
+   "id": "b1spotobot_giangsinh_003",
+   "name": "Bánh Gừng & Kẹo Noel",
+   "group": "photoboot_giangsinh",
+   "file": "B1sPotoBot_giangsinh_003_photobooth_gingerbread_candy.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "giangsinh"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/giangsinh/B1sPotoBot_giangsinh_003_photobooth_gingerbread_candy.png"
+  },
+  {
+   "id": "b1spotobot_giangsinh_004",
+   "name": "Người Tuyết & Giáng Sinh",
+   "group": "photoboot_giangsinh",
+   "file": "B1sPotoBot_giangsinh_004_photobooth_snowman_xmas.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "giangsinh"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/giangsinh/B1sPotoBot_giangsinh_004_photobooth_snowman_xmas.png"
+  },
+  {
+   "id": "b1spotobot_giangsinh_005",
+   "name": "Mùa Đông Băng Giá",
+   "group": "photoboot_giangsinh",
+   "file": "B1sPotoBot_giangsinh_005_photobooth_frozen_winter.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "giangsinh"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/giangsinh/B1sPotoBot_giangsinh_005_photobooth_frozen_winter.png"
+  },
+  {
+   "id": "b1spotobot_trend_001",
+   "name": "Bình Luận Ảnh Dìm",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_001_cmt_anhdim.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_001_cmt_anhdim.png"
+  },
+  {
+   "id": "b1spotobot_trend_002",
+   "name": "Bình Luận Minh Tuệ",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_002_cmt_binh_luan_minh_tue.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_002_cmt_binh_luan_minh_tue.png"
+  },
+  {
+   "id": "b1spotobot_trend_003",
+   "name": "Chỉ Cần Một Vết Xước",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_003_cmt_chi_can_mot_vet_xuoc.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_003_cmt_chi_can_mot_vet_xuoc.png"
+  },
+  {
+   "id": "b1spotobot_trend_004",
+   "name": "Chưa Nở",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_004_cmt_chuano.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_004_cmt_chuano.png"
+  },
+  {
+   "id": "b1spotobot_trend_005",
+   "name": "Đi Chụp Ảnh",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_005_cmt_dichup.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_005_cmt_dichup.png"
+  },
+  {
+   "id": "b1spotobot_trend_006",
+   "name": "Đùa Nữa Mà",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_006_cmt_duanma.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_006_cmt_duanma.png"
+  },
+  {
+   "id": "b1spotobot_trend_007",
+   "name": "Bật Flash",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_007_cmt_flash.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_007_cmt_flash.png"
+  },
+  {
+   "id": "b1spotobot_trend_008",
+   "name": "Phải Luôn Tử Tế",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_008_cmt_phai_luon_tu_te.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_008_cmt_phai_luon_tu_te.png"
+  },
+  {
+   "id": "b1spotobot_trend_009",
+   "name": "Lên Post Ngay",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_009_cmt_posst.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_009_cmt_posst.png"
+  },
+  {
+   "id": "b1spotobot_trend_010",
+   "name": "SIUUU Ronaldo",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_010_cmt_siuu.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_010_cmt_siuu.png"
+  },
+  {
+   "id": "b1spotobot_trend_011",
+   "name": "Bình Luận Sơn Tùng",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_011_cmt_sontung.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_011_cmt_sontung.png"
+  },
+  {
+   "id": "b1spotobot_trend_012",
+   "name": "Bình Luận Xinh Quá",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_012_cmt_xinh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_012_cmt_xinh.png"
+  },
+  {
+   "id": "b1spotobot_trend_013",
+   "name": "Poster Chị Chị Em Em 3",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_013_pb_khung1_chi_chi_em_em_3.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_013_pb_khung1_chi_chi_em_em_3.png"
+  },
+  {
+   "id": "b1spotobot_trend_014",
+   "name": "Bảng Tin Khẩn",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_014_trend_bang_tin_khan.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_014_trend_bang_tin_khan.png"
+  },
+  {
+   "id": "b1spotobot_trend_015",
+   "name": "Bình Luận Được Ghim",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_015_trend_binh_luan_duoc_ghim.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_015_trend_binh_luan_duoc_ghim.png"
+  },
+  {
+   "id": "b1spotobot_trend_016",
+   "name": "Camera An Ninh",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_016_trend_camera_an_ninh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_016_trend_camera_an_ninh.png"
+  },
+  {
+   "id": "b1spotobot_trend_017",
+   "name": "Chat Nhóm Leak",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_017_trend_chat_nhom_leak.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_017_trend_chat_nhom_leak.png"
+  },
+  {
+   "id": "b1spotobot_trend_018",
+   "name": "Giáo Viên Chấm Bài",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_018_trend_giao_vien_cham_bai.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_018_trend_giao_vien_cham_bai.png"
+  },
+  {
+   "id": "b1spotobot_trend_019",
+   "name": "Hóa Đơn Đi Chơi",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_019_trend_hoa_don_di_choi.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_019_trend_hoa_don_di_choi.png"
+  },
+  {
+   "id": "b1spotobot_trend_020",
+   "name": "Nhiệm Vụ Hôm Nay",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_020_trend_nhiem_vu_hom_nay_la.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_020_trend_nhiem_vu_hom_nay_la.png"
+  },
+  {
+   "id": "b1spotobot_trend_021",
+   "name": "Thông Báo Ngân Hàng",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_021_trend_thong_bao_ngan_hang.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_021_trend_thong_bao_ngan_hang.png"
+  },
+  {
+   "id": "b1spotobot_trend_022",
+   "name": "Vé Giữ Xe",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_022_trend_ve_giu_xe.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_022_trend_ve_giu_xe.png"
+  },
+  {
+   "id": "b1spotobot_trend_023",
+   "name": "Vở Học Sinh",
+   "group": "photoboot_trend",
+   "file": "B1sPotoBot_trend_023_trend_vo_hoc_sinh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "trend"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_023_trend_vo_hoc_sinh.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_001",
+   "name": "Hiệu Ứng Ấm Áp",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_001_photo_effect_am_ap.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_001_photo_effect_am_ap.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_002",
+   "name": "Hiệu Ứng Ấm Mật Ong",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_002_photo_effect_am_mat_ong.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_002_photo_effect_am_mat_ong.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_003",
+   "name": "Hiệu Ứng Blue Hour",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_003_photo_effect_blue_hour.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_003_photo_effect_blue_hour.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_004",
+   "name": "Hiệu Ứng Cổ Điển",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_004_photo_effect_co_dien.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_004_photo_effect_co_dien.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_005",
+   "name": "Hiệu Ứng Đêm Xanh",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_005_photo_effect_dem_xanh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_005_photo_effect_dem_xanh.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_006",
+   "name": "Hiệu Ứng Film",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_006_photo_effect_film.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_006_photo_effect_film.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_007",
+   "name": "Hiệu Ứng Film Nâu",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_007_photo_effect_film_nau.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_007_photo_effect_film_nau.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_008",
+   "name": "Hiệu Ứng Hồng Sữa",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_008_photo_effect_hong_milk.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_008_photo_effect_hong_milk.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_009",
+   "name": "Hiệu Ứng Lộ Sáng Film",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_009_photo_effect_lo_sang_film.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_009_photo_effect_lo_sang_film.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_010",
+   "name": "Hiệu Ứng Mát Lạnh",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_010_photo_effect_mat_lanh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_010_photo_effect_mat_lanh.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_011",
+   "name": "Hiệu Ứng Matcha",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_011_photo_effect_matcha.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_011_photo_effect_matcha.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_012",
+   "name": "Hiệu Ứng Matte",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_012_photo_effect_matte.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_012_photo_effect_matte.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_013",
+   "name": "Hiệu Ứng Phai Nhạt",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_013_photo_effect_nhat.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_013_photo_effect_nhat.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_014",
+   "name": "Hiệu Ứng Pastel",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_014_photo_effect_pastel.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_014_photo_effect_pastel.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_015",
+   "name": "Hiệu Ứng Teal & Cam",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_015_photo_effect_teal_va_cam.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_015_photo_effect_teal_va_cam.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_016",
+   "name": "Hiệu Ứng Tím Y2K",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_016_photo_effect_tim_y2k.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_016_photo_effect_tim_y2k.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_017",
+   "name": "Hiệu Ứng Trắng Đen",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_017_photo_effect_trang_den.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_017_photo_effect_trang_den.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_018",
+   "name": "Hiệu Ứng Tương Phản",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_018_photo_effect_tuong_phan.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_018_photo_effect_tuong_phan.png"
+  },
+  {
+   "id": "b1spotobot_mauanh_019",
+   "name": "Hiệu Ứng Xanh Film",
+   "group": "photoboot_mauanh",
+   "file": "B1sPotoBot_mauanh_019_photo_effect_xanh_film.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "mauanh"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/mauanh/B1sPotoBot_mauanh_019_photo_effect_xanh_film.png"
+  },
+  {
+   "id": "b1spotobot_1o_001",
+   "name": "99% Cơ Thể Là Ngại",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_001_pb_khung1_99_phan_tram_co_the_la_ngai.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_001_pb_khung1_99_phan_tram_co_the_la_ngai.png"
+  },
+  {
+   "id": "b1spotobot_1o_002",
+   "name": "Hello Kitty & Ngôi Sao",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_002_pb_khung1_anh_hellokitty_v_sao.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_002_pb_khung1_anh_hellokitty_v_sao.png"
+  },
+  {
+   "id": "b1spotobot_1o_003",
+   "name": "Ảnh Thờ Hài Hước",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_003_pb_khung1_anh_tho.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_003_pb_khung1_anh_tho.png"
+  },
+  {
+   "id": "b1spotobot_1o_004",
+   "name": "Bạn Là Gì Mà Tôi Bận Tâm",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_004_pb_khung1_ban_la_gi_ma_toi_phai_ban_tam.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_004_pb_khung1_ban_la_gi_ma_toi_phai_ban_tam.png"
+  },
+  {
+   "id": "b1spotobot_1o_005",
+   "name": "Camera iPhone",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_005_pb_khung1_Camera_iPhone.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_005_pb_khung1_Camera_iPhone.png"
+  },
+  {
+   "id": "b1spotobot_1o_006",
+   "name": "Máy Ảnh Fuji",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_006_pb_khung1_camfuji.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_006_pb_khung1_camfuji.png"
+  },
+  {
+   "id": "b1spotobot_1o_007",
+   "name": "Thẻ Bo Góc Card",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_007_pb_khung1_card.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_007_pb_khung1_card.png"
+  },
+  {
+   "id": "b1spotobot_1o_008",
+   "name": "Chưa Sớm Đâu",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_008_pb_khung1_chua_som.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_008_pb_khung1_chua_som.png"
+  },
+  {
+   "id": "b1spotobot_1o_009",
+   "name": "Chương Cuối",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_009_pb_khung1_chuong_cuoi.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_009_pb_khung1_chuong_cuoi.png"
+  },
+  {
+   "id": "b1spotobot_1o_010",
+   "name": "Khung Sắc Màu",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_010_pb_khung1_color.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_010_pb_khung1_color.png"
+  },
+  {
+   "id": "b1spotobot_1o_011",
+   "name": "Khung Cute Pastel",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_011_pb_khung1_cute.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_011_pb_khung1_cute.png"
+  },
+  {
+   "id": "b1spotobot_1o_012",
+   "name": "Đếch Quan Tâm",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_012_pb_khung1_dech_quan_tam.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_012_pb_khung1_dech_quan_tam.png"
+  },
+  {
+   "id": "b1spotobot_1o_013",
+   "name": "Denim Xé Viền",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_013_pb_khung1_denim_ripped.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_013_pb_khung1_denim_ripped.png"
+  },
+  {
+   "id": "b1spotobot_1o_014",
+   "name": "Đĩa Nhạc Vinyl",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_014_pb_khung1_dia.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_014_pb_khung1_dia.png"
+  },
+  {
+   "id": "b1spotobot_1o_015",
+   "name": "Faker T1 Huyền Thoại",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_015_pb_khung1_faker.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 932,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_015_pb_khung1_faker.png"
+  },
+  {
+   "id": "b1spotobot_1o_016",
+   "name": "Phim Hoài Niệm",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_016_pb_khung1_film_nostalgia.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_016_pb_khung1_film_nostalgia.png"
+  },
+  {
+   "id": "b1spotobot_1o_017",
+   "name": "Khung Cổ Điển PB",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_017_pb_khung1_frame_classic_pb.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_017_pb_khung1_frame_classic_pb.png"
+  },
+  {
+   "id": "b1spotobot_1o_018",
+   "name": "Hàn Toàn",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_018_pb_khung1_han_toan.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_018_pb_khung1_han_toan.png"
+  },
+  {
+   "id": "b1spotobot_1o_019",
+   "name": "Hello Kitty Hồng Pastel",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_019_pb_khung1_hello_kitty_hong_pastel.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_019_pb_khung1_hello_kitty_hong_pastel.png"
+  },
+  {
+   "id": "b1spotobot_1o_020",
+   "name": "Hello Kitty Ngọt Ngào",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_020_pb_khung1_hello_kitty_pastel_ngot_ngao.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_020_pb_khung1_hello_kitty_pastel_ngot_ngao.png"
+  },
+  {
+   "id": "b1spotobot_1o_021",
+   "name": "Hoa Pastel Viền Xanh",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_021_pb_khung1_hoa_pastel_vien_xanh_xinh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_021_pb_khung1_hoa_pastel_vien_xanh_xinh.png"
+  },
+  {
+   "id": "b1spotobot_1o_022",
+   "name": "Hoàng Tử Ấm Áp",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_022_pb_khung1_hoang_tu_am_o.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_022_pb_khung1_hoang_tu_am_o.png"
+  },
+  {
+   "id": "b1spotobot_1o_023",
+   "name": "Hồi Chiều Trời Mưa",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_023_pb_khung1_hoi_chieu_troi_mua.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_023_pb_khung1_hoi_chieu_troi_mua.png"
+  },
+  {
+   "id": "b1spotobot_1o_024",
+   "name": "Khung Instagram",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_024_pb_khung1_ins.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_024_pb_khung1_ins.png"
+  },
+  {
+   "id": "b1spotobot_1o_025",
+   "name": "Khung Màn Hình iPhone",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_025_pb_khung1_iphone.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_025_pb_khung1_iphone.png"
+  },
+  {
+   "id": "b1spotobot_1o_026",
+   "name": "Khó Dỗ Dành",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_026_pb_khung1_kho_do_danh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_026_pb_khung1_kho_do_danh.png"
+  },
+  {
+   "id": "b1spotobot_1o_027",
+   "name": "Không Buông",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_027_pb_khung1_khong_buong.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_027_pb_khung1_khong_buong.png"
+  },
+  {
+   "id": "b1spotobot_1o_028",
+   "name": "Không Cần Ai Duyệt",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_028_pb_khung1_khong_can_ai_duyet.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_028_pb_khung1_khong_can_ai_duyet.png"
+  },
+  {
+   "id": "b1spotobot_1o_029",
+   "name": "Không Gian Xanh Pastel",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_029_pb_khung1_khong_gian_xanh_pastel.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_029_pb_khung1_khong_gian_xanh_pastel.png"
+  },
+  {
+   "id": "b1spotobot_1o_030",
+   "name": "Không Tin Đàn Ông",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_030_pb_khung1_khong_tin_dan_ong.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_030_pb_khung1_khong_tin_dan_ong.png"
+  },
+  {
+   "id": "b1spotobot_1o_031",
+   "name": "Kỷ Niệm Tươi Đẹp",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_031_pb_khung1_ki_niem_tuoi_dep.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_031_pb_khung1_ki_niem_tuoi_dep.png"
+  },
+  {
+   "id": "b1spotobot_1o_032",
+   "name": "Locket Camera",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_032_pb_khung1_locket_camera.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_032_pb_khung1_locket_camera.png"
+  },
+  {
+   "id": "b1spotobot_1o_033",
+   "name": "Lỗi Của Tao À",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_033_pb_khung1_loi_cua_tao_a.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 720,
+   "height": 720,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_033_pb_khung1_loi_cua_tao_a.png"
+  },
+  {
+   "id": "b1spotobot_1o_034",
+   "name": "Yêu Em Nhiều",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_034_pb_khung1_love_e_nhiu.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_034_pb_khung1_love_e_nhiu.png"
+  },
+  {
+   "id": "b1spotobot_1o_035",
+   "name": "Luffy One Piece",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_035_pb_khung1_luffy.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_035_pb_khung1_luffy.png"
+  },
+  {
+   "id": "b1spotobot_1o_036",
+   "name": "Mất Tín Hiệu",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_036_pb_khung1_mat_tin_hieu.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_036_pb_khung1_mat_tin_hieu.png"
+  },
+  {
+   "id": "b1spotobot_1o_037",
+   "name": "Mặt Mộc Tự Tin",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_037_pb_khung1_matmoc.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_037_pb_khung1_matmoc.png"
+  },
+  {
+   "id": "b1spotobot_1o_038",
+   "name": "Màn Hình Máy Tính",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_038_pb_khung1_maytinh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_038_pb_khung1_maytinh.png"
+  },
+  {
+   "id": "b1spotobot_1o_039",
+   "name": "Mê Con Điên",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_039_pb_khung1_me_con_dien.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_039_pb_khung1_me_con_dien.png"
+  },
+  {
+   "id": "b1spotobot_1o_040",
+   "name": "Meme Mèo Bựa",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_040_pb_khung1_meme_meo.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_040_pb_khung1_meme_meo.png"
+  },
+  {
+   "id": "b1spotobot_1o_041",
+   "name": "Menu iOS",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_041_pb_khung1_menu_ios.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_041_pb_khung1_menu_ios.png"
+  },
+  {
+   "id": "b1spotobot_1o_042",
+   "name": "Meow Dễ Thương",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_042_pb_khung1_meow.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_042_pb_khung1_meow.png"
+  },
+  {
+   "id": "b1spotobot_1o_043",
+   "name": "Messi Huyền Thoại",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_043_pb_khung1_messi.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 981,
+   "height": 981,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_043_pb_khung1_messi.png"
+  },
+  {
+   "id": "b1spotobot_1o_044",
+   "name": "Mét 5 Mà Cái Tôi 5m1",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_044_pb_khung1_met5_ma_cai_toi5m1.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_044_pb_khung1_met5_ma_cai_toi5m1.png"
+  },
+  {
+   "id": "b1spotobot_1o_045",
+   "name": "Mở Lòng Lần Nào Đau Lần Đó",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_045_pb_khung1_mo_long_lan_nao_la_du_ma_lan_do.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_045_pb_khung1_mo_long_lan_nao_la_du_ma_lan_do.png"
+  },
+  {
+   "id": "b1spotobot_1o_046",
+   "name": "Tranh Mona Lisa",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_046_pb_khung1_mona_lisa.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_046_pb_khung1_mona_lisa.png"
+  },
+  {
+   "id": "b1spotobot_1o_047",
+   "name": "Nền Mưa Buồn",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_047_pb_khung1_nen_mua.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_047_pb_khung1_nen_mua.png"
+  },
+  {
+   "id": "b1spotobot_1o_048",
+   "name": "Ngôi Sao Hồng Pastel",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_048_pb_khung1_ngoi_sao_hong_pastel.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_048_pb_khung1_ngoi_sao_hong_pastel.png"
+  },
+  {
+   "id": "b1spotobot_1o_049",
+   "name": "Nói Không Buồn Là Nói Dối",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_049_pb_khung1_noi_ko_buon_la_noi_doi.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_049_pb_khung1_noi_ko_buon_la_noi_doi.png"
+  },
+  {
+   "id": "b1spotobot_1o_050",
+   "name": "Ôi Tình Yêu",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_050_pb_khung1_oi_tinh_yeu.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_050_pb_khung1_oi_tinh_yeu.png"
+  },
+  {
+   "id": "b1spotobot_1o_051",
+   "name": "Ông Trời Thật Bất Công",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_051_pb_khung1_ong_troi_that_bat_cong.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_051_pb_khung1_ong_troi_that_bat_cong.png"
+  },
+  {
+   "id": "b1spotobot_1o_052",
+   "name": "Pastel Sợ Hải Cẩu",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_052_pb_khung1_pastel_so_hai_cau.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_052_pb_khung1_pastel_so_hai_cau.png"
+  },
+  {
+   "id": "b1spotobot_1o_053",
+   "name": "Pastel Viền Ren",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_053_pb_khung1_pastel_vien_ren.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_053_pb_khung1_pastel_vien_ren.png"
+  },
+  {
+   "id": "b1spotobot_1o_054",
+   "name": "Photobooth Cute 1 Ô",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_054_pb_khung1_photobooth_cute.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_054_pb_khung1_photobooth_cute.png"
+  },
+  {
+   "id": "b1spotobot_1o_055",
+   "name": "Khung PTB Tối Giản",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_055_pb_khung1_ptb.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_055_pb_khung1_ptb.png"
+  },
+  {
+   "id": "b1spotobot_1o_056",
+   "name": "Ronaldo Nâng Cúp",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_056_pb_khung1_ronaldo_cup.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 736,
+   "height": 736,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_056_pb_khung1_ronaldo_cup.png"
+  },
+  {
+   "id": "b1spotobot_1o_057",
+   "name": "Ngôi Sao Nền Trắng",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_057_pb_khung1_sao_nen_trang.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_057_pb_khung1_sao_nen_trang.png"
+  },
+  {
+   "id": "b1spotobot_1o_058",
+   "name": "Self Love",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_058_pb_khung1_selflove.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_058_pb_khung1_selflove.png"
+  },
+  {
+   "id": "b1spotobot_1o_059",
+   "name": "Shin Chan Cậu Bé Bút Chì",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_059_pb_khung1_shin_chan.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_059_pb_khung1_shin_chan.png"
+  },
+  {
+   "id": "b1spotobot_1o_060",
+   "name": "Sinh Nhật Hello Kitty",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_060_pb_khung1_sinh_nhat_hello_kitty.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_060_pb_khung1_sinh_nhat_hello_kitty.png"
+  },
+  {
+   "id": "b1spotobot_1o_061",
+   "name": "Sống Basic",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_061_pb_khung1_song_basic.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_061_pb_khung1_song_basic.png"
+  },
+  {
+   "id": "b1spotobot_1o_062",
+   "name": "Mạng Nhện Đỏ",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_062_pb_khung1_spiderred.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_062_pb_khung1_spiderred.png"
+  },
+  {
+   "id": "b1spotobot_1o_063",
+   "name": "Spotify Hồng",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_063_pb_khung1_spotify_hong.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_063_pb_khung1_spotify_hong.png"
+  },
+  {
+   "id": "b1spotobot_1o_064",
+   "name": "Spotify PC",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_064_pb_khung1_spotifyPC.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 720,
+   "height": 704,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_064_pb_khung1_spotifyPC.png"
+  },
+  {
+   "id": "b1spotobot_1o_065",
+   "name": "Tao Sống Sao",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_065_pb_khung1_tao_song_sao.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 736,
+   "height": 712,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_065_pb_khung1_tao_song_sao.png"
+  },
+  {
+   "id": "b1spotobot_1o_066",
+   "name": "Thế Giới Của Hai Ta",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_066_pb_khung1_the_gioi_cua_2_ta.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_066_pb_khung1_the_gioi_cua_2_ta.png"
+  },
+  {
+   "id": "b1spotobot_1o_067",
+   "name": "Thể Hình Gym",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_067_pb_khung1_the_hinh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_067_pb_khung1_the_hinh.png"
+  },
+  {
+   "id": "b1spotobot_1o_068",
+   "name": "Thiếu Vắng Ngọt Ngào Của Em",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_068_pb_khung1_thieu_vang_ngot_ngao_cua_em.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1072,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_068_pb_khung1_thieu_vang_ngot_ngao_cua_em.png"
+  },
+  {
+   "id": "b1spotobot_1o_069",
+   "name": "Thư Tình 1 Ô",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_069_pb_khung1_thu_tinh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_069_pb_khung1_thu_tinh.png"
+  },
+  {
+   "id": "b1spotobot_1o_070",
+   "name": "Màn Hình Tivi",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_070_pb_khung1_tivi.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_070_pb_khung1_tivi.png"
+  },
+  {
+   "id": "b1spotobot_1o_071",
+   "name": "Tuyệt Vọng",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_071_pb_khung1_tuyet_vong.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_071_pb_khung1_tuyet_vong.png"
+  },
+  {
+   "id": "b1spotobot_1o_072",
+   "name": "Ước Gì Buồn Cũng Ra Tiền",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_072_pb_khung1_uoc_gi_buon_cung_ra_tien.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_072_pb_khung1_uoc_gi_buon_cung_ra_tien.png"
+  },
+  {
+   "id": "b1spotobot_1o_073",
+   "name": "Xanh Vẽ Tay Sao Vàng",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_073_pb_khung1_xanh_tay_sao_vang.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_073_pb_khung1_xanh_tay_sao_vang.png"
+  },
+  {
+   "id": "b1spotobot_1o_074",
+   "name": "Xinh Gái Tinh Quái",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_074_pb_khung1_xinh_gai_tinh_quai.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_074_pb_khung1_xinh_gai_tinh_quai.png"
+  },
+  {
+   "id": "b1spotobot_1o_075",
+   "name": "Y2K Bạc Hologram",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_075_pb_khung1_y2k_silver_holo.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_075_pb_khung1_y2k_silver_holo.png"
+  },
+  {
+   "id": "b1spotobot_1o_076",
+   "name": "Yêu Giấu Không Đòi Ghen",
+   "group": "photoboot_1o",
+   "file": "B1sPotoBot_1o_076_pb_khung1_yeu_giau_chu_co_phai_yeu_dau_dau_ma_doi_ghen.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "1o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_076_pb_khung1_yeu_giau_chu_co_phai_yeu_dau_dau_ma_doi_ghen.png"
+  },
+  {
+   "id": "b1spotobot_2o_001",
+   "name": "Khung Đôi Ảnh Cổ",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_001_pb_khung2_anhco.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_001_pb_khung2_anhco.png"
+  },
+  {
+   "id": "b1spotobot_2o_002",
+   "name": "Khung Đôi Ảnh Đẹp",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_002_pb_khung2_anhdep.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_002_pb_khung2_anhdep.png"
+  },
+  {
+   "id": "b1spotobot_2o_003",
+   "name": "Camera Pic 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_003_pb_khung2_camera_pic.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 736,
+   "height": 736,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_003_pb_khung2_camera_pic.png"
+  },
+  {
+   "id": "b1spotobot_2o_004",
+   "name": "Cưới Chạy Vespa 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_004_pb_khung2_cuoi_vespa.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_004_pb_khung2_cuoi_vespa.png"
+  },
+  {
+   "id": "b1spotobot_2o_005",
+   "name": "Đi Chơi Thôi 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_005_pb_khung2_di_choi_thoi.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_005_pb_khung2_di_choi_thoi.png"
+  },
+  {
+   "id": "b1spotobot_2o_006",
+   "name": "Điều Em Ước Ao 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_006_pb_khung2_dieu_em_uoc_ao.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_006_pb_khung2_dieu_em_uoc_ao.png"
+  },
+  {
+   "id": "b1spotobot_2o_007",
+   "name": "Khi Em Vắng 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_007_pb_khung2_khi_e_vang.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_007_pb_khung2_khi_e_vang.png"
+  },
+  {
+   "id": "b1spotobot_2o_008",
+   "name": "Khi Tình Yêu Đến",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_008_pb_khung2_khi_tinh_iu_den.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_008_pb_khung2_khi_tinh_iu_den.png"
+  },
+  {
+   "id": "b1spotobot_2o_009",
+   "name": "Kỷ Niệm Đôi 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_009_pb_khung2_ki_niem.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_009_pb_khung2_ki_niem.png"
+  },
+  {
+   "id": "b1spotobot_2o_010",
+   "name": "Lên Đồ 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_010_pb_khung2_len_do.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_010_pb_khung2_len_do.png"
+  },
+  {
+   "id": "b1spotobot_2o_011",
+   "name": "Bưu Thiếp Tình Yêu 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_011_pb_khung2_love_postcard.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 736,
+   "height": 736,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_011_pb_khung2_love_postcard.png"
+  },
+  {
+   "id": "b1spotobot_2o_012",
+   "name": "Máy Ảnh Đôi 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_012_pb_khung2_may_anh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_012_pb_khung2_may_anh.png"
+  },
+  {
+   "id": "b1spotobot_2o_013",
+   "name": "Giáng Sinh 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_013_pb_khung2_merry_christmas.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_013_pb_khung2_merry_christmas.png"
+  },
+  {
+   "id": "b1spotobot_2o_014",
+   "name": "Khỉ Con Đáng Yêu 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_014_pb_khung2_monkey.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_014_pb_khung2_monkey.png"
+  },
+  {
+   "id": "b1spotobot_2o_015",
+   "name": "Outfit Check 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_015_pb_khung2_outfit.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_015_pb_khung2_outfit.png"
+  },
+  {
+   "id": "b1spotobot_2o_016",
+   "name": "Polaroid Vintage 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_016_pb_khung2_Polaroid_vintage.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_016_pb_khung2_Polaroid_vintage.png"
+  },
+  {
+   "id": "b1spotobot_2o_017",
+   "name": "Soulmate 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_017_pb_khung2_soulmate.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 736,
+   "height": 736,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_017_pb_khung2_soulmate.png"
+  },
+  {
+   "id": "b1spotobot_2o_018",
+   "name": "Tháng Ngày Bên Nhau 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_018_pb_khung2_thang_ngay_ben_nhau.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_018_pb_khung2_thang_ngay_ben_nhau.png"
+  },
+  {
+   "id": "b1spotobot_2o_019",
+   "name": "The Love 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_019_pb_khung2_thelove.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_019_pb_khung2_thelove.png"
+  },
+  {
+   "id": "b1spotobot_2o_020",
+   "name": "Thư Tình 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_020_pb_khung2_thu_tinh.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_020_pb_khung2_thu_tinh.png"
+  },
+  {
+   "id": "b1spotobot_2o_021",
+   "name": "Tin Nóng 2 Ô",
+   "group": "photoboot_2o",
+   "file": "B1sPotoBot_2o_021_pb_khung2_tin_nong.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "2o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/2o/B1sPotoBot_2o_021_pb_khung2_tin_nong.png"
+  },
+  {
+   "id": "b1spotobot_3o_001",
+   "name": "Giáng Sinh 3 Ô Mẫu 1",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_001_pb_khung3_christmas1.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_001_pb_khung3_christmas1.png"
+  },
+  {
+   "id": "b1spotobot_3o_002",
+   "name": "Giáng Sinh 3 Ô Mẫu 2",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_002_pb_khung3_christmas2.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_002_pb_khung3_christmas2.png"
+  },
+  {
+   "id": "b1spotobot_3o_003",
+   "name": "Giáng Sinh 3 Ô Mẫu 3",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_003_pb_khung3_christmas3.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_003_pb_khung3_christmas3.png"
+  },
+  {
+   "id": "b1spotobot_3o_004",
+   "name": "Da Báo Cá Tính 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_004_pb_khung3_da_bao.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_004_pb_khung3_da_bao.png"
+  },
+  {
+   "id": "b1spotobot_3o_005",
+   "name": "Trái Cây Cute 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_005_pb_khung3_fruit.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_005_pb_khung3_fruit.png"
+  },
+  {
+   "id": "b1spotobot_3o_006",
+   "name": "Google Search 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_006_pb_khung3_google.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_006_pb_khung3_google.png"
+  },
+  {
+   "id": "b1spotobot_3o_007",
+   "name": "Hẹn Nha 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_007_pb_khung3_hen_nha.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_007_pb_khung3_hen_nha.png"
+  },
+  {
+   "id": "b1spotobot_3o_008",
+   "name": "Hội Bạn Thân 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_008_pb_khung3_hoi_ban_than.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_008_pb_khung3_hoi_ban_than.png"
+  },
+  {
+   "id": "b1spotobot_3o_009",
+   "name": "Love So Much 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_009_pb_khung3_love_so_much.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_009_pb_khung3_love_so_much.png"
+  },
+  {
+   "id": "b1spotobot_3o_010",
+   "name": "Memory 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_010_pb_khung3_memory.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_010_pb_khung3_memory.png"
+  },
+  {
+   "id": "b1spotobot_3o_011",
+   "name": "Một Hai Ba Chụp 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_011_pb_khung3_mothaiba.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_011_pb_khung3_mothaiba.png"
+  },
+  {
+   "id": "b1spotobot_3o_012",
+   "name": "Ngày Mai Tươi Sáng 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_012_pb_khung3_ngay_mai_tuoi_sang.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 640,
+   "height": 640,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_012_pb_khung3_ngay_mai_tuoi_sang.png"
+  },
+  {
+   "id": "b1spotobot_3o_013",
+   "name": "iPhone Photo 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_013_pb_khung3_photo_iphone.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_013_pb_khung3_photo_iphone.png"
+  },
+  {
+   "id": "b1spotobot_3o_014",
+   "name": "Photo Dump 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_014_pb_khung3_photodump.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_014_pb_khung3_photodump.png"
+  },
+  {
+   "id": "b1spotobot_3o_015",
+   "name": "Polaroid 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_015_pb_khung3_Polaroid.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_015_pb_khung3_Polaroid.png"
+  },
+  {
+   "id": "b1spotobot_3o_016",
+   "name": "Polaroid Cổ Điển 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_016_pb_khung3_polaroid2.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_016_pb_khung3_polaroid2.png"
+  },
+  {
+   "id": "b1spotobot_3o_017",
+   "name": "Taste of Love 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_017_pb_khung3_taste_of_love.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_017_pb_khung3_taste_of_love.png"
+  },
+  {
+   "id": "b1spotobot_3o_018",
+   "name": "Đĩa Vinyl 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_018_pb_khung3_Vinyl.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_018_pb_khung3_Vinyl.png"
+  },
+  {
+   "id": "b1spotobot_3o_019",
+   "name": "We Are Friends 3 Ô",
+   "group": "photoboot_3o",
+   "file": "B1sPotoBot_3o_019_pb_khung3_we_are_friend.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "3o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/3o/B1sPotoBot_3o_019_pb_khung3_we_are_friend.png"
+  },
+  {
+   "id": "b1spotobot_4o_001",
+   "name": "Life 4Cut Cổ Điển",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_001_pb_khung4_4cut.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_001_pb_khung4_4cut.png"
+  },
+  {
+   "id": "b1spotobot_4o_002",
+   "name": "Berry Days 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_002_pb_khung4_berry_days.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_002_pb_khung4_berry_days.png"
+  },
+  {
+   "id": "b1spotobot_4o_003",
+   "name": "Chấm Bi 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_003_pb_khung4_cham_bi.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_003_pb_khung4_cham_bi.png"
+  },
+  {
+   "id": "b1spotobot_4o_004",
+   "name": "Chấm Bi Đen 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_004_pb_khung4_cham_bi_den.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_004_pb_khung4_cham_bi_den.png"
+  },
+  {
+   "id": "b1spotobot_4o_005",
+   "name": "Bảng Màu Noel 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_005_pb_khung4_christmas_palette.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_005_pb_khung4_christmas_palette.png"
+  },
+  {
+   "id": "b1spotobot_4o_006",
+   "name": "Denim Xé 2x2",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_006_pb_khung4_denim_ripped_2x2.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_006_pb_khung4_denim_ripped_2x2.png"
+  },
+  {
+   "id": "b1spotobot_4o_007",
+   "name": "Dream Cream 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_007_pb_khung4_dream_cream.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_007_pb_khung4_dream_cream.png"
+  },
+  {
+   "id": "b1spotobot_4o_008",
+   "name": "Equinox 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_008_pb_khung4_equinox.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_008_pb_khung4_equinox.png"
+  },
+  {
+   "id": "b1spotobot_4o_009",
+   "name": "Fairy Film 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_009_pb_khung4_fairy_film.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_009_pb_khung4_fairy_film.png"
+  },
+  {
+   "id": "b1spotobot_4o_010",
+   "name": "Cuộn Phim 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_010_pb_khung4_film.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_010_pb_khung4_film.png"
+  },
+  {
+   "id": "b1spotobot_4o_011",
+   "name": "Foto Lush 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_011_pb_khung4_foto_lush.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_011_pb_khung4_foto_lush.png"
+  },
+  {
+   "id": "b1spotobot_4o_012",
+   "name": "Happy Birthday 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_012_pb_khung4_happy_birthday.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_012_pb_khung4_happy_birthday.png"
+  },
+  {
+   "id": "b1spotobot_4o_013",
+   "name": "Happy Snap 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_013_pb_khung4_happy_snap.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_013_pb_khung4_happy_snap.png"
+  },
+  {
+   "id": "b1spotobot_4o_014",
+   "name": "Hologram 4Cut",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_014_pb_khung4_holo_4cut.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_014_pb_khung4_holo_4cut.png"
+  },
+  {
+   "id": "b1spotobot_4o_015",
+   "name": "I Love You 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_015_pb_khung4_i_love_you.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_015_pb_khung4_i_love_you.png"
+  },
+  {
+   "id": "b1spotobot_4o_016",
+   "name": "Inspire Arena 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_016_pb_khung4_inspire_arena.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_016_pb_khung4_inspire_arena.png"
+  },
+  {
+   "id": "b1spotobot_4o_017",
+   "name": "Likeble 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_017_pb_khung4_likeble.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_017_pb_khung4_likeble.png"
+  },
+  {
+   "id": "b1spotobot_4o_018",
+   "name": "Merry Christmas 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_018_pb_khung4_merry_christmas.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_018_pb_khung4_merry_christmas.png"
+  },
+  {
+   "id": "b1spotobot_4o_019",
+   "name": "Mimi Cute 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_019_pb_khung4_mimi.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_019_pb_khung4_mimi.png"
+  },
+  {
+   "id": "b1spotobot_4o_020",
+   "name": "My Vault 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_020_pb_khung4_my_vault.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_020_pb_khung4_my_vault.png"
+  },
+  {
+   "id": "b1spotobot_4o_021",
+   "name": "Razzle 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_021_pb_khung4_razzle.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_021_pb_khung4_razzle.png"
+  },
+  {
+   "id": "b1spotobot_4o_022",
+   "name": "Giấy Xé 4Cut",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_022_pb_khung4_ripped_paper_4cut.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_022_pb_khung4_ripped_paper_4cut.png"
+  },
+  {
+   "id": "b1spotobot_4o_023",
+   "name": "Scrapbook 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_023_pb_khung4_scrapbook.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_023_pb_khung4_scrapbook.png"
+  },
+  {
+   "id": "b1spotobot_4o_024",
+   "name": "Scrapbook Đỏ 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_024_pb_khung4_scrapbook_do.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_024_pb_khung4_scrapbook_do.png"
+  },
+  {
+   "id": "b1spotobot_4o_025",
+   "name": "Scrapbook Giấy Xé 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_025_pb_khung4_scrapbook_ripped_4cut.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_025_pb_khung4_scrapbook_ripped_4cut.png"
+  },
+  {
+   "id": "b1spotobot_4o_026",
+   "name": "Shin Chan 4 Ô Mẫu 1",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_026_pb_khung4_shin1.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_026_pb_khung4_shin1.png"
+  },
+  {
+   "id": "b1spotobot_4o_027",
+   "name": "Shin Chan 4 Ô Mẫu 2",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_027_pb_khung4_shin2.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_027_pb_khung4_shin2.png"
+  },
+  {
+   "id": "b1spotobot_4o_028",
+   "name": "Shin Chan 4 Ô Mẫu 3",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_028_pb_khung4_shin3.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_028_pb_khung4_shin3.png"
+  },
+  {
+   "id": "b1spotobot_4o_029",
+   "name": "Sky Diary 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_029_pb_khung4_sky_diary.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_029_pb_khung4_sky_diary.png"
+  },
+  {
+   "id": "b1spotobot_4o_030",
+   "name": "Smile 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_030_pb_khung4_smile.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_030_pb_khung4_smile.png"
+  },
+  {
+   "id": "b1spotobot_4o_031",
+   "name": "So Cool 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_031_pb_khung4_so_cool.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1080,
+   "height": 1080,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_031_pb_khung4_so_cool.png"
+  },
+  {
+   "id": "b1spotobot_4o_032",
+   "name": "Soulmate Film 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_032_pb_khung4_soulmate_film.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_032_pb_khung4_soulmate_film.png"
+  },
+  {
+   "id": "b1spotobot_4o_033",
+   "name": "Twinkle Booth 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_033_pb_khung4_twinkle_booth.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_033_pb_khung4_twinkle_booth.png"
+  },
+  {
+   "id": "b1spotobot_4o_034",
+   "name": "Your Title 4 Ô",
+   "group": "photoboot_4o",
+   "file": "B1sPotoBot_4o_034_pb_khung4_your_title.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "4o"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_034_pb_khung4_your_title.png"
+  },
+  {
+   "id": "b1spotobot_khac_001",
+   "name": "Trước Và Sau",
+   "group": "photoboot_khac",
+   "file": "B1sPotoBot_khac_001_photobooth_custom_mxedrlln.png",
+   "premium": true,
+   "tags": [
+    "photobooth",
+    "khac"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "worker_path": "",
+   "url": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/khac/B1sPotoBot_khac_001_photobooth_custom_mxedrlln.png"
   }
  ]
 }
