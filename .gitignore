@@ -45,6 +45,12 @@ proxy/.public-ip
 proxy/b1steam-pac-profile.mobileconfig
 __pycache__/
 
+# Fly deploy automation local state (NEVER commit IP/app mapping)
+fly-sync.local.json
+fly-app.local.json
+ca-rotated/
+ca-new/
+
 # Root CA public certificate (không chứa private key) — được commit để gen-mobileconfig chạy được.
 certs/*.key
 certs/b1steam-root-ca.key

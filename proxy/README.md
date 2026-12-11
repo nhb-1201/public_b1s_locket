@@ -199,4 +199,15 @@ cd public_b1s_locket/proxy
 go test ./...          # entitlement idempotent, unblur/badge, manifest, rate limit, CA SAN
 ```
 
+## 8. Đổi Fly account / lấy IP mới (tự động)
+
+Khi cần chuyển account Fly.io hoặc Fly cấp IP mới, chạy từ gốc repo:
+
+```powershell
+.\scripts\fly-deploy-sync.ps1 --dry-run   # xem kế hoạch, không ghi gì
+.\scripts\fly-deploy-sync.ps1             # deploy + lấy IP + đồng bộ DoH worker & backend D1 + verify
+```
+
+Chi tiết đầy đủ (Root CA, xoay CA, lỗi thường gặp): xem `docs/FLY-ROTATE.md`.
+
 B1sTeam — b1s.id.vn · Nguyen Hoang Bach
