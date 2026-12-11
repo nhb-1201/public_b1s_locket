@@ -34,6 +34,7 @@ const WardRegisterURL = "https://b1s.id.vn/locketvip"
 type WardChecker struct {
 	mu        sync.RWMutex
 	approved  map[string]bool
+	fetched   bool
 	lastFetch time.Time
 	enabled   bool
 	url       string
@@ -118,6 +119,7 @@ func (w *WardChecker) Refresh(ctx context.Context) error {
 	}
 	w.mu.Lock()
 	w.approved = next
+	w.fetched = true
 	w.lastFetch = time.Now()
 	w.mu.Unlock()
 	slog.Info("ward: da tai danh sach duyet", "count", len(next))
@@ -130,7 +132,9 @@ func NormalizeWardUsername(raw string) string {
 }
 
 // IsApproved tra ve true neu username co trong cache da duyet.
-// Fail-open: ward tat hoac cache trong (chua lay duoc) → true.
+// Fail-open CHỈ khi ward tat hoac CHUA lay duoc danh sach thanh cong lan nao
+// (fetched=false). Da fetch thanh cong (ke ca danh sach rong hop le) thi danh
+// sach duoc thi hanh nghiem: username ngoai danh sach → false.
 func (w *WardChecker) IsApproved(username string) bool {
 	if w == nil || !w.enabled {
 		return true
@@ -141,7 +145,7 @@ func (w *WardChecker) IsApproved(username string) bool {
 	}
 	w.mu.RLock()
 	defer w.mu.RUnlock()
-	if len(w.approved) == 0 {
+	if !w.fetched {
 		return true
 	}
 	return w.approved[name]
@@ -155,10 +159,8 @@ func (w *WardChecker) IsAnyApproved(usernames []string) bool {
 	}
 	for _, name := range usernames {
 		if w.IsApproved(name) {
-			// Phan biet "cache trong → fail-open" voi "name that su duoc duyet":
-			// IsApproved tra true trong ca hai truong hop; o day neu co it nhat
-			// mot name duoc duyet that thi chac chan pass. Neu cache trong thi
-			// name dau tien cung pass — dung y fail-open.
+			// IsApproved da gom ca fail-open (ward tat / chua fetch lan nao):
+			// co it nhat mot username pass thi ca request pass.
 			return true
 		}
 	}

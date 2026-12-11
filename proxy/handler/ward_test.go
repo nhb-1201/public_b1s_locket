@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"sort"
 	"strings"
 	"testing"
 )
@@ -12,6 +13,7 @@ import (
 func TestExtractUsernamesJSON(t *testing.T) {
 	body := []byte(`{"data":{"username":"@Alice","profile":{"user_name":"bob"}},"friends":[{"username":"carol"},{"username":"alice"}]}`)
 	got := ExtractUsernamesJSON(body)
+	sort.Strings(got) // thu tu quet map trong Go la ngau nhien — so sanh theo tap hop
 	joined := strings.Join(got, ",")
 	if joined != "alice,bob,carol" {
 		t.Fatalf("want alice,bob,carol got %q", joined)
@@ -122,6 +124,24 @@ func TestWardCheckerWrongSecretKeepsCacheEmpty(t *testing.T) {
 		t.Fatal("secret sai phai loi")
 	}
 	if !checker.IsApproved("anyone") {
-		t.Fatal("refresh loi + cache trong phai fail-open")
+		t.Fatal("refresh loi + chua fetch duoc lan nao phai fail-open")
+	}
+}
+
+func TestWardCheckerEmptyListStillEnforcesAfterFetch(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"ok":true,"data":{"usernames":[],"count":0}}`))
+	}))
+	defer srv.Close()
+	checker := NewWardChecker(true, srv.URL, "s3cr3t")
+	if !checker.IsApproved("anyone") {
+		t.Fatal("chua fetch phai fail-open")
+	}
+	if err := checker.Refresh(context.Background()); err != nil {
+		t.Fatalf("Refresh loi: %v", err)
+	}
+	if checker.IsApproved("anyone") {
+		t.Fatal("da fetch thanh cong danh sach rong hop le phai enforce (chan chua dang ky)")
 	}
 }
