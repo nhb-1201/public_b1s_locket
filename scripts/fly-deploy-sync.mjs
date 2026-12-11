@@ -29,6 +29,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -258,9 +259,17 @@ function syncBackend(ip, backendDir) {
     return;
   }
   if (!IPV4_RE.test(ip)) throw new Error(`IP không hợp lệ trước khi ghi D1: ${ip}`);
-  const sql = `INSERT INTO dns_config (key, value, updated_at) VALUES ('proxy_ip', '${ip}', datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at;`;
+  // Ghi qua file SQL tạm (--file) thay vì --command: tránh vỡ quote khi qua shell Windows.
+  const sql = `INSERT INTO dns_config (key, value, updated_at) VALUES ('proxy_ip', '${ip}', datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at;\n`;
+  const tmp = path.join(os.tmpdir(), `b1s-proxy-ip-${Date.now()}.sql`);
+  fs.writeFileSync(tmp, sql);
   log(`Cập nhật dns_config.proxy_ip trong D1 (backend: ${backendDir})`);
-  const res = wrangler(['d1', 'execute', 'b1steam', '--remote', '--command', sql], { cwd: backendDir });
+  let res;
+  try {
+    res = wrangler(['d1', 'execute', 'b1steam', '--remote', '--file', tmp], { cwd: backendDir });
+  } finally {
+    try { fs.unlinkSync(tmp); } catch { /* bỏ qua */ }
+  }
   if (res.status !== 0) throw new Error('wrangler d1 execute (backend) thất bại — kiểm tra wrangler login + tên DB trong wrangler.jsonc.');
 }
 
