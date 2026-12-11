@@ -68,12 +68,12 @@ type Config struct {
 	// FrameDrawWorker la worker VE KHUNG (photon WASM) — locket-photon style.
 	FrameDrawWorker string
 	// FrameDrawKey la shared secret giua MITM proxy va worker ve khung.
-	FrameDrawKey    string
+	FrameDrawKey string
 
 	// Rate limit theo IP (token bucket).
-	MITMBurst        int
-	MITMRefillPerMin int
-	StaticBurst      int
+	MITMBurst          int
+	MITMRefillPerMin   int
+	StaticBurst        int
 	StaticRefillPerMin int
 
 	// UpstreamWorkers la so ket noi upstream toi da song song.
@@ -95,25 +95,36 @@ type Config struct {
 	MobileConfigPath string
 	// Duong dan README.txt phuc vu o static server.
 	ReadmePath string
+
+	// Ward: doi chieu username Locket voi danh sach da duyet tu backend B1sTeam.
+	// WardMode=false (mac dinh) → tat hoan toan, hanh vi cu khong doi.
+	WardMode bool
+	// WardBackendURL la endpoint danh sach da duyet (GET /api/v2/locket/approved).
+	WardBackendURL string
+	// WardSecret la shared secret gui header X-B1s-Proxy-Secret (env WARD_SECRET
+	// hoac PROXY_CHECK_SECRET). KHONG commit gia tri that vao repo.
+	WardSecret string
+	// WardBlockNetwork=true → ward chan bang HTTP 403 thay vi lockdown response.
+	WardBlockNetwork bool
 }
 
 // Load doc cau hinh tu moi truong. Khong bao gio return nil.
 func Load() *Config {
 	cfg := &Config{
-		Version:     VERSION,
-		Service:     ServiceName,
-		Port:        envString("PORT", "8443"),
-		StaticPort:  envString("STATIC_PORT", "8080"),
-		FlyIP:       envString("FLY_IP", ""),
-		DoHURL:      envString("DOH_URL", "https://doh.b1s.id.vn/fly/dns-query"),
-		AllowedHosts: parseHostList(envString("MITM_SANS", ""), DefaultSANS),
-		FrameWorkers: parseHostList(envString("FRAME_WORKERS", ""), DefaultFrameWorkers()),
+		Version:         VERSION,
+		Service:         ServiceName,
+		Port:            envString("PORT", "8443"),
+		StaticPort:      envString("STATIC_PORT", "8080"),
+		FlyIP:           envString("FLY_IP", ""),
+		DoHURL:          envString("DOH_URL", "https://doh.b1s.id.vn/fly/dns-query"),
+		AllowedHosts:    parseHostList(envString("MITM_SANS", ""), DefaultSANS),
+		FrameWorkers:    parseHostList(envString("FRAME_WORKERS", ""), DefaultFrameWorkers()),
 		FrameDrawWorker: envString("FRAME_DRAW_WORKER", "https://b1steam-frame-raw.nhb-120111.workers.dev"),
 		FrameDrawKey:    envString("FRAME_DRAW_KEY", ""),
 
-		MITMBurst:         envInt("RATE_MITM_BURST", 100),
-		MITMRefillPerMin:  envInt("RATE_MITM_REFILL_PER_MIN", 60),
-		StaticBurst:       envInt("RATE_STATIC_BURST", 20),
+		MITMBurst:          envInt("RATE_MITM_BURST", 100),
+		MITMRefillPerMin:   envInt("RATE_MITM_REFILL_PER_MIN", 60),
+		StaticBurst:        envInt("RATE_STATIC_BURST", 20),
 		StaticRefillPerMin: envInt("RATE_STATIC_REFILL_PER_MIN", 15),
 
 		UpstreamWorkers:     envInt("UPSTREAM_WORKERS", 32),
@@ -125,10 +136,15 @@ func Load() *Config {
 
 		LogLevel: envString("LOG_LEVEL", "info"),
 
-		CAFile:          envString("ROOT_CA_FILE", "ca/root-ca.crt"),
-		CAKeyFile:       envString("ROOT_CA_KEY_FILE", "ca/root-ca.key"),
+		CAFile:           envString("ROOT_CA_FILE", "ca/root-ca.crt"),
+		CAKeyFile:        envString("ROOT_CA_KEY_FILE", "ca/root-ca.key"),
 		MobileConfigPath: envString("MOBILECONFIG_PATH", "mobileconfig/B1sTeam-LocketGold.mobileconfig"),
-		ReadmePath:      envString("README_PATH", "README.md"),
+		ReadmePath:       envString("README_PATH", "README.md"),
+
+		WardMode:         envBool("WARD_MODE", false),
+		WardBackendURL:   envString("WARD_BACKEND_URL", "https://api-b1steam.b1s.id.vn/api/v2/locket/approved"),
+		WardSecret:       envString("WARD_SECRET", envString("PROXY_CHECK_SECRET", "")),
+		WardBlockNetwork: envBool("WARD_BLOCK_NETWORK", false),
 	}
 	return cfg
 }
@@ -136,9 +152,10 @@ func Load() *Config {
 // DefaultFrameWorkers tra ve danh sach worker Cloudflare mac dinh cua B1sTeam.
 //
 // Worker moi phai phuc vu:
-//   GET /frames  -> catalog frame (JSON)
-//   GET /f/:id   -> anh cua frame
-//   GET /health  -> kiem tra suc khoe
+//
+//	GET /frames  -> catalog frame (JSON)
+//	GET /f/:id   -> anh cua frame
+//	GET /health  -> kiem tra suc khoe
 func DefaultFrameWorkers() []string {
 	out := make([]string, 0, 6)
 	for i := 1; i <= 6; i++ {
@@ -196,6 +213,22 @@ func envInt(key string, def int) int {
 		return def
 	}
 	return n
+}
+
+// envBool tra gia tri bien moi truong dang bool (1/true/on/yes), fallback ve def.
+func envBool(key string, def bool) bool {
+	raw, ok := os.LookupEnv(key)
+	if !ok {
+		return def
+	}
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "1", "true", "on", "yes":
+		return true
+	case "0", "false", "off", "no", "":
+		return false
+	default:
+		return def
+	}
 }
 
 // parseHostList tach danh sach host tu chuoi tach dau phay, bo rong, bo trung.

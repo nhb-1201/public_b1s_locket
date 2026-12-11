@@ -69,7 +69,7 @@ function run(cmd, args, { cwd = ROOT, input = null, quiet = false } = {}) {
     cwd,
     input: input ?? undefined,
     encoding: 'utf8',
-    shell: IS_WIN && (cmd === 'npx' || cmd === 'npm'),
+    shell: IS_WIN && (cmd === 'npx' || cmd === 'npm' || cmd.toLowerCase().endsWith('.cmd')),
   });
   if (!quiet && res.stdout) process.stdout.write(res.stdout);
   if (!quiet && res.stderr) process.stderr.write(res.stderr);
@@ -189,19 +189,34 @@ function rotateCa() {
   throw new Error(`Không chạy được ca/gen-ca.py (cần python + cryptography):\n${lastErr}`);
 }
 
-function getAppIpv4(app) {
+function listIpEntries(app) {
   const res = flyctl(['ips', 'list', '-a', app, '--json'], { quiet: true });
   if (res.status === 0 && res.stdout) {
-    try { const ip = extractIpv4(JSON.parse(res.stdout)); if (ip) return ip; } catch { /* fallback text */ }
-    const ip = extractIpv4(res.stdout);
-    if (ip) return ip;
+    try {
+      const parsed = JSON.parse(res.stdout);
+      const arr = Array.isArray(parsed) ? parsed : [parsed];
+      const entries = arr
+        .map((item) => ({ ip: extractIpv4(item), type: String(item?.type || item?.Type || '').toLowerCase() }))
+        .filter((e) => e.ip);
+      if (entries.length > 0) return entries;
+    } catch { /* fallback text ben duoi */ }
   }
   const res2 = flyctl(['ips', 'list', '-a', app], { quiet: true });
-  return res2.status === 0 ? extractIpv4(res2.stdout || '') : null;
+  const ip = res2.status === 0 ? extractIpv4(res2.stdout || '') : null;
+  return ip ? [{ ip, type: '' }] : [];
+}
+
+function getAppIpv4(app) {
+  const entries = listIpEntries(app);
+  if (entries.length === 0) return null;
+  // MITM raw TLS :443 bat buoc dedicated IPv4 (shared bi fly-proxy drop SNI la).
+  const dedicated = entries.find((e) => !e.type.includes('shared'));
+  if (dedicated) return dedicated.ip;
+  return opts.sharedIp ? entries[0].ip : null;
 }
 
 function allocateIp(app) {
-  const args = ['ips', 'allocate-v4', '-a', app];
+  const args = ['ips', 'allocate-v4', '-a', app, '--yes'];
   if (opts.sharedIp) args.push('--shared');
   log(`Cấp IPv4 mới cho ${app}${opts.sharedIp ? ' (shared)' : ' (dedicated — raw TCP :443 cần IP riêng, có phí ~$2/tháng tại Fly.io)'}`);
   runOk('flyctl', args);
@@ -211,8 +226,24 @@ function allocateIp(app) {
 }
 
 function wrangler(args, { cwd, input = null } = {}) {
-  const cmd = IS_WIN ? 'npx.cmd' : 'npx';
-  return run(cmd, ['wrangler', ...args], { cwd, input });
+  // Uu tien wrangler cai toan cuc (khong qua npm/npx); fallback npx khi khong co.
+  const globalCmd = path.join(process.env.APPDATA || '', 'npm', 'wrangler.cmd');
+  const candidates = [];
+  if (IS_WIN && fs.existsSync(globalCmd)) candidates.push(globalCmd);
+  candidates.push('wrangler');
+  if (IS_WIN) candidates.push('npx.cmd');
+  else candidates.push('npx');
+  let lastErr = null;
+  for (const cmd of candidates) {
+    const res = run(cmd, ['wrangler', ...args].slice(cmd.includes('wrangler') ? 1 : 0), { cwd, input, quiet: true });
+    if (!res.error) {
+      if (res.stdout) process.stdout.write(res.stdout);
+      if (res.stderr) process.stderr.write(res.stderr);
+      return res;
+    }
+    lastErr = res.error;
+  }
+  throw new Error(`Khong chay duoc wrangler: ${lastErr?.message || 'khong tim thay lenh'}`);
 }
 
 function syncDohWorker(ip, dnsDir) {

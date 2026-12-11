@@ -1,10 +1,10 @@
 // B1sTeam — LocketGold (Free) MITM proxy.
 //
 // Chay mot TLS listener (443 -> 8443) + mot HTTP static server (8080) de:
-//   1. Intercept HTTPS cua Locket / RevenueCat / Firebase (chi host trong allow-list)
-//   2. Inject entitlement Gold vĩnh viễn, mo khoa paywall, gỡ blur anh
-//   3. Tra frame qua pool Cloudflare Worker (round-robin)
-//   4. Phuc vu landing page + .mobileconfig de nguoi dung cai dat 1 cham
+//  1. Intercept HTTPS cua Locket / RevenueCat / Firebase (chi host trong allow-list)
+//  2. Inject entitlement Gold vĩnh viễn, mo khoa paywall, gỡ blur anh
+//  3. Tra frame qua pool Cloudflare Worker (round-robin)
+//  4. Phuc vu landing page + .mobileconfig de nguoi dung cai dat 1 cham
 //
 // B1sTeam — b1s.id.vn · Nguyen Hoang Bach
 package main
@@ -53,13 +53,14 @@ type filterInfo struct {
 
 // proxyServer gom toan bo trang thai cua proxy.
 type proxyServer struct {
-	cfg    *config.Config
-	log    *slog.Logger
-	ca     *tlspkg.CA
-	cache  *tlspkg.CertCache
-	frames *handler.FramePool
+	cfg     *config.Config
+	log     *slog.Logger
+	ca      *tlspkg.CA
+	cache   *tlspkg.CertCache
+	frames  *handler.FramePool
 	catalog *handler.FrameCatalog
-	proxy  *httputil.ReverseProxy
+	ward    *handler.WardChecker
+	proxy   *httputil.ReverseProxy
 
 	mitmLimiter   *handler.Limiter
 	staticLimiter *handler.Limiter
@@ -133,10 +134,15 @@ func main() {
 		cache:         tlspkg.NewCertCache(ca, cfg.CertCacheMax, cfg.CertCacheTTL),
 		frames:        handler.NewFramePool(cfg.FrameWorkers, cfg.FrameHealthTTL),
 		catalog:       catalog,
+		ward:          handler.NewWardChecker(cfg.WardMode, cfg.WardBackendURL, cfg.WardSecret),
 		mitmLimiter:   handler.NewLimiter(cfg.MITMBurst, cfg.MITMRefillPerMin),
 		staticLimiter: handler.NewLimiter(cfg.StaticBurst, cfg.StaticRefillPerMin),
 		upstream:      newUpstreamLimiter(cfg.UpstreamWorkers),
 		startedAt:     time.Now(),
+	}
+	if cfg.WardMode {
+		srv.ward.Start(5 * time.Minute)
+		logger.Info("ward dang bat — doi chieu username da duyet tu backend", "backend_url", cfg.WardBackendURL, "block_network", cfg.WardBlockNetwork)
 	}
 	srv.proxy = srv.newReverseProxy()
 
@@ -372,6 +378,23 @@ func (s *proxyServer) modify(resp *http.Response) error {
 			replaceBody(resp, body)
 			return nil
 		}
+		// Ward: endpoint ho so cua chinh user — trich username roi doi chieu
+		// danh sach da duyet. Chua dang ky → khoa Gold (+ popup dang ky) hoac
+		// chan mang tuy cau hinh. Fail-open khi chua trich duoc username.
+		if s.cfg.WardMode && s.ward != nil && handler.IsOwnProfilePath(path) {
+			if names := handler.ExtractUsernamesJSON(body); len(names) > 0 && !s.ward.IsAnyApproved(names) {
+				s.log.Warn("ward: chan Gold — username chua dang ky", "path", path, "usernames", names)
+				resp.Header.Set("X-B1s-Ward", "register-required")
+				if s.cfg.WardBlockNetwork {
+					resp.StatusCode = http.StatusForbidden
+					replaceBody(resp, handler.WardBlockedResponse())
+				} else {
+					replaceBody(resp, handler.WardLockdown(body))
+				}
+				resp.Header.Set("Content-Type", "application/json; charset=utf-8")
+				return nil
+			}
+		}
 		// Ngoài feed/bạn bè: gỡ lỗi 400/402/403 → 200 + mở khóa Gold.
 		switch resp.StatusCode {
 		case http.StatusBadRequest, http.StatusPaymentRequired, http.StatusForbidden:
@@ -409,8 +432,26 @@ func (s *proxyServer) handleMITM(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// changeProfileInfo -> luon 200 + badge Gold.
+	// changeProfileInfo -> luon 200 + badge Gold (tru khi bi Ward chan).
 	if handler.IsChangeProfileInfo(r.URL.Path) {
+		if s.cfg.WardMode && s.ward != nil && r.Body != nil {
+			body, _ := io.ReadAll(io.LimitReader(r.Body, 64<<10))
+			_ = r.Body.Close()
+			if names := handler.ExtractUsernamesJSON(body); len(names) > 0 && !s.ward.IsAnyApproved(names) {
+				s.log.Warn("ward: chan changeProfileInfo — username chua dang ky", "usernames", names)
+				w.Header().Set("Content-Type", "application/json; charset=utf-8")
+				w.Header().Set("X-B1s-Ward", "register-required")
+				if s.cfg.WardBlockNetwork {
+					w.WriteHeader(http.StatusForbidden)
+					_, _ = w.Write(handler.WardBlockedResponse())
+					return
+				}
+				w.WriteHeader(http.StatusOK)
+				_, _ = w.Write(handler.WardChangeProfileLockdownResponse())
+				return
+			}
+			r.Body = io.NopCloser(bytes.NewReader(body))
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write(handler.ChangeProfileInfoMockResponse())
@@ -526,7 +567,7 @@ func (s *proxyServer) writeVersion(w http.ResponseWriter) {
 		frames = len(s.catalog.Frames)
 	}
 	payload := map[string]any{
-		"ok":   true,
+		"ok":            true,
 		"service":       s.cfg.Service,
 		"version":       s.cfg.Version,
 		"started_at":    s.startedAt.UTC().Format(time.RFC3339),
