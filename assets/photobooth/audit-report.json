@@ -1,0 +1,2358 @@
+{
+ "total": 262,
+ "clean": 181,
+ "flagged": 81,
+ "dimensions": {
+  "1000x1000": 108,
+  "1200x1200": 77,
+  "1080x1080": 36,
+  "640x640": 24,
+  "1024x1024": 4,
+  "736x736": 4,
+  "722x1000": 1,
+  "948x948": 1,
+  "500x500": 1,
+  "1000x932": 1,
+  "720x720": 1,
+  "981x981": 1,
+  "720x704": 1,
+  "736x712": 1,
+  "1072x1200": 1
+ },
+ "opaqueRects": [
+  {
+   "id": "b1spotobot_1o_003",
+   "rect": 0,
+   "meanAlpha": 226.2,
+   "transparentFrac": 0.102
+  },
+  {
+   "id": "b1spotobot_1o_005",
+   "rect": 0,
+   "meanAlpha": 222.0,
+   "transparentFrac": 0.127
+  },
+  {
+   "id": "b1spotobot_1o_015",
+   "rect": 0,
+   "meanAlpha": 242.3,
+   "transparentFrac": 0.034
+  },
+  {
+   "id": "b1spotobot_1o_027",
+   "rect": 0,
+   "meanAlpha": 217.2,
+   "transparentFrac": 0.144
+  },
+  {
+   "id": "b1spotobot_1o_032",
+   "rect": 0,
+   "meanAlpha": 216.1,
+   "transparentFrac": 0.15
+  },
+  {
+   "id": "b1spotobot_1o_037",
+   "rect": 0,
+   "meanAlpha": 237.8,
+   "transparentFrac": 0.065
+  },
+  {
+   "id": "b1spotobot_1o_040",
+   "rect": 0,
+   "meanAlpha": 236.0,
+   "transparentFrac": 0.062
+  },
+  {
+   "id": "b1spotobot_1o_043",
+   "rect": 0,
+   "meanAlpha": 247.5,
+   "transparentFrac": 0.028
+  },
+  {
+   "id": "b1spotobot_1o_046",
+   "rect": 0,
+   "meanAlpha": 240.2,
+   "transparentFrac": 0.056
+  },
+  {
+   "id": "b1spotobot_1o_056",
+   "rect": 0,
+   "meanAlpha": 226.0,
+   "transparentFrac": 0.112
+  },
+  {
+   "id": "b1spotobot_1o_063",
+   "rect": 0,
+   "meanAlpha": 203.9,
+   "transparentFrac": 0.189
+  },
+  {
+   "id": "b1spotobot_1o_064",
+   "rect": 0,
+   "meanAlpha": 216.6,
+   "transparentFrac": 0.147
+  },
+  {
+   "id": "b1spotobot_1o_067",
+   "rect": 0,
+   "meanAlpha": 242.0,
+   "transparentFrac": 0.038
+  },
+  {
+   "id": "b1spotobot_1o_069",
+   "rect": 0,
+   "meanAlpha": 208.2,
+   "transparentFrac": 0.17
+  }
+ ],
+ "outOfBounds": [],
+ "heavyFiles": [
+  "b1spotobot_ghepdoi_001",
+  "b1spotobot_ghepdoi_002",
+  "b1spotobot_ghepdoi_003",
+  "b1spotobot_ghepdoi_004",
+  "b1spotobot_ghepdoi_005",
+  "b1spotobot_ghepdoi_006",
+  "b1spotobot_hanquoc_011",
+  "b1spotobot_hanquoc_013",
+  "b1spotobot_hanquoc_014",
+  "b1spotobot_hanquoc_015",
+  "b1spotobot_hanquoc_016",
+  "b1spotobot_codien_004",
+  "b1spotobot_codien_005",
+  "b1spotobot_codien_007",
+  "b1spotobot_codien_008",
+  "b1spotobot_codien_009",
+  "b1spotobot_codien_011",
+  "b1spotobot_codien_012",
+  "b1spotobot_codien_013",
+  "b1spotobot_codien_015",
+  "b1spotobot_codien_016",
+  "b1spotobot_giangsinh_001",
+  "b1spotobot_giangsinh_003",
+  "b1spotobot_giangsinh_004",
+  "b1spotobot_giangsinh_005",
+  "b1spotobot_trend_013",
+  "b1spotobot_mauanh_006",
+  "b1spotobot_1o_003",
+  "b1spotobot_1o_005",
+  "b1spotobot_1o_010",
+  "b1spotobot_1o_013",
+  "b1spotobot_1o_015",
+  "b1spotobot_1o_016",
+  "b1spotobot_1o_035",
+  "b1spotobot_1o_036",
+  "b1spotobot_1o_040",
+  "b1spotobot_1o_043",
+  "b1spotobot_1o_046",
+  "b1spotobot_1o_047",
+  "b1spotobot_1o_056",
+  "b1spotobot_1o_063",
+  "b1spotobot_1o_067",
+  "b1spotobot_1o_069",
+  "b1spotobot_1o_075",
+  "b1spotobot_2o_004",
+  "b1spotobot_2o_005",
+  "b1spotobot_2o_010",
+  "b1spotobot_2o_013",
+  "b1spotobot_2o_014",
+  "b1spotobot_2o_015",
+  "b1spotobot_2o_016",
+  "b1spotobot_2o_019",
+  "b1spotobot_2o_020",
+  "b1spotobot_2o_021",
+  "b1spotobot_3o_004",
+  "b1spotobot_3o_005",
+  "b1spotobot_3o_007",
+  "b1spotobot_3o_008",
+  "b1spotobot_3o_009",
+  "b1spotobot_3o_015",
+  "b1spotobot_3o_016",
+  "b1spotobot_3o_017",
+  "b1spotobot_3o_018",
+  "b1spotobot_4o_002",
+  "b1spotobot_4o_006",
+  "b1spotobot_4o_009",
+  "b1spotobot_4o_013",
+  "b1spotobot_4o_014",
+  "b1spotobot_4o_015",
+  "b1spotobot_4o_021",
+  "b1spotobot_4o_022",
+  "b1spotobot_4o_023",
+  "b1spotobot_4o_024",
+  "b1spotobot_4o_025",
+  "b1spotobot_4o_029"
+ ],
+ "frames": [
+  {
+   "id": "b1spotobot_ghepdoi_001",
+   "name": "Ghép Đôi Màu Hồng",
+   "cat": "duet_match_random",
+   "issues": [
+    "heavy:1019KB",
+    "slots_mismatch:slots=1,geo=2"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1019,
+   "transparentFracOverall": 0.389,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 29.8,
+     "transparentFrac": 0.877
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 41.1,
+     "transparentFrac": 0.832
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_002",
+   "name": "Ghép Đôi Hoa Hồng Đỏ",
+   "cat": "duet_match_random",
+   "issues": [
+    "heavy:960KB",
+    "slots_mismatch:slots=1,geo=2"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 960,
+   "transparentFracOverall": 0.573,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 63.1,
+     "transparentFrac": 0.73
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 68.3,
+     "transparentFrac": 0.714
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_003",
+   "name": "Ghép Đôi Tím Mộng Mơ",
+   "cat": "duet_match_random",
+   "issues": [
+    "heavy:1018KB",
+    "slots_mismatch:slots=1,geo=2"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1018,
+   "transparentFracOverall": 0.55,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 50.0,
+     "transparentFrac": 0.783
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 64.5,
+     "transparentFrac": 0.728
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_004",
+   "name": "Ghép Đôi Vũ Trụ Xanh",
+   "cat": "duet_match_random",
+   "issues": [
+    "heavy:993KB",
+    "slots_mismatch:slots=1,geo=2"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 993,
+   "transparentFracOverall": 0.566,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 48.0,
+     "transparentFrac": 0.791
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 59.8,
+     "transparentFrac": 0.745
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_005",
+   "name": "Ghép Đôi Gấu Mật Ong",
+   "cat": "duet_match_random",
+   "issues": [
+    "heavy:980KB",
+    "slots_mismatch:slots=1,geo=2"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 980,
+   "transparentFracOverall": 0.533,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 62.5,
+     "transparentFrac": 0.737
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 64.2,
+     "transparentFrac": 0.733
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_006",
+   "name": "Ghép Đôi Thỏ Hồng",
+   "cat": "duet_match_random",
+   "issues": [
+    "heavy:940KB",
+    "slots_mismatch:slots=1,geo=2"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 940,
+   "transparentFracOverall": 0.557,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 43.1,
+     "transparentFrac": 0.815
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 59.6,
+     "transparentFrac": 0.748
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_011",
+   "name": "Denim Xanh Đại Dương",
+   "cat": "photobooth_korean",
+   "issues": [
+    "heavy:955KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 955,
+   "transparentFracOverall": 0.643,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 27.3,
+     "transparentFrac": 0.879
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 38.1,
+     "transparentFrac": 0.838
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 38.0,
+     "transparentFrac": 0.838
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 48.6,
+     "transparentFrac": 0.792
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_013",
+   "name": "Dải Phim Đôi 2 Ảnh",
+   "cat": "photobooth_korean",
+   "issues": [
+    "heavy:1021KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1021,
+   "transparentFracOverall": 0.6,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 73.4,
+     "transparentFrac": 0.682
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 65.8,
+     "transparentFrac": 0.721
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_014",
+   "name": "Khung Đôi Tinh Tế 2 Ảnh",
+   "cat": "photobooth_korean",
+   "issues": [
+    "heavy:1299KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1299,
+   "transparentFracOverall": 0.541,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 46.2,
+     "transparentFrac": 0.789
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 62.4,
+     "transparentFrac": 0.742
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_015",
+   "name": "Ánh Sao Bạc Lấp Lánh",
+   "cat": "photobooth_korean",
+   "issues": [
+    "heavy:1192KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1192,
+   "transparentFracOverall": 0.573,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 46.9,
+     "transparentFrac": 0.793
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 58.4,
+     "transparentFrac": 0.752
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 64.6,
+     "transparentFrac": 0.729
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 82.3,
+     "transparentFrac": 0.665
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_016",
+   "name": "Hiện Đại Tối Giản",
+   "cat": "photobooth_korean",
+   "issues": [
+    "heavy:1071KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1071,
+   "transparentFracOverall": 0.627,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 30.4,
+     "transparentFrac": 0.863
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 39.7,
+     "transparentFrac": 0.829
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 42.4,
+     "transparentFrac": 0.821
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 55.5,
+     "transparentFrac": 0.77
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_004",
+   "name": "Sổ Tay Du Lịch Cổ Điển",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:904KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 904,
+   "transparentFracOverall": 0.631,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 29.6,
+     "transparentFrac": 0.874
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 39.7,
+     "transparentFrac": 0.832
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 43.5,
+     "transparentFrac": 0.82
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 54.9,
+     "transparentFrac": 0.773
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_005",
+   "name": "Hoàng Kim Sang Trọng",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:1566KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1566,
+   "transparentFracOverall": 0.552,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 65.5,
+     "transparentFrac": 0.717
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 69.3,
+     "transparentFrac": 0.691
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 74.4,
+     "transparentFrac": 0.674
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 80.0,
+     "transparentFrac": 0.653
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_007",
+   "name": "Du Ngoạn Cổ Điển",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:1006KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1006,
+   "transparentFracOverall": 0.622,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 29.7,
+     "transparentFrac": 0.875
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 38.7,
+     "transparentFrac": 0.837
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 45.2,
+     "transparentFrac": 0.808
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 51.7,
+     "transparentFrac": 0.785
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_008",
+   "name": "Báo Cũ Retro Vintage",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:1071KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1071,
+   "transparentFracOverall": 0.578,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 33.8,
+     "transparentFrac": 0.851
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 43.4,
+     "transparentFrac": 0.813
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 44.0,
+     "transparentFrac": 0.811
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 54.9,
+     "transparentFrac": 0.771
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_009",
+   "name": "Chấm Bi Nâu Vintage",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:1091KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1091,
+   "transparentFracOverall": 0.591,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 35.8,
+     "transparentFrac": 0.839
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 46.4,
+     "transparentFrac": 0.801
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 45.3,
+     "transparentFrac": 0.808
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 57.0,
+     "transparentFrac": 0.764
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_011",
+   "name": "Hello Kitty Nơ Hồng 4 Ô",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:1014KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1014,
+   "transparentFracOverall": 0.518,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 32.8,
+     "transparentFrac": 0.856
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 42.9,
+     "transparentFrac": 0.817
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 56.8,
+     "transparentFrac": 0.763
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 71.5,
+     "transparentFrac": 0.709
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_012",
+   "name": "Photobooth J97 Đom Đóm",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:1169KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1169,
+   "transparentFracOverall": 0.344,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 47.6,
+     "transparentFrac": 0.797
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 49.3,
+     "transparentFrac": 0.792
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 41.2,
+     "transparentFrac": 0.824
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 52.9,
+     "transparentFrac": 0.777
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_013",
+   "name": "Giáng Sinh Rực Rỡ 4 Ô",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:980KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 980,
+   "transparentFracOverall": 0.498,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 41.5,
+     "transparentFrac": 0.816
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 51.6,
+     "transparentFrac": 0.78
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 40.2,
+     "transparentFrac": 0.826
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 53.1,
+     "transparentFrac": 0.779
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_015",
+   "name": "Free Fire Huyền Thoại 4 Ô",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:1200KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1200,
+   "transparentFracOverall": 0.459,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 31.3,
+     "transparentFrac": 0.865
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 42.0,
+     "transparentFrac": 0.818
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 41.8,
+     "transparentFrac": 0.825
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 51.3,
+     "transparentFrac": 0.787
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_016",
+   "name": "Xuân 2027 Năm Mùi 4 Ô",
+   "cat": "photobooth_retro_luxury",
+   "issues": [
+    "heavy:1628KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1628,
+   "transparentFracOverall": 0.381,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 72.8,
+     "transparentFrac": 0.691
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 97.8,
+     "transparentFrac": 0.591
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 88.6,
+     "transparentFrac": 0.632
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 108.6,
+     "transparentFrac": 0.553
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_giangsinh_001",
+   "name": "Giáng Sinh Vòng Nguyệt Quế",
+   "cat": "holiday_winter",
+   "issues": [
+    "heavy:1220KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1220,
+   "transparentFracOverall": 0.585,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 67.2,
+     "transparentFrac": 0.709
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 65.1,
+     "transparentFrac": 0.722
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 84.4,
+     "transparentFrac": 0.633
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 73.8,
+     "transparentFrac": 0.689
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_giangsinh_003",
+   "name": "Bánh Gừng & Kẹo Noel",
+   "cat": "holiday_winter",
+   "issues": [
+    "heavy:1237KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1237,
+   "transparentFracOverall": 0.498,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 38.5,
+     "transparentFrac": 0.834
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 49.8,
+     "transparentFrac": 0.79
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 51.7,
+     "transparentFrac": 0.784
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 62.7,
+     "transparentFrac": 0.743
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_giangsinh_004",
+   "name": "Người Tuyết & Giáng Sinh",
+   "cat": "holiday_winter",
+   "issues": [
+    "heavy:1265KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1265,
+   "transparentFracOverall": 0.557,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 32.4,
+     "transparentFrac": 0.859
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 43.5,
+     "transparentFrac": 0.818
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 48.2,
+     "transparentFrac": 0.787
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 68.5,
+     "transparentFrac": 0.713
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_giangsinh_005",
+   "name": "Mùa Đông Băng Giá",
+   "cat": "holiday_winter",
+   "issues": [
+    "heavy:1350KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1350,
+   "transparentFracOverall": 0.545,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 44.1,
+     "transparentFrac": 0.808
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 55.8,
+     "transparentFrac": 0.758
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 64.7,
+     "transparentFrac": 0.73
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 77.4,
+     "transparentFrac": 0.681
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_013",
+   "name": "Poster Chị Chị Em Em 3",
+   "cat": "frame_trend_hot",
+   "issues": [
+    "heavy:1262KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1262,
+   "transparentFracOverall": 0.46,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 70.1,
+     "transparentFrac": 0.705
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_mauanh_006",
+   "name": "Hiệu Ứng Film",
+   "cat": "photo_effect_overlay",
+   "issues": [
+    "heavy:1997KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1997,
+   "transparentFracOverall": 0.0,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 133.4,
+     "transparentFrac": 0.0
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_003",
+   "name": "Ảnh Thờ Hài Hước",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1619KB",
+    "rect0_opaque:226.2"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1619,
+   "transparentFracOverall": 0.102,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 226.2,
+     "transparentFrac": 0.102
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_005",
+   "name": "Camera iPhone",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1523KB",
+    "rect0_opaque:222.0"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1523,
+   "transparentFracOverall": 0.127,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 222.0,
+     "transparentFrac": 0.127
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_010",
+   "name": "Khung Sắc Màu",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1147KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1147,
+   "transparentFracOverall": 0.462,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 78.2,
+     "transparentFrac": 0.682
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_013",
+   "name": "Denim Xé Viền",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1327KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1327,
+   "transparentFracOverall": 0.554,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 55.6,
+     "transparentFrac": 0.77
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_015",
+   "name": "Faker T1 Huyền Thoại",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1478KB",
+    "rect0_opaque:242.3"
+   ],
+   "width": 1000,
+   "height": 932,
+   "sizeKb": 1478,
+   "transparentFracOverall": 0.034,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 242.3,
+     "transparentFrac": 0.034
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_016",
+   "name": "Phim Hoài Niệm",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1050KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1050,
+   "transparentFracOverall": 0.623,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 53.4,
+     "transparentFrac": 0.78
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_018",
+   "name": "Hàn Toàn",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "slots_mismatch:slots=1,geo=2"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "sizeKb": 133,
+   "transparentFracOverall": 0.942,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 100.9,
+     "transparentFrac": 0.543
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 99.3,
+     "transparentFrac": 0.553
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_027",
+   "name": "Không Buông",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "rect0_opaque:217.2"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "sizeKb": 201,
+   "transparentFracOverall": 0.144,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 217.2,
+     "transparentFrac": 0.144
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_032",
+   "name": "Locket Camera",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "rect0_opaque:216.1"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "sizeKb": 64,
+   "transparentFracOverall": 0.15,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 216.1,
+     "transparentFrac": 0.15
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_035",
+   "name": "Luffy One Piece",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1710KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1710,
+   "transparentFracOverall": 0.309,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 173.6,
+     "transparentFrac": 0.309
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_036",
+   "name": "Mất Tín Hiệu",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:983KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 983,
+   "transparentFracOverall": 0.628,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 53.0,
+     "transparentFrac": 0.78
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_037",
+   "name": "Mặt Mộc Tự Tin",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "rect0_opaque:237.8"
+   ],
+   "width": 640,
+   "height": 640,
+   "sizeKb": 366,
+   "transparentFracOverall": 0.065,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 237.8,
+     "transparentFrac": 0.065
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_040",
+   "name": "Meme Mèo Bựa",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1403KB",
+    "rect0_opaque:236.0"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1403,
+   "transparentFracOverall": 0.062,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 236.0,
+     "transparentFrac": 0.062
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_043",
+   "name": "Messi Huyền Thoại",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1194KB",
+    "rect0_opaque:247.5"
+   ],
+   "width": 981,
+   "height": 981,
+   "sizeKb": 1194,
+   "transparentFracOverall": 0.028,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 247.5,
+     "transparentFrac": 0.028
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_046",
+   "name": "Tranh Mona Lisa",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1783KB",
+    "rect0_opaque:240.2"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1783,
+   "transparentFracOverall": 0.056,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 240.2,
+     "transparentFrac": 0.056
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_047",
+   "name": "Nền Mưa Buồn",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:917KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 917,
+   "transparentFracOverall": 0.865,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 14.3,
+     "transparentFrac": 0.865
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_056",
+   "name": "Ronaldo Nâng Cúp",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:918KB",
+    "rect0_opaque:226.0"
+   ],
+   "width": 736,
+   "height": 736,
+   "sizeKb": 918,
+   "transparentFracOverall": 0.112,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 226.0,
+     "transparentFrac": 0.112
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_063",
+   "name": "Spotify Hồng",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:937KB",
+    "rect0_opaque:203.9"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 937,
+   "transparentFracOverall": 0.189,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 203.9,
+     "transparentFrac": 0.189
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_064",
+   "name": "Spotify PC",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "rect0_opaque:216.6"
+   ],
+   "width": 720,
+   "height": 704,
+   "sizeKb": 744,
+   "transparentFracOverall": 0.147,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 216.6,
+     "transparentFrac": 0.147
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_067",
+   "name": "Thể Hình Gym",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1726KB",
+    "rect0_opaque:242.0"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1726,
+   "transparentFracOverall": 0.038,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 242.0,
+     "transparentFrac": 0.038
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_069",
+   "name": "Thư Tình 1 Ô",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1807KB",
+    "rect0_opaque:208.2"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1807,
+   "transparentFracOverall": 0.17,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 208.2,
+     "transparentFrac": 0.17
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_075",
+   "name": "Y2K Bạc Hologram",
+   "cat": "pb_1shot_collection",
+   "issues": [
+    "heavy:1118KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1118,
+   "transparentFracOverall": 0.602,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 58.2,
+     "transparentFrac": 0.76
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_004",
+   "name": "Cưới Chạy Vespa 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:1628KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1628,
+   "transparentFracOverall": 0.049,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 98.6,
+     "transparentFrac": 0.587
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 95.1,
+     "transparentFrac": 0.606
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_005",
+   "name": "Đi Chơi Thôi 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:1344KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1344,
+   "transparentFracOverall": 0.522,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 40.2,
+     "transparentFrac": 0.827
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 43.7,
+     "transparentFrac": 0.817
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_010",
+   "name": "Lên Đồ 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:1508KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1508,
+   "transparentFracOverall": 0.397,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 67.2,
+     "transparentFrac": 0.719
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 89.5,
+     "transparentFrac": 0.635
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_013",
+   "name": "Giáng Sinh 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:1455KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1455,
+   "transparentFracOverall": 0.272,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 33.8,
+     "transparentFrac": 0.851
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 55.9,
+     "transparentFrac": 0.768
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_014",
+   "name": "Khỉ Con Đáng Yêu 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:1966KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1966,
+   "transparentFracOverall": 0.079,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 87.8,
+     "transparentFrac": 0.629
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 120.2,
+     "transparentFrac": 0.507
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_015",
+   "name": "Outfit Check 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:1134KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1134,
+   "transparentFracOverall": 0.551,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 26.7,
+     "transparentFrac": 0.887
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 53.4,
+     "transparentFrac": 0.778
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_016",
+   "name": "Polaroid Vintage 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:1097KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1097,
+   "transparentFracOverall": 0.392,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 48.3,
+     "transparentFrac": 0.793
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 69.8,
+     "transparentFrac": 0.712
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_019",
+   "name": "The Love 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:928KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 928,
+   "transparentFracOverall": 0.314,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 32.8,
+     "transparentFrac": 0.859
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 57.4,
+     "transparentFrac": 0.761
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_020",
+   "name": "Thư Tình 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:1504KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1504,
+   "transparentFracOverall": 0.142,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 64.1,
+     "transparentFrac": 0.727
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 90.3,
+     "transparentFrac": 0.627
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_021",
+   "name": "Tin Nóng 2 Ô",
+   "cat": "pb_2shot_collection",
+   "issues": [
+    "heavy:1132KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1132,
+   "transparentFracOverall": 0.556,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 40.0,
+     "transparentFrac": 0.831
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 78.3,
+     "transparentFrac": 0.677
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_004",
+   "name": "Da Báo Cá Tính 3 Ô",
+   "cat": "pb_3shot_collection",
+   "issues": [
+    "heavy:1322KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1322,
+   "transparentFracOverall": 0.318,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 33.4,
+     "transparentFrac": 0.84
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 34.3,
+     "transparentFrac": 0.852
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 54.0,
+     "transparentFrac": 0.771
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_005",
+   "name": "Trái Cây Cute 3 Ô",
+   "cat": "pb_3shot_collection",
+   "issues": [
+    "heavy:1821KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1821,
+   "transparentFracOverall": 0.053,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 101.8,
+     "transparentFrac": 0.575
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 107.5,
+     "transparentFrac": 0.547
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 108.9,
+     "transparentFrac": 0.544
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_007",
+   "name": "Hẹn Nha 3 Ô",
+   "cat": "pb_3shot_collection",
+   "issues": [
+    "heavy:1201KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1201,
+   "transparentFracOverall": 0.448,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 75.1,
+     "transparentFrac": 0.689
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 67.6,
+     "transparentFrac": 0.717
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 82.6,
+     "transparentFrac": 0.66
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_008",
+   "name": "Hội Bạn Thân 3 Ô",
+   "cat": "pb_3shot_collection",
+   "issues": [
+    "heavy:956KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 956,
+   "transparentFracOverall": 0.549,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 47.6,
+     "transparentFrac": 0.798
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 50.3,
+     "transparentFrac": 0.789
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 56.3,
+     "transparentFrac": 0.77
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_009",
+   "name": "Love So Much 3 Ô",
+   "cat": "pb_3shot_collection",
+   "issues": [
+    "heavy:1129KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1129,
+   "transparentFracOverall": 0.251,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 25.3,
+     "transparentFrac": 0.884
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 77.8,
+     "transparentFrac": 0.669
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 114.0,
+     "transparentFrac": 0.534
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_015",
+   "name": "Polaroid 3 Ô",
+   "cat": "pb_3shot_collection",
+   "issues": [
+    "heavy:1004KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1004,
+   "transparentFracOverall": 0.114,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 56.9,
+     "transparentFrac": 0.752
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 59.4,
+     "transparentFrac": 0.744
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 89.7,
+     "transparentFrac": 0.633
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_016",
+   "name": "Polaroid Cổ Điển 3 Ô",
+   "cat": "pb_3shot_collection",
+   "issues": [
+    "heavy:1625KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1625,
+   "transparentFracOverall": 0.09,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 84.3,
+     "transparentFrac": 0.499
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 90.5,
+     "transparentFrac": 0.544
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 112.6,
+     "transparentFrac": 0.471
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_017",
+   "name": "Taste of Love 3 Ô",
+   "cat": "pb_3shot_collection",
+   "issues": [
+    "heavy:1202KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1202,
+   "transparentFracOverall": 0.503,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 75.3,
+     "transparentFrac": 0.688
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 86.8,
+     "transparentFrac": 0.643
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 76.3,
+     "transparentFrac": 0.688
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_018",
+   "name": "Đĩa Vinyl 3 Ô",
+   "cat": "pb_3shot_collection",
+   "issues": [
+    "heavy:1260KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1260,
+   "transparentFracOverall": 0.235,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 110.1,
+     "transparentFrac": 0.553
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 100.7,
+     "transparentFrac": 0.591
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 97.8,
+     "transparentFrac": 0.601
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_002",
+   "name": "Berry Days 4 Ô",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:956KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 956,
+   "transparentFracOverall": 0.597,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 43.4,
+     "transparentFrac": 0.812
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 50.7,
+     "transparentFrac": 0.789
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 62.2,
+     "transparentFrac": 0.741
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 68.1,
+     "transparentFrac": 0.724
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_006",
+   "name": "Denim Xé 2x2",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:1121KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1121,
+   "transparentFracOverall": 0.604,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 39.1,
+     "transparentFrac": 0.826
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 47.8,
+     "transparentFrac": 0.796
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 48.7,
+     "transparentFrac": 0.793
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 58.1,
+     "transparentFrac": 0.762
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_009",
+   "name": "Fairy Film 4 Ô",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:1040KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1040,
+   "transparentFracOverall": 0.497,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 28.1,
+     "transparentFrac": 0.868
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 39.9,
+     "transparentFrac": 0.829
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 40.8,
+     "transparentFrac": 0.823
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 52.1,
+     "transparentFrac": 0.785
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_013",
+   "name": "Happy Snap 4 Ô",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:938KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 938,
+   "transparentFracOverall": 0.621,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 44.1,
+     "transparentFrac": 0.809
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 53.1,
+     "transparentFrac": 0.778
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 53.2,
+     "transparentFrac": 0.78
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 61.4,
+     "transparentFrac": 0.749
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_014",
+   "name": "Hologram 4Cut",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:1103KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1103,
+   "transparentFracOverall": 0.596,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 57.0,
+     "transparentFrac": 0.752
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 62.8,
+     "transparentFrac": 0.735
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 66.5,
+     "transparentFrac": 0.723
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 81.0,
+     "transparentFrac": 0.67
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_015",
+   "name": "I Love You 4 Ô",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:1036KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1036,
+   "transparentFracOverall": 0.41,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 29.5,
+     "transparentFrac": 0.87
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 53.8,
+     "transparentFrac": 0.773
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 47.4,
+     "transparentFrac": 0.794
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 52.2,
+     "transparentFrac": 0.786
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_021",
+   "name": "Razzle 4 Ô",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:922KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 922,
+   "transparentFracOverall": 0.606,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 30.6,
+     "transparentFrac": 0.862
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 31.9,
+     "transparentFrac": 0.859
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 38.1,
+     "transparentFrac": 0.835
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 52.9,
+     "transparentFrac": 0.781
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_022",
+   "name": "Giấy Xé 4Cut",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:1116KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1116,
+   "transparentFracOverall": 0.583,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 47.2,
+     "transparentFrac": 0.793
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 54.6,
+     "transparentFrac": 0.77
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 50.9,
+     "transparentFrac": 0.785
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 60.1,
+     "transparentFrac": 0.754
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_023",
+   "name": "Scrapbook 4 Ô",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:1328KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1328,
+   "transparentFracOverall": 0.355,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 70.4,
+     "transparentFrac": 0.703
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 65.4,
+     "transparentFrac": 0.727
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 65.4,
+     "transparentFrac": 0.727
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 87.7,
+     "transparentFrac": 0.645
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_024",
+   "name": "Scrapbook Đỏ 4 Ô",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:1402KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1402,
+   "transparentFracOverall": 0.31,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 40.5,
+     "transparentFrac": 0.821
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 52.9,
+     "transparentFrac": 0.78
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 52.7,
+     "transparentFrac": 0.779
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 74.5,
+     "transparentFrac": 0.698
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_025",
+   "name": "Scrapbook Giấy Xé 4 Ô",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:1169KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1169,
+   "transparentFracOverall": 0.541,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 46.3,
+     "transparentFrac": 0.797
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 53.1,
+     "transparentFrac": 0.775
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 52.7,
+     "transparentFrac": 0.777
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 58.4,
+     "transparentFrac": 0.759
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_029",
+   "name": "Sky Diary 4 Ô",
+   "cat": "pb_4shot_collection",
+   "issues": [
+    "heavy:1044KB"
+   ],
+   "width": 1000,
+   "height": 1000,
+   "sizeKb": 1044,
+   "transparentFracOverall": 0.617,
+   "rectStats": [
+    {
+     "rect": 0,
+     "meanAlpha": 40.9,
+     "transparentFrac": 0.823
+    },
+    {
+     "rect": 1,
+     "meanAlpha": 46.6,
+     "transparentFrac": 0.803
+    },
+    {
+     "rect": 2,
+     "meanAlpha": 54.3,
+     "transparentFrac": 0.771
+    },
+    {
+     "rect": 3,
+     "meanAlpha": 57.1,
+     "transparentFrac": 0.766
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_khac_001",
+   "name": "Trước Và Sau",
+   "cat": "",
+   "issues": [
+    "missing_geo",
+    "slots_mismatch:slots=2,geo=0"
+   ],
+   "width": 1200,
+   "height": 1200,
+   "sizeKb": 710,
+   "transparentFracOverall": 0.651,
+   "rectStats": []
+  }
+ ]
+}
