@@ -2,15 +2,15 @@
  * B1sTeam — LocketGold (Free)
  * Per IP token bucket rate limiter.
  *
- * 240 queries / 10 minutes per IP (burst đủ cho app khởi động + tra cứu
- * lặp lại, refill ~24/phút vẫn chặn lạm dụng). Bucket nằm trong module
- * scope Map (mỗi isolate một Map) và evict lười khi hết hạn.
+ * 2000 queries / 10 minutes per IP (burst đủ cho cả hộ gia đình/NAT dùng
+ * chung một IP mở app đồng loạt; refill ~200/phút vẫn chặn lạm dụng).
+ * Bucket nằm trong module scope Map (mỗi isolate một Map), evict lười.
  *
  * @module ratelimit
  */
 
 /** Number of queries allowed inside the window. */
-export const DEFAULT_LIMIT = 240;
+export const DEFAULT_LIMIT = 2000;
 
 /** Length of the window (ms). */
 export const DEFAULT_WINDOW_MS = 10 * 60 * 1000;
