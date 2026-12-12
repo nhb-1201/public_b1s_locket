@@ -16,6 +16,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"log/slog"
 	"net"
 	"net/http"
@@ -155,7 +156,7 @@ func main() {
 		ReadTimeout:       60 * time.Second,
 		WriteTimeout:      120 * time.Second,
 		IdleTimeout:       120 * time.Second,
-		ErrorLog:          slog.NewLogLogger(logger.Handler(), slog.LevelWarn),
+		ErrorLog:          httpErrorLogger(logger),
 	}
 
 	mitmLn, err := net.Listen("tcp", mitmSrv.Addr)
@@ -215,6 +216,34 @@ func newLogger(level string) *slog.Logger {
 		}
 	}
 	return slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: lvl}))
+}
+
+// httpErrorLogger bọc slog của http.Server nhưng nuốt các dòng "TLS handshake
+// error" — đó là nhiễu từ health-check TCP và máy quét cổng (kết nối mở rồi đóng
+// trước khi bắt tay xong), không phải lỗi app; giữ log sạch để lộ lỗi thật.
+type dropTLSHandshakeHandler struct{ next slog.Handler }
+
+func (h dropTLSHandshakeHandler) Enabled(ctx context.Context, level slog.Level) bool {
+	return h.next.Enabled(ctx, level)
+}
+
+func (h dropTLSHandshakeHandler) Handle(ctx context.Context, r slog.Record) error {
+	if strings.Contains(r.Message, "TLS handshake error") {
+		return nil
+	}
+	return h.next.Handle(ctx, r)
+}
+
+func (h dropTLSHandshakeHandler) WithAttrs(attrs []slog.Attr) slog.Handler {
+	return dropTLSHandshakeHandler{next: h.next.WithAttrs(attrs)}
+}
+
+func (h dropTLSHandshakeHandler) WithGroup(name string) slog.Handler {
+	return dropTLSHandshakeHandler{next: h.next.WithGroup(name)}
+}
+
+func httpErrorLogger(l *slog.Logger) *log.Logger {
+	return slog.NewLogLogger(dropTLSHandshakeHandler{next: l.Handler()}, slog.LevelWarn)
 }
 
 // loadRootCA load Root CA tu env (base64/PEM) roi fallback ve file tren dia.

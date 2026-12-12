@@ -29,15 +29,11 @@ function Test-PortListen([int]$Port) {
 
 # Local proxy: static server :18080 (DoH qua tunnel) + MITM TLS tren :18443.
 # Modem forward WAN 443 -> LAN 192.168.1.212:18443 (rule co san tu truoc).
-# SONG SONG IPv4 + IPv6 cua chinh may nay (LOCAL_IPV4=1, LOCAL_MITM_IPV6=1):
-#   A    = IPv4 cong cong cua may (tu detect, cache 5 phut) — di qua modem
-#          forward o tren thi client IPv4 moi toi duoc.
-#   AAAA = IPv6 toan cau cua may: preferred MOI NHAT dung truoc, dia chi on dinh
-#          theo MAC lam du phong — tu xoay khi prefix doi, cache lam tuoi nen o
-#          goroutine rieng (khong chan truy van), giu dia chi cu toi da 5 phut
-#          khi mang chap chon de tranh sap dap an.
-# Fly chi con la lop cuu: khi khong lay duoc IPv4 local, A tro Fly (va probe
-# /health/fly cua watchdog van dung FLY_PROXY_IP de chap nhan).
+# IPv6 LA DUONG CHINH: AAAA = IPv6 toan cau cua may nay (preferred MOI NHAT dung
+# truoc, dia chi on dinh theo MAC lam du phong — tu xoay khi prefix doi, cache
+# lam tuoi nen o goroutine rieng, giu dia chi cu toi da 5 phut khi mang chap chon).
+# IPv4 LOCAL DA LOAI BO (LOCAL_IPV4=0): modem/VNPT khong cho duong IPv4 vao nha.
+# IPv4 FLY LA DU PHONG: ban ghi A tro Fly — khi mat IPv6, app tu di qua Fly.
 # Path token: sinh 1 lan tu dong, luu o file local (khong commit repo).
 # Ho so iOS moi se dung ServerURL https://locket-doh.b1s.id.vn/<token>/fly/dns-query
 $tokenFile = Join-Path $LocalDir "doh-token.txt"
@@ -70,7 +66,7 @@ foreach ($logName in @("proxy-out.log", "proxy-err.log", "tunnel-out.log", "tunn
 if (-not (Test-PortListen 18080)) {
   $env:FLY_PROXY_IP = "50.31.246.73"
   $env:LOCAL_MITM_IPV6 = "1"
-  $env:LOCAL_IPV4 = "1"
+  $env:LOCAL_IPV4 = "0"
   $env:LOCAL_AUTO_ALLOC = "1"
   $env:ROOT_CA_FILE = Join-Path $RepoRoot "ca\root-ca.crt"
   $env:ROOT_CA_KEY_FILE = "D:\gcmo-project\b1steam-dns-separate\certs\b1steam-root-ca.key"

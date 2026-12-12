@@ -17,8 +17,8 @@ primary_region = "sin"
   PORT = "8443"
   STATIC_PORT = "8080"
   LOG_LEVEL = "info"
-  # Go tu dieu tiet RAM theo gioi han mem (VM 1GB) — on dinh, khong phinh.
-  GOMEMLIMIT = "768MiB"
+  # Go tu dieu tiet RAM theo gioi han mem (VM 512MB) — on dinh, khong phinh.
+  GOMEMLIMIT = "384MiB"
   MITM_SANS = "api.revenuecat.com,api.rc-backup.com,rev.cat,firebaseremoteconfig.googleapis.com,firebaseremoteconfig.google.com,www.remoteconfig.googleapis.com,firebaseremoteconfigrealtime.googleapis.com,api.locketcamera.com,cdn.locketcamera.com,public.locketcamera.com,locket.camera,us-central1-locket-4252a.cloudfunctions.net,firebasestorage.googleapis.com,storage.googleapis.com,firebaselogging.googleapis.com,identitytoolkit.googleapis.com,securetoken.googleapis.com,firestore.googleapis.com,firebase.googleapis.com"
   FRAME_WORKERS = "https://b1steam-frames-1.nhb-120111.workers.dev,https://b1steam-frames-2.nhb-120111.workers.dev,https://b1steam-frames-3.nhb-120111.workers.dev,https://b1steam-frames-4.nhb-120111.workers.dev,https://b1steam-frames-5.nhb-120111.workers.dev,https://b1steam-frames-6.nhb-120111.workers.dev"
   RATE_MITM_BURST = "3000"
@@ -65,6 +65,6 @@ primary_region = "sin"
     port = 8080
 
 [[vm]]
-  memory = "1gb"
+  memory = "512mb"
   cpu_kind = "shared"
-  cpus = 2
+  cpus = 1
