@@ -41,6 +41,11 @@ func (s *proxyServer) newStaticServer() *http.Server {
 		s.writeVersion(w)
 	})
 
+	// DoH tren chinh may Fly (du phong san sang thay Cloudflare Worker khi
+	// cat DNS doh.b1s.id.vn sang Fly — logic giong hetht Worker b1steam-dns).
+	mux.HandleFunc("/fly/dns-query", handleFlyDNS)
+	mux.HandleFunc("/health/fly", handleHealthFly)
+
 	mux.HandleFunc("/robots.txt", robotsHandler)
 
 	mux.HandleFunc("/B1sTeam-LocketGold.mobileconfig", func(w http.ResponseWriter, r *http.Request) {

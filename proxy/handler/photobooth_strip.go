@@ -605,7 +605,14 @@ func BurnPhotoboothStrip(ctx context.Context, photoURL, filterID, authHeader str
 	if err != nil {
 		return nil, true, err
 	}
-	snapshot, _ := addToStripSession(key, photoURL, thumb, len(rects))
+	// Ưu tiên phiên strip ở backend D1 (mọi máy Fly dùng chung, scale ngang
+	// không sót ô); backend lỗi thì fallback phiên RAM của máy này.
+	snapshot, stripComplete, remoteHandled := addToStripSessionRemote(c, key, frame.ID, photoURL, thumb, len(rects))
+	if !remoteHandled {
+		snapshot, stripComplete = addToStripSession(key, photoURL, thumb, len(rects))
+	} else {
+		log.Printf("photobooth strip: remote session filter=%s photos=%d complete=%v", frame.ID, len(snapshot), stripComplete)
+	}
 
 	frameBytes, err := fetchFrameBytesCached(c, frameURL)
 	if err != nil {
