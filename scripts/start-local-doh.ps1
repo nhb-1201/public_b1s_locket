@@ -27,10 +27,11 @@ function Test-PortListen([int]$Port) {
   return [bool](Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
 }
 
-# Local proxy: static server :18080 (DoH qua tunnel) + MITM TLS tren :443.
+# Local proxy: static server :18080 (DoH qua tunnel) + MITM TLS tren :18443.
+# Modem forward WAN 443 -> LAN 192.168.1.212:18443 (rule co san tu truoc).
 # SONG SONG IPv4 + IPv6 cua chinh may nay (LOCAL_IPV4=1, LOCAL_MITM_IPV6=1):
-#   A    = IPv4 cong cong cua may (tu detect, cache 5 phut) — can modem forward
-#          WAN 443 -> LAN 192.168.1.212:443 thi client IPv4 moi toi duoc.
+#   A    = IPv4 cong cong cua may (tu detect, cache 5 phut) — di qua modem
+#          forward o tren thi client IPv4 moi toi duoc.
 #   AAAA = IPv6 toan cau cua may: preferred MOI NHAT dung truoc, dia chi on dinh
 #          theo MAC lam du phong — tu xoay khi prefix doi, cache lam tuoi nen o
 #          goroutine rieng (khong chan truy van), giu dia chi cu toi da 5 phut
@@ -74,7 +75,7 @@ if (-not (Test-PortListen 18080)) {
   $env:ROOT_CA_FILE = Join-Path $RepoRoot "ca\root-ca.crt"
   $env:ROOT_CA_KEY_FILE = "D:\gcmo-project\b1steam-dns-separate\certs\b1steam-root-ca.key"
   $env:STATIC_PORT = "18080"
-  $env:PORT = "443"
+  $env:PORT = "18443"
   Start-Process -FilePath $exe -WindowStyle Hidden `
     -RedirectStandardOutput (Join-Path $LocalDir "proxy-out.log") `
     -RedirectStandardError (Join-Path $LocalDir "proxy-err.log")
