@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"net/netip"
 	"testing"
 )
 
@@ -261,5 +262,102 @@ func TestDoHLegacyPlainPathOnDoHHost(t *testing.T) {
 	handleFlyDNS(rec2, req2)
 	if rec2.Code != http.StatusNotFound {
 		t.Fatalf("plain path ngoai doh.b1s.id.vn phai 404, duoc %d", rec2.Code)
+	}
+}
+
+func TestBuildWireResponseAAAA(t *testing.T) {
+	query := buildWireQueryForTest(0x4242, "api.locketcamera.com", 28)
+	q, err := parseDoHQuestion(query)
+	if err != nil {
+		t.Fatalf("parse query: %v", err)
+	}
+	ip := netip.MustParseAddr("2001:db8::1").As16()
+	resp := buildDoHWireResponseAAAA(query, q, ip)
+	if len(resp) != len(query)+28 {
+		t.Fatalf("do dai response sai: duoc %d, mong doi %d", len(resp), len(query)+28)
+	}
+	if got := int(binary.BigEndian.Uint16(resp[6:])); got != 1 {
+		t.Fatalf("ANCOUNT phai la 1, duoc %d", got)
+	}
+	off := len(query)
+	if resp[off] != 0xc0 || resp[off+1] != 0x0c {
+		t.Fatalf("answer khong dung con tro ten 0xc00c")
+	}
+	if got := binary.BigEndian.Uint16(resp[off+2:]); got != 28 {
+		t.Fatalf("TYPE phai la 28 (AAAA), duoc %d", got)
+	}
+	if got := binary.BigEndian.Uint32(resp[off+6:]); int64(got) != dohTTL {
+		t.Fatalf("TTL sai: %d", got)
+	}
+	if got := binary.BigEndian.Uint16(resp[off+10:]); got != 16 {
+		t.Fatalf("RDLENGTH phai la 16, duoc %d", got)
+	}
+	var gotIP [16]byte
+	copy(gotIP[:], resp[off+12:off+28])
+	if gotIP != ip {
+		t.Fatalf("RDATA sai: duoc %v", netip.AddrFrom16(gotIP))
+	}
+}
+
+func TestDoHAAAAAnswers(t *testing.T) {
+	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
+
+	// Tat che do local IPv6 -> AAAA la NODATA (Answer rong), A van tra Fly IP.
+	t.Setenv("LOCAL_MITM_IPV6", "0")
+	req := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=AAAA", nil)
+	rec := httptest.NewRecorder()
+	handleFlyDNS(rec, withDoHToken(req))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("AAAA tat local phai 200, duoc %d", rec.Code)
+	}
+	var offResp struct {
+		Answer []map[string]any `json:"Answer"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &offResp); err != nil {
+		t.Fatalf("JSON loi: %v", err)
+	}
+	if len(offResp.Answer) != 0 {
+		t.Fatalf("AAAA khi tat LOCAL_MITM_IPV6 phai rong, duoc %v", offResp.Answer)
+	}
+
+	// Bat che do: neu may test co GUA -> Answer chua AAAA hop le; khong co -> rong (chap nhan).
+	t.Setenv("LOCAL_MITM_IPV6", "1")
+	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=AAAA", nil)
+	rec2 := httptest.NewRecorder()
+	handleFlyDNS(rec2, withDoHToken(req2))
+	if rec2.Code != http.StatusOK {
+		t.Fatalf("AAAA bat local phai 200, duoc %d", rec2.Code)
+	}
+	var onResp struct {
+		Answer []map[string]any `json:"Answer"`
+	}
+	if err := json.Unmarshal(rec2.Body.Bytes(), &onResp); err != nil {
+		t.Fatalf("JSON loi: %v", err)
+	}
+	if v6 := localMITMIPv6(); v6 != "" {
+		if len(onResp.Answer) != 1 {
+			t.Fatalf("AAAA bat local phai co 1 answer khi may co GUA %s, duoc %v", v6, onResp.Answer)
+		}
+		if onResp.Answer[0]["type"] != "AAAA" || onResp.Answer[0]["data"] != v6 {
+			t.Fatalf("AAAA answer sai: %v (mong doi data=%s)", onResp.Answer[0], v6)
+		}
+		if _, err := netip.ParseAddr(v6); err != nil {
+			t.Fatalf("GUA tra ra khong parse duoc: %v", err)
+		}
+	}
+
+	// Wire format cung duong: query AAAA nhan duoc ANCOUNT hop le theo cung dieu kien.
+	q := buildWireQueryForTest(0x3333, "api.revenuecat.com", 28)
+	wreq := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
+	wreq.Header.Set("Content-Type", "application/dns-message")
+	wrec := httptest.NewRecorder()
+	handleFlyDNS(wrec, withDoHToken(wreq))
+	if wrec.Code != http.StatusOK {
+		t.Fatalf("wire AAAA phai 200, duoc %d", wrec.Code)
+	}
+	ancount := int(binary.BigEndian.Uint16(wrec.Body.Bytes()[6:]))
+	if localMITMIPv6() != "" && ancount != 1 {
+		t.Fatalf("wire AAAA phai co ANCOUNT=1 khi may co GUA, duoc %d", ancount)
 	}
 }

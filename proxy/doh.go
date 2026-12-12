@@ -24,6 +24,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/netip"
 	"os"
 	"strings"
 	"sync"
@@ -60,6 +61,53 @@ func dohWhitelisted(host string) bool {
 
 func dohFlyIPString() string {
 	return strings.TrimSpace(os.Getenv("FLY_PROXY_IP"))
+}
+
+// Chế độ MITM local qua IPv6 (chỉ bật trên máy nhà bằng LOCAL_MITM_IPV6=1):
+// DoH trả thêm bản ghi AAAA = IPv6 toàn cầu hiện tại của chính máy này cho host
+// allow-list. iPhone có IPv6 sẽ nối thẳng tới MITM local trên cổng 443; chưa có
+// IPv6 hoặc máy nhà chết → bản ghi A trỏ Fly vẫn là fallback (Happy Eyeballs).
+// Địa chỉ đọc từ hệ điều hành theo thời gian thực (cache 15s) nên prefix có đổi
+// theo phiên PPPoE cũng tự cập nhật — không cần IP tĩnh hay port-forward IPv4.
+var (
+	localV6Mu     sync.Mutex
+	localV6Cache  string
+	localV6Cached time.Time
+)
+
+func localMITMIPv6() string {
+	if strings.TrimSpace(os.Getenv("LOCAL_MITM_IPV6")) != "1" {
+		return ""
+	}
+	localV6Mu.Lock()
+	defer localV6Mu.Unlock()
+	if !localV6Cached.IsZero() && time.Since(localV6Cached) < 15*time.Second {
+		return localV6Cache
+	}
+	localV6Cache = pickLocalGUA()
+	localV6Cached = time.Now()
+	return localV6Cache
+}
+
+func pickLocalGUA() string {
+	addrs, err := net.InterfaceAddrs()
+	if err != nil {
+		return ""
+	}
+	for _, a := range addrs {
+		ipnet, ok := a.(*net.IPNet)
+		if !ok {
+			continue
+		}
+		ip := ipnet.IP
+		if ip.To4() != nil || ip.IsLoopback() || ip.IsLinkLocalUnicast() || ip.IsPrivate() {
+			continue
+		}
+		if ip.IsGlobalUnicast() {
+			return ip.String()
+		}
+	}
+	return ""
 }
 
 func dohFlyIPBytes() [4]byte {
@@ -242,6 +290,31 @@ func buildDoHWireResponse(query []byte, q *dohQuestion, ip [4]byte, hasIP bool) 
 	return out
 }
 
+// buildDoHWireResponseAAAA dựng response wire cho bản ghi AAAA (RDATA 16 byte).
+func buildDoHWireResponseAAAA(query []byte, q *dohQuestion, ip [16]byte) []byte {
+	questionBytes := query[12:q.end]
+	out := make([]byte, 12+len(questionBytes)+28)
+	copy(out[0:2], query[0:2])
+	flags := uint16(0x8000) // QR
+	if len(query) >= 3 && query[2]&0x01 != 0 {
+		flags |= 0x0100 // RD copy
+	}
+	flags |= 0x0080 // RA
+	binary.BigEndian.PutUint16(out[2:], flags)
+	binary.BigEndian.PutUint16(out[4:], 1) // QDCOUNT
+	binary.BigEndian.PutUint16(out[6:], 1) // ANCOUNT
+	copy(out[12:], questionBytes)
+	off := 12 + len(questionBytes)
+	out[off] = 0xc0
+	out[off+1] = 0x0c
+	binary.BigEndian.PutUint16(out[off+2:], 28) // TYPE AAAA
+	binary.BigEndian.PutUint16(out[off+4:], 1)  // CLASS IN
+	binary.BigEndian.PutUint32(out[off+6:], dohTTL)
+	binary.BigEndian.PutUint16(out[off+10:], 16)
+	copy(out[off+12:], ip[:])
+	return out
+}
+
 func dohForwardWire(ctx context.Context, query []byte) ([]byte, error) {
 	var lastErr error
 	for _, ep := range dohUpstreams {
@@ -396,6 +469,14 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/dns-message")
 		w.Header().Set("Cache-Control", "public, max-age=60, s-maxage=60")
 		if dohWhitelisted(q.name) {
+			if q.qtype == 28 && q.class == 1 {
+				if v6 := localMITMIPv6(); v6 != "" {
+					if addr, err := netip.ParseAddr(v6); err == nil && addr.Is6() && !addr.Is4In6() {
+						_, _ = w.Write(buildDoHWireResponseAAAA(query, q, addr.As16()))
+						return
+					}
+				}
+			}
 			hasIP := q.qtype == 1 && q.class == 1
 			_, _ = w.Write(buildDoHWireResponse(query, q, dohFlyIPBytes(), hasIP))
 			return
@@ -430,6 +511,11 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 		}
 		if qtype == "A" || qtype == "ANY" {
 			answer["Answer"] = []any{map[string]any{"name": name, "type": "A", "TTL": dohTTL, "data": dohFlyIPString()}}
+		}
+		if qtype == "AAAA" {
+			if v6 := localMITMIPv6(); v6 != "" {
+				answer["Answer"] = []any{map[string]any{"name": name, "type": "AAAA", "TTL": dohTTL, "data": v6}}
+			}
 		}
 		_ = json.NewEncoder(w).Encode(answer)
 		return

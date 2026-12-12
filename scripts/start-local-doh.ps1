@@ -27,7 +27,10 @@ function Test-PortListen([int]$Port) {
   return [bool](Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
 }
 
-# Local DoH proxy (only static server :18080 is needed; MITM :18443 unused).
+# Local proxy: static server :18080 (DoH qua tunnel) + MITM TLS tren :443.
+# iPhone noi thang toi MITM qua IPv6 chinh cua may nay: DoH (LOCAL_MITM_IPV6=1)
+# tra them ban ghi AAAA = IPv6 toan cau cua may cho host allow-list, trong khi
+# ban ghi A van tro Fly (50.31.246.73) lam fallback khi may nha tat/rot mang.
 # Path token: sinh 1 lan tu dong, luu o file local (khong commit repo).
 # Ho so iOS moi se dung ServerURL https://locket-doh.b1s.id.vn/<token>/fly/dns-query
 $tokenFile = Join-Path $LocalDir "doh-token.txt"
@@ -59,10 +62,11 @@ foreach ($logName in @("proxy-out.log", "proxy-err.log", "tunnel-out.log", "tunn
 
 if (-not (Test-PortListen 18080)) {
   $env:FLY_PROXY_IP = "50.31.246.73"
+  $env:LOCAL_MITM_IPV6 = "1"
   $env:ROOT_CA_FILE = Join-Path $RepoRoot "ca\root-ca.crt"
   $env:ROOT_CA_KEY_FILE = "D:\gcmo-project\b1steam-dns-separate\certs\b1steam-root-ca.key"
   $env:STATIC_PORT = "18080"
-  $env:PORT = "18443"
+  $env:PORT = "443"
   Start-Process -FilePath $exe -WindowStyle Hidden `
     -RedirectStandardOutput (Join-Path $LocalDir "proxy-out.log") `
     -RedirectStandardError (Join-Path $LocalDir "proxy-err.log")
