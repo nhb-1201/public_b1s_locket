@@ -12,6 +12,7 @@ import (
 	"image/color"
 	"image/jpeg"
 	"image/png"
+	"log"
 	"regexp"
 	"sort"
 	"strings"
@@ -305,9 +306,10 @@ func resizeTo(img image.Image, w, h int) *image.RGBA {
 }
 
 // detectTransparentRectsGo phát hiện cửa sổ ảnh thật từ kênh alpha của khung
-// (giống hệt thuật toán phía web) — geo gốc của dvk có thể lệch vài chục
-// pixel so với cửa sổ thật nên ảnh bị lệch khỏi ô. Trả nil khi số vùng
-// tìm được không khớp số ô kỳ vọng (giữ geo gốc).
+// ở ĐỘ PHÂN GIẢI ĐẦY ĐỦ (chính xác tới từng pixel) — geo gốc của dvk có thể
+// lệch vài chục pixel so với cửa sổ thật nên ảnh bị lệch khỏi ô. Khung quá
+// lớn (>4MP) mới thu nhỏ về 800px trước khi quét. Trả nil khi số vùng tìm
+// được không khớp số ô kỳ vọng (giữ geo gốc). Kết quả được cache theo URL.
 func detectTransparentRectsGo(frameImg image.Image, expected int) []PhotoboothRect {
 	if frameImg == nil || expected <= 0 {
 		return nil
@@ -316,10 +318,19 @@ func detectTransparentRectsGo(frameImg image.Image, expected int) []PhotoboothRe
 	if fw <= 0 || fh <= 0 {
 		return nil
 	}
-	const W = 200
-	H := max(1, int(float64(W)*float64(fh)/float64(fw)+0.5))
-	small := resizeTo(frameImg, W, H)
-	transparent := func(x, y int) bool { return small.Pix[(y*small.Stride)+x*4+3] < 12 }
+	work := frameImg
+	if fw*fh > 4_000_000 {
+		scale := 800.0 / float64(max(fw, fh))
+		work = resizeTo(frameImg, max(1, int(float64(fw)*scale+0.5)), max(1, int(float64(fh)*scale+0.5)))
+	}
+	rgba, ok := work.(*image.RGBA)
+	if !ok || rgba.Bounds().Min != (image.Point{}) {
+		cp := image.NewRGBA(image.Rect(0, 0, work.Bounds().Dx(), work.Bounds().Dy()))
+		draw.Draw(cp, cp.Bounds(), work, work.Bounds().Min, draw.Src)
+		rgba = cp
+	}
+	W, H := rgba.Bounds().Dx(), rgba.Bounds().Dy()
+	transparent := func(x, y int) bool { return rgba.Pix[y*rgba.Stride+x*4+3] < 12 }
 	visited := make([]bool, W*H)
 	type box struct{ minX, maxX, minY, maxY, area int }
 	var boxes []box
@@ -350,19 +361,29 @@ func detectTransparentRectsGo(frameImg image.Image, expected int) []PhotoboothRe
 				if cy > b.maxY {
 					b.maxY = cy
 				}
-				for _, n := range [4]int{cur - 1, cur + 1, cur - W, cur + W} {
-					if n < 0 || n >= W*H || visited[n] {
-						continue
+				if cx > 0 {
+					if n := cur - 1; !visited[n] && transparent(cx-1, cy) {
+						visited[n] = true
+						stack = append(stack, n)
 					}
-					nx, ny := n%W, n/W
-					if (ny == cy && abs(nx-cx) > 1) || (nx == cx && abs(ny-cy) > 1) {
-						continue
+				}
+				if cx < W-1 {
+					if n := cur + 1; !visited[n] && transparent(cx+1, cy) {
+						visited[n] = true
+						stack = append(stack, n)
 					}
-					if !transparent(nx, ny) {
-						continue
+				}
+				if cy > 0 {
+					if n := cur - W; !visited[n] && transparent(cx, cy-1) {
+						visited[n] = true
+						stack = append(stack, n)
 					}
-					visited[n] = true
-					stack = append(stack, n)
+				}
+				if cy < H-1 {
+					if n := cur + W; !visited[n] && transparent(cx, cy+1) {
+						visited[n] = true
+						stack = append(stack, n)
+					}
 				}
 			}
 			if b.area >= minArea {
@@ -417,6 +438,15 @@ var (
 	frameCacheBytes int
 )
 
+// jsDelivrMirror đổi URL raw.githubusercontent của repo này sang jsDelivr.
+func jsDelivrMirror(url string) string {
+	const rawPrefix = "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/"
+	if !strings.HasPrefix(url, rawPrefix) {
+		return ""
+	}
+	return "https://cdn.jsdelivr.net/gh/nhb-1201/public_b1s_locket@main/" + strings.TrimPrefix(url, rawPrefix)
+}
+
 func fetchFrameBytesCached(ctx context.Context, url string) ([]byte, error) {
 	frameCacheMu.Lock()
 	if e, ok := frameCache[url]; ok {
@@ -430,7 +460,16 @@ func fetchFrameBytesCached(ctx context.Context, url string) ([]byte, error) {
 
 	data, err := fetchBytes(ctx, url)
 	if err != nil {
-		return nil, err
+		// Dự phòng qua jsDelivr (cùng repo GitHub, CDN khác) khi raw lỗi hẳn.
+		if mirror := jsDelivrMirror(url); mirror != "" {
+			log.Printf("photobooth frame: raw loi (%v) — thu jsDelivr mirror", err)
+			if data2, err2 := fetchBytes(ctx, mirror); err2 == nil {
+				data, err = data2, nil
+			}
+		}
+		if err != nil {
+			return nil, err
+		}
 	}
 	frameCacheMu.Lock()
 	frameCacheSeq++

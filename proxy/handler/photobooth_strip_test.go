@@ -2,11 +2,15 @@ package handler
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"image"
 	"image/color"
 	"image/jpeg"
+	"net/http"
+	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -176,14 +180,62 @@ func TestDetectTransparentRectsGo(t *testing.T) {
 			t.Fatalf("%s lệch: got %d want ~%d (tol %d)", name, a, b, tol)
 		}
 	}
-	approx("win1.X", got[0].X, 120, 14)
-	approx("win1.Y", got[0].Y, 120, 14)
-	approx("win1.W", got[0].W, 360, 14)
-	approx("win1.H", got[0].H, 360, 14)
-	approx("win2.X", got[1].X, 720, 14)
-	approx("win2.Y", got[1].Y, 600, 14)
+	approx("win1.X", got[0].X, 120, 3)
+	approx("win1.Y", got[0].Y, 120, 3)
+	approx("win1.W", got[0].W, 360, 3)
+	approx("win1.H", got[0].H, 360, 3)
+	approx("win2.X", got[1].X, 720, 3)
+	approx("win2.Y", got[1].Y, 600, 3)
 	// Số ô kỳ vọng không khớp → nil (giữ geo gốc).
 	if detectTransparentRectsGo(img, 4) != nil {
 		t.Fatal("số vùng lệch kỳ vọng phải trả nil")
+	}
+}
+
+func TestFetchBytesRetry(t *testing.T) {
+	var hits atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if hits.Add(1) < 3 {
+			w.WriteHeader(http.StatusBadGateway)
+			return
+		}
+		_, _ = w.Write([]byte("frame-bytes"))
+	}))
+	defer srv.Close()
+
+	data, err := fetchBytes(context.Background(), srv.URL+"/frame.png")
+	if err != nil {
+		t.Fatalf("retry phải thành công ở lần 3: %v", err)
+	}
+	if string(data) != "frame-bytes" {
+		t.Fatalf("dữ liệu sai: %q", data)
+	}
+	if got := hits.Load(); got != 3 {
+		t.Fatalf("phải gọi 3 lần (2 lỗi + 1 thành công), được %d", got)
+	}
+
+	// 404 là lỗi cứng — không retry vô ích.
+	var hits404 atomic.Int32
+	srv404 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits404.Add(1)
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer srv404.Close()
+	if _, err := fetchBytes(context.Background(), srv404.URL+"/missing.png"); err == nil {
+		t.Fatal("404 phải báo lỗi")
+	}
+	if got := hits404.Load(); got != 1 {
+		t.Fatalf("404 không được retry, được %d lần", got)
+	}
+}
+
+func TestJsDelivrMirror(t *testing.T) {
+	raw := "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/x.png"
+	want := "https://cdn.jsdelivr.net/gh/nhb-1201/public_b1s_locket@main/assets/photobooth/frames/4o/x.png"
+	if got := jsDelivrMirror(raw); got != want {
+		t.Fatalf("mirror sai: %q", got)
+	}
+	if got := jsDelivrMirror("https://example.com/x.png"); got != "" {
+		t.Fatalf("URL lạ phải trả rỗng, được %q", got)
 	}
 }

@@ -90,21 +90,55 @@ func BurnFrame(ctx context.Context, photoURL, frameURL string) ([]byte, error) {
 }
 
 // fetchBytes tải URL về bytes (giới hạn 25 MB) — dùng chung cho cache ảnh khung.
+// Tự retry tối đa 3 lần với backoff khi lỗi mạng/429/5xx (CDN chập chờn là
+// nguyên nhân chính khiến ảnh khung/ảnh chụp tải lỗi giữa chừng).
 func fetchBytes(ctx context.Context, url string) ([]byte, error) {
+	var lastErr error
+	backoff := 300 * time.Millisecond
+	for attempt := 0; attempt < 3; attempt++ {
+		if attempt > 0 {
+			select {
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			case <-time.After(backoff):
+			}
+			backoff *= 3
+		}
+		data, retryable, err := fetchBytesOnce(ctx, url)
+		if err == nil {
+			return data, nil
+		}
+		lastErr = err
+		if !retryable {
+			break
+		}
+	}
+	return nil, lastErr
+}
+
+func fetchBytesOnce(ctx context.Context, url string) ([]byte, bool, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	req.Header.Set("User-Agent", "Locket/3938")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return nil, err
+		return nil, true, err
 	}
 	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("fetch %d", resp.StatusCode)
+	if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500 {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
+		return nil, true, fmt.Errorf("fetch %d", resp.StatusCode)
 	}
-	return io.ReadAll(io.LimitReader(resp.Body, maxFrameDownload))
+	if resp.StatusCode != http.StatusOK {
+		return nil, false, fmt.Errorf("fetch %d", resp.StatusCode)
+	}
+	data, err := io.ReadAll(io.LimitReader(resp.Body, maxFrameDownload))
+	if err != nil {
+		return nil, true, err
+	}
+	return data, false, nil
 }
 
 func fetchAndDecode(ctx context.Context, url string) (image.Image, error) {
