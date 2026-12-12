@@ -279,6 +279,31 @@ export default {
       return jsonResponse({ ok: true, service: SERVICE_NAME });
     }
 
+    if (pathname === '/health/fly') {
+      // Probe doi chieu IP Fly (script fly-deploy-sync + backend health dung):
+      // cau tra loi A cho api.revenuecat.com phai tro ve FLY_PROXY_IP hien tai.
+      const ip = flyProxyIp(env);
+      let answerMatches = false;
+      try {
+        const probe = buildFlyJsonAnswer('api.revenuecat.com', 'A', ip, FLY_TTL);
+        const ans = Array.isArray(probe.Answer) ? probe.Answer[0] : null;
+        answerMatches = Boolean(ans && String(ans.data || '').trim() === ip && ip !== DEFAULT_FLY_IP);
+      } catch {
+        answerMatches = false;
+      }
+      return jsonResponse({
+        success: answerMatches,
+        service: 'b1steam-locketgold-mitm',
+        mode: 'doh-fly-probe',
+        detail: {
+          host: 'api.revenuecat.com',
+          answerMatches,
+          flyPath: 'doh.b1s.id.vn/fly/dns-query',
+        },
+        note: 'Probe đối chiếu FLY_PROXY_IP (secret DoH worker) với IP Fly MITM hiện tại.',
+      }, answerMatches ? 200 : 503);
+    }
+
     const limit = rateLimiter.check(clientIp(request));
     if (!limit.allowed) {
       return jsonResponse(
