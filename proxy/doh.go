@@ -13,6 +13,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/subtle"
 	"encoding/base64"
 	"encoding/binary"
 	"encoding/json"
@@ -290,7 +291,26 @@ func dohBlockedUA(ua string) bool {
 	return false
 }
 
+// dohTokenOK kiểm tra token trên path /{token}/fly/dns-query.
+// Không đặt DOH_PATH_TOKEN (máy Fly production) → route tắt hẳn 404:
+// bản Go trên Fly chỉ là dự phòng, DoH thật chạy ở máy local qua Tunnel.
+func dohTokenOK(r *http.Request) bool {
+	want := strings.TrimSpace(os.Getenv("DOH_PATH_TOKEN"))
+	if want == "" {
+		return false
+	}
+	got := r.PathValue("token")
+	if len(got) != len(want) {
+		return false
+	}
+	return subtle.ConstantTimeCompare([]byte(got), []byte(want)) == 1
+}
+
 func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
+	if !dohTokenOK(r) {
+		http.NotFound(w, r)
+		return
+	}
 	if dohBlockedUA(r.UserAgent()) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusForbidden)
@@ -386,6 +406,10 @@ func encodeQuery(v string) string {
 }
 
 func handleHealthFly(w http.ResponseWriter, r *http.Request) {
+	if !dohTokenOK(r) {
+		http.NotFound(w, r)
+		return
+	}
 	ip := dohFlyIPString()
 	matches := ip != "" && ip != "0.0.0.0" && dohWhitelisted("api.revenuecat.com")
 	status := http.StatusOK

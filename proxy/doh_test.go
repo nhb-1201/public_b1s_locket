@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+func withDoHToken(req *http.Request) *http.Request {
+	req.SetPathValue("token", "testtoken123")
+	return req
+}
+
 func buildWireQueryForTest(id uint16, name string, qtype uint16) []byte {
 	var b bytes.Buffer
 	hdr := make([]byte, 12)
@@ -61,11 +66,12 @@ func parseAnswerIPForTest(t *testing.T, resp []byte) ([4]byte, int) {
 
 func TestDoHWhitelistedA(t *testing.T) {
 	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
 	q := buildWireQueryForTest(0x1234, "api.revenuecat.com", 1)
 	req := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
 	req.Header.Set("Content-Type", "application/dns-message")
 	rec := httptest.NewRecorder()
-	handleFlyDNS(rec, req)
+	handleFlyDNS(rec, withDoHToken(req))
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status %d", rec.Code)
 	}
@@ -81,11 +87,12 @@ func TestDoHWhitelistedA(t *testing.T) {
 
 func TestDoHWhitelistedAAAANodata(t *testing.T) {
 	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
 	q := buildWireQueryForTest(0x2222, "api.locketcamera.com", 28)
 	req := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
 	req.Header.Set("Content-Type", "application/dns-message")
 	rec := httptest.NewRecorder()
-	handleFlyDNS(rec, req)
+	handleFlyDNS(rec, withDoHToken(req))
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status %d", rec.Code)
 	}
@@ -95,12 +102,13 @@ func TestDoHWhitelistedAAAANodata(t *testing.T) {
 }
 
 func TestDoHNonWhitelistedRefused(t *testing.T) {
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
 	// Ngoài allow-list: REFUSED (RCODE 5), không có answer, ID khớp request.
 	q := buildWireQueryForTest(0x3333, "example.com", 1)
 	req := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
 	req.Header.Set("Content-Type", "application/dns-message")
 	rec := httptest.NewRecorder()
-	handleFlyDNS(rec, req)
+	handleFlyDNS(rec, withDoHToken(req))
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status %d", rec.Code)
 	}
@@ -118,7 +126,7 @@ func TestDoHNonWhitelistedRefused(t *testing.T) {
 	// JSON: Status 5.
 	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=example.com&type=A", nil)
 	rec2 := httptest.NewRecorder()
-	handleFlyDNS(rec2, req2)
+	handleFlyDNS(rec2, withDoHToken(req2))
 	var parsed struct {
 		Status int `json:"Status"`
 	}
@@ -129,11 +137,12 @@ func TestDoHNonWhitelistedRefused(t *testing.T) {
 
 func TestDoHBlocksDesktopUA(t *testing.T) {
 	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
 	// Trình duyệt desktop -> 403 ngay (không tốn xử lý DNS).
 	req := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
 	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36")
 	rec := httptest.NewRecorder()
-	handleFlyDNS(rec, req)
+	handleFlyDNS(rec, withDoHToken(req))
 	if rec.Code != http.StatusForbidden {
 		t.Fatalf("desktop UA phải bị 403, được %d", rec.Code)
 	}
@@ -141,7 +150,7 @@ func TestDoHBlocksDesktopUA(t *testing.T) {
 	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
 	req2.Header.Set("User-Agent", "CFNetwork/1410.0.3 Darwin/22.3.0")
 	rec2 := httptest.NewRecorder()
-	handleFlyDNS(rec2, req2)
+	handleFlyDNS(rec2, withDoHToken(req2))
 	if rec2.Code != http.StatusOK {
 		t.Fatalf("CFNetwork UA phải được qua, được %d", rec2.Code)
 	}
@@ -149,9 +158,10 @@ func TestDoHBlocksDesktopUA(t *testing.T) {
 
 func TestDoHJSONWhitelisted(t *testing.T) {
 	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
 	req := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
 	rec := httptest.NewRecorder()
-	handleFlyDNS(rec, req)
+	handleFlyDNS(rec, withDoHToken(req))
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status %d", rec.Code)
 	}
@@ -165,5 +175,27 @@ func TestDoHJSONWhitelisted(t *testing.T) {
 	}
 	if len(parsed.Answer) != 1 || parsed.Answer[0].Data != "203.0.113.9" {
 		t.Fatalf("JSON answer sai: %+v", parsed.Answer)
+	}
+}
+
+func TestDoHBadToken404(t *testing.T) {
+	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
+	// Sai token -> 404 (khong lo endpoint that ton tai).
+	req := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	req.SetPathValue("token", "wrong-token")
+	rec := httptest.NewRecorder()
+	handleFlyDNS(rec, req)
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("sai token phai 404, duoc %d", rec.Code)
+	}
+	// Khong dat token (may Fly production) -> 404 luon.
+	t.Setenv("DOH_PATH_TOKEN", "")
+	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	req2.SetPathValue("token", "testtoken123")
+	rec2 := httptest.NewRecorder()
+	handleFlyDNS(rec2, req2)
+	if rec2.Code != http.StatusNotFound {
+		t.Fatalf("thieu env token phai 404, duoc %d", rec2.Code)
 	}
 }

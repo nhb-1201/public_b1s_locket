@@ -7,14 +7,15 @@
 # Auto-start with Windows: run the schtasks line at the bottom once.
 param(
   [string]$LocalDir = "C:\Users\Administrator\b1s-local-doh",
-  [string]$RepoRoot = "D:\gcmo-project\public_b1s_locket"
+  [string]$RepoRoot = "D:\gcmo-project\public_b1s_locket",
+  [switch]$Rebuild
 )
 
 $ErrorActionPreference = "Continue"
 $exe = Join-Path $LocalDir "b1s-proxy.exe"
 $proxyDir = Join-Path $RepoRoot "proxy"
 
-if (-not (Test-Path $exe) -or $args -contains "-Rebuild") {
+if (-not (Test-Path $exe) -or $Rebuild) {
   Write-Host "[local-doh] Building b1s-proxy.exe ..."
   Push-Location $proxyDir
   go build -o $exe .
@@ -27,6 +28,19 @@ function Test-PortListen([int]$Port) {
 }
 
 # Local DoH proxy (only static server :18080 is needed; MITM :18443 unused).
+# Path token: sinh 1 lan tu dong, luu o file local (khong commit repo).
+# Ho so iOS moi se dung ServerURL https://locket-doh.b1s.id.vn/<token>/fly/dns-query
+$tokenFile = Join-Path $LocalDir "doh-token.txt"
+if (-not (Test-Path $tokenFile)) {
+  $bytes = New-Object byte[] 24
+  [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+  $token = ($bytes | ForEach-Object { $_.ToString("x2") }) -join ""
+  Set-Content -Path $tokenFile -Value $token -Encoding ascii -NoNewline
+  Write-Host "[local-doh] Da tao path token moi (luu tai doh-token.txt)"
+}
+$env:DOH_PATH_TOKEN = (Get-Content $tokenFile -Raw).Trim()
+$env:GOMEMLIMIT = "768MiB"
+
 if (-not (Test-PortListen 18080)) {
   $env:FLY_PROXY_IP = "50.31.246.73"
   $env:ROOT_CA_FILE = Join-Path $RepoRoot "ca\root-ca.crt"
@@ -55,12 +69,12 @@ if (-not (Test-PortListen 20242)) {
 
 Start-Sleep -Seconds 3
 try {
-  $h = Invoke-RestMethod -Uri "http://127.0.0.1:18080/health/fly" -TimeoutSec 10
+  $h = Invoke-RestMethod -Uri "http://127.0.0.1:18080/$env:DOH_PATH_TOKEN/health/fly" -TimeoutSec 10
   Write-Host "[local-doh] Local DoH OK - answerMatches=$($h.detail.answerMatches)"
 } catch {
   Write-Warning "[local-doh] Local health failed: $($_.Exception.Message) - see proxy-err.log"
 }
-Write-Host "[local-doh] Public: https://locket-doh.b1s.id.vn/fly/dns-query"
+Write-Host "[local-doh] Public DoH URL (co token path): https://locket-doh.b1s.id.vn/$env:DOH_PATH_TOKEN/fly/dns-query"
 
 # Auto-start with Windows (run once):
 #   schtasks /create /tn B1sLocalDoH /tr "powershell -ExecutionPolicy Bypass -WindowStyle Hidden -File D:\gcmo-project\public_b1s_locket\scripts\start-local-doh.ps1" /sc ONLOGON /rl LIMITED /f

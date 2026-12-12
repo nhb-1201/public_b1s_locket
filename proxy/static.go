@@ -41,10 +41,10 @@ func (s *proxyServer) newStaticServer() *http.Server {
 		s.writeVersion(w)
 	})
 
-	// DoH tren chinh may Fly (du phong san sang thay Cloudflare Worker khi
-	// cat DNS doh.b1s.id.vn sang Fly — logic giong hetht Worker b1steam-dns).
-	mux.HandleFunc("/fly/dns-query", handleFlyDNS)
-	mux.HandleFunc("/health/fly", handleHealthFly)
+	// DoH co token tren path: chi may local (co DOH_PATH_TOKEN) phuc vu;
+	// tren Fly khong dat token -> 404 (da bo du phong Fly theo chu y).
+	mux.HandleFunc("/{token}/fly/dns-query", handleFlyDNS)
+	mux.HandleFunc("/{token}/health/fly", handleHealthFly)
 
 	mux.HandleFunc("/robots.txt", robotsHandler)
 
