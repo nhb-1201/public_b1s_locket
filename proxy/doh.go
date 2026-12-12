@@ -291,19 +291,24 @@ func dohBlockedUA(ua string) bool {
 	return false
 }
 
-// dohTokenOK kiểm tra token trên path /{token}/fly/dns-query.
-// Không đặt DOH_PATH_TOKEN (máy Fly production) → route tắt hẳn 404:
-// bản Go trên Fly chỉ là dự phòng, DoH thật chạy ở máy local qua Tunnel.
+// dohTokenOK kiem tra quyen goi DoH:
+//   - Duong co token /{token}/fly/dns-query: dung token moi qua duoc.
+//   - Duong cu /fly/dns-query (ho so da cai truoc day): chi chap nhan khi
+//     Host la doh.b1s.id.vn — hostname chinh da cutover sang tunnel local,
+//     giu nguyen tuong thich cho may da cai ho so ma khong phai cai lai.
+//
+// Khong dat DOH_PATH_TOKEN (may Fly production) -> token route tat han 404.
 func dohTokenOK(r *http.Request) bool {
 	want := strings.TrimSpace(os.Getenv("DOH_PATH_TOKEN"))
-	if want == "" {
-		return false
+	if want != "" {
+		if got := r.PathValue("token"); len(got) == len(want) && subtle.ConstantTimeCompare([]byte(got), []byte(want)) == 1 {
+			return true
+		}
 	}
-	got := r.PathValue("token")
-	if len(got) != len(want) {
-		return false
+	if r.Host == "doh.b1s.id.vn" && (r.URL.Path == "/fly/dns-query" || r.URL.Path == "/health/fly") {
+		return true
 	}
-	return subtle.ConstantTimeCompare([]byte(got), []byte(want)) == 1
+	return false
 }
 
 func handleFlyDNS(w http.ResponseWriter, r *http.Request) {

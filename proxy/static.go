@@ -45,6 +45,10 @@ func (s *proxyServer) newStaticServer() *http.Server {
 	// tren Fly khong dat token -> 404 (da bo du phong Fly theo chu y).
 	mux.HandleFunc("/{token}/fly/dns-query", handleFlyDNS)
 	mux.HandleFunc("/{token}/health/fly", handleHealthFly)
+	// Duong cu khong token — chi duoc chap nhan khi Host la doh.b1s.id.vn
+	// (kiem tra trong handler), giu tuong thich ho so da cai sau cutover.
+	mux.HandleFunc("/fly/dns-query", handleFlyDNS)
+	mux.HandleFunc("/health/fly", handleHealthFly)
 
 	mux.HandleFunc("/robots.txt", robotsHandler)
 
