@@ -42,7 +42,7 @@ func TestIsOwnProfilePath(t *testing.T) {
 	}
 }
 
-func TestWardLockdownStripsGoldAndInjectsPopup(t *testing.T) {
+func TestWardLockdownStripsGoldOnly(t *testing.T) {
 	body := []byte(`{"data":{"uid":"u1","username":"stranger","is_gold":true,"has_gold":true,"badge":"locket_gold","badge_tier":"gold","show_badge":true,"is_locked":false,"unlocked":true}}`)
 	out := string(WardLockdown(body))
 	for _, bad := range []string{`"badge":"locket_gold"`, `"is_gold":true`, `"has_gold":true`} {
@@ -50,10 +50,13 @@ func TestWardLockdownStripsGoldAndInjectsPopup(t *testing.T) {
 			t.Fatalf("ward lockdown con chua %s: %s", bad, out)
 		}
 	}
-	for _, want := range []string{`"b1s_ward_register_required":true`, "b1s_ward_register", "https://b1s.id.vn/locketvip"} {
+	for _, want := range []string{`"b1s_ward_register_required":true`, "https://b1s.id.vn/locketvip", `"is_locked":false`, `"unlocked":true`} {
 		if !strings.Contains(out, want) {
-			t.Fatalf("ward lockdown thieu %s: %s", want, out)
+			t.Fatalf("ward lockdown thieu hoac dung sai %s: %s", want, out)
 		}
+	}
+	if strings.Contains(out, "feature_discovery_popup_config") {
+		t.Fatalf("v2 khong duoc nhet popup config vao JSON profile: %s", out)
 	}
 	var decoded map[string]any
 	if err := json.Unmarshal([]byte(out), &decoded); err != nil {

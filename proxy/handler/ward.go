@@ -260,8 +260,10 @@ var wardGoldIdentityKeys = []string{
 	"premium", "subscribed", "subscriber", "locket_gold", "gold_member",
 }
 
-// WardLockdown khoa response: go badge Gold, dat lai trang thai khoa/paywall,
-// gan popup dang ky. JSON loi → tra nguyen ban.
+// WardLockdown v2 (an toàn cho app): CHỈ gỡ dấu hiệu Gold (badge + cờ gold
+// dang co mat tren object), KHÔNG lật paywall/is_locked/blur/can_view và KHÔNG
+// nhét popup config lạ vào JSON profile — để app giữ trải nghiệm free gốc của
+// upstream thay vì vỡ decode/trạng thái khóa. JSON loi → tra nguyen ban.
 func WardLockdown(body []byte) []byte {
 	if len(body) == 0 {
 		return body
@@ -270,7 +272,6 @@ func WardLockdown(body []byte) []byte {
 	if err := json.Unmarshal(body, &root); err != nil {
 		return body
 	}
-	popup := WardPopupConfigJSON()
 	var walk func(node any)
 	walk = func(node any) {
 		m, ok := node.(map[string]any)
@@ -285,21 +286,9 @@ func WardLockdown(body []byte) []byte {
 		for _, key := range wardBadgeKeys {
 			delete(m, key)
 		}
-		for _, flag := range LocketFalseFlags {
-			m[flag] = true
-		}
-		for _, flag := range LocketTrueFlags {
-			m[flag] = false
-		}
 		for _, key := range wardGoldIdentityKeys {
 			if _, exists := m[key]; exists {
 				m[key] = false
-			}
-		}
-		if _, exists := m["is_gold"]; !exists {
-			if _, hasUID := m["uid"]; hasUID {
-				m["is_gold"] = false
-				m["has_gold"] = false
 			}
 		}
 		for _, item := range m {
@@ -310,18 +299,6 @@ func WardLockdown(body []byte) []byte {
 	if rootMap, ok := root.(map[string]any); ok {
 		rootMap["b1s_ward_register_required"] = true
 		rootMap["b1s_register_url"] = WardRegisterURL
-		if popup != "" {
-			rootMap["feature_discovery_popup_config"] = popup
-		}
-		for _, wrapKey := range []string{"data", "result"} {
-			if inner, ok := rootMap[wrapKey].(map[string]any); ok {
-				inner["b1s_ward_register_required"] = true
-				inner["b1s_register_url"] = WardRegisterURL
-				if popup != "" {
-					inner["feature_discovery_popup_config"] = popup
-				}
-			}
-		}
 	}
 	cleaned, err := json.Marshal(root)
 	if err != nil {
@@ -335,30 +312,33 @@ func WardBlockedResponse() []byte {
 	return []byte(`{"ok":false,"error":"ward_register_required","message":"Username Locket chua dang ky LocketGold tai B1sTeam. Dang nhap va gui username de duyet tai https://b1s.id.vn/locketvip","register_url":"https://b1s.id.vn/locketvip","service":"b1steam-locketgold"}`)
 }
 
-// WardChangeProfileLockdownResponse la mock changeProfileInfo khi bi ward (200, khong badge Gold, co popup dang ky).
+// WardChangeProfileLockdownResponse la mock changeProfileInfo khi bi ward:
+// GIỮ NGUYÊN shape của ChangeProfileInfoMockResponse (cùng key/kiểu dữ liệu
+// để app decode an toàn) nhưng tắt toàn bộ dấu hiệu Gold.
 func WardChangeProfileLockdownResponse() []byte {
-	popup := WardPopupConfigJSON()
+	inner := map[string]any{
+		"badge":                      "",
+		"badge_tier":                 "free",
+		"badge_label":                "",
+		"badge_owner":                "",
+		"show_badge":                 false,
+		"is_gold":                    false,
+		"has_gold":                   false,
+		"gold":                       false,
+		"gold_subscription":          false,
+		"has_gold_subscription":      false,
+		"tier":                       "free",
+		"subscription_status":        "none",
+		"success":                    false,
+		"b1s_ward_register_required": true,
+		"b1s_register_url":           WardRegisterURL,
+	}
 	payload := map[string]any{
 		"ok":      false,
 		"message": "Username Locket chua dang ky LocketGold tai B1sTeam.",
+		"data":    inner,
+		"result":  inner,
 	}
-	inner := map[string]any{
-		"badge":                          nil,
-		"show_badge":                     false,
-		"is_gold":                        false,
-		"has_gold":                       false,
-		"gold":                           false,
-		"gold_subscription":              false,
-		"has_gold_subscription":          false,
-		"tier":                           "free",
-		"subscription_status":            "none",
-		"success":                        false,
-		"b1s_ward_register_required":     true,
-		"b1s_register_url":               WardRegisterURL,
-		"feature_discovery_popup_config": popup,
-	}
-	payload["data"] = inner
-	payload["result"] = inner
 	raw, err := json.Marshal(payload)
 	if err != nil {
 		return WardBlockedResponse()
