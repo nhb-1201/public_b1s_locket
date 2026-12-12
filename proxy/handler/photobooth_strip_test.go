@@ -17,21 +17,48 @@ import (
 
 func TestStripSessionKey(t *testing.T) {
 	enc := "https://firebasestorage.googleapis.com/v0/b/locket-img/o/users%2FCmgxKFFIk0YEiHIDKTUOzOmcO5J3%2Fpublic%2Fimg1.jpg?alt=media&token=x"
-	k := stripSessionKey(enc, "", "b1spotobot_hanquoc_001")
+	k := stripSessionKey(enc, "", "b1spotobot_hanquoc_001", "")
 	if !strings.HasPrefix(k, "u:CmgxKFFIk0YEiHIDKTUOzOmcO5J3|") {
 		t.Fatalf("encoded firebase uid key sai: %q", k)
 	}
 	plain := "https://firebasestorage.googleapis.com/v0/b/locket-img/o/users/abc12345XYZ/public/a.jpg"
-	if k2 := stripSessionKey(plain, "", "F1"); k2 != "u:abc12345XYZ|f1" {
+	if k2 := stripSessionKey(plain, "", "F1", ""); k2 != "u:abc12345XYZ|f1" {
 		t.Fatalf("plain uid key sai: %q", k2)
 	}
-	a1 := stripSessionKey("https://example.com/x.jpg", "Bearer tok1", "F1")
-	a2 := stripSessionKey("https://example.com/x.jpg", "Bearer tok2", "F1")
+	// UID hint tu body duoc uu tien cao nhat (on dinh ke ca khi URL khong chua UID).
+	if k3 := stripSessionKey(plain, "Bearer tokX", "F1", "user-hint-9"); k3 != "u:user-hint-9|f1" {
+		t.Fatalf("uid hint phai thang: %q", k3)
+	}
+	a1 := stripSessionKey("https://example.com/x.jpg", "Bearer tok1", "F1", "")
+	a2 := stripSessionKey("https://example.com/x.jpg", "Bearer tok2", "F1", "")
 	if a1 == "" || a1 == a2 || !strings.HasPrefix(a1, "a:") {
 		t.Fatalf("auth fallback key sai: %q %q", a1, a2)
 	}
-	if stripSessionKey("https://example.com/x.jpg", "", "F1") != "" {
+	if stripSessionKey("https://example.com/x.jpg", "", "F1", "") != "" {
 		t.Fatal("không UID không auth phải trả rỗng")
+	}
+	// ExtractUIDHint doc tu JSON body cac scope.
+	body := []byte(`{"data":{"original_app_user_id":"uid-98765"}}`)
+	if got := ExtractUIDHint(body); got != "uid-98765" {
+		t.Fatalf("ExtractUIDHint sai: %q", got)
+	}
+}
+
+func TestGuideFracLabelMapping(t *testing.T) {
+	cases := []struct {
+		index, total int
+		want         string
+	}{
+		{0, 4, ""}, {1, 4, "2/4"}, {2, 4, "3/4"}, {3, 4, "4/4"},
+		{0, 3, ""}, {1, 3, "3/4"}, {2, 3, "4/4"},
+		{0, 2, ""}, {1, 2, "3/4"},
+		{0, 5, ""}, {1, 5, "2/4"}, {2, 5, "2/4"}, {3, 5, "3/4"}, {4, 5, "4/4"},
+		{0, 1, ""}, {2, 6, ""},
+	}
+	for _, c := range cases {
+		if got := guideFracLabel(c.index, c.total); got != c.want {
+			t.Fatalf("guideFracLabel(%d,%d)=%q want %q", c.index, c.total, got, c.want)
+		}
 	}
 }
 

@@ -53,12 +53,39 @@ func guideImages() map[string]image.Image {
 	return guideByFrac
 }
 
-// guideFracLabel nhãn phân số của ô — khớp web studio (khung 2 ô: ô cuối = 3/4).
+// guideFracLabel nhãn ảnh guide cho ô index (0-based) theo tổng số ô:
+//
+//	2 ô: [3/4] · 3 ô: [3/4, 4/4] · 4 ô: [2/4, 3/4, 4/4] · 5 ô: [2/4, 2/4, 3/4, 4/4]
+//
+// Ô đầu tiên và khung ngoài bảng không có guide (trả "").
 func guideFracLabel(index, total int) string {
-	if total == 2 && index == 1 {
-		return "3/4"
+	switch total {
+	case 2:
+		if index == 1 {
+			return "3/4"
+		}
+	case 3:
+		if index == 1 {
+			return "3/4"
+		}
+		if index == 2 {
+			return "4/4"
+		}
+	case 4:
+		if index >= 1 && index <= 3 {
+			return fmt.Sprintf("%d/4", index+1)
+		}
+	case 5:
+		switch index {
+		case 1, 2:
+			return "2/4"
+		case 3:
+			return "3/4"
+		case 4:
+			return "4/4"
+		}
 	}
-	return fmt.Sprintf("%d/%d", index+1, total)
+	return ""
 }
 
 // ── Tra cứu khung photobooth theo id trong manifest embed ─────────────────
@@ -131,7 +158,8 @@ func stripRects(f PhotoboothFrame) []PhotoboothRect {
 // ảnh 1 → ô 1 (lưu tạm), ảnh 2 → ô 2, … đủ ô thì chốt strip và xóa phiên.
 
 const (
-	stripTTL         = 10 * time.Minute
+	// Phiên sống 60 phút: chụp strip có nghỉ chỉnh sửa vẫn không bị quên ô.
+	stripTTL         = 60 * time.Minute
 	stripMaxSessions = 160
 	stripMaxSide     = 1400
 )
@@ -149,10 +177,17 @@ var (
 
 var stripUIDRe = regexp.MustCompile(`(?i)(?:^|/|%2f)users(?:/|%2f)([A-Za-z0-9_-]{8,})`)
 
-// stripSessionKey xác định phiên theo UID trong URL ảnh; thiếu UID thì băm
-// header Authorization; không có cả hai thì trả "" (không tích lũy được).
-func stripSessionKey(photoURL, authHeader, filterID string) string {
+var stripUIDCleanRe = regexp.MustCompile(`^[A-Za-z0-9_-]{4,64}$`)
+
+// stripSessionKey xác định phiên theo UID ổn định nhất có thể:
+// uidHint từ body request > UID trong URL ảnh > băm header Authorization.
+// Thiếu cả ba thì trả "" (không tích lũy được).
+func stripSessionKey(photoURL, authHeader, filterID, uidHint string) string {
 	id := strings.ToLower(strings.TrimSpace(filterID))
+	uidHint = strings.TrimSpace(uidHint)
+	if uidHint != "" && stripUIDCleanRe.MatchString(uidHint) {
+		return "u:" + uidHint + "|" + id
+	}
 	if m := stripUIDRe.FindStringSubmatch(photoURL); m != nil {
 		return "u:" + m[1] + "|" + id
 	}
@@ -277,6 +312,10 @@ func resizeTo1024(img image.Image) *image.RGBA {
 }
 
 func downscaleJPEG(img image.Image, maxSide int) ([]byte, error) {
+	return downscaleJPEGQ(img, maxSide, 92)
+}
+
+func downscaleJPEGQ(img image.Image, maxSide, quality int) ([]byte, error) {
 	w, h := img.Bounds().Dx(), img.Bounds().Dy()
 	src := img
 	if side := max(w, h); side > maxSide && side > 0 {
@@ -293,10 +332,36 @@ func downscaleJPEG(img image.Image, maxSide int) ([]byte, error) {
 		src = tmp
 	}
 	var buf bytes.Buffer
-	if err := jpeg.Encode(&buf, src, &jpeg.Options{Quality: 92}); err != nil {
+	if err := jpeg.Encode(&buf, src, &jpeg.Options{Quality: quality}); err != nil {
 		return nil, err
 	}
 	return buf.Bytes(), nil
+}
+
+// downscaleJPEGForStrip nén ảnh lưu phiên vừa giới hạn dòng D1
+// (mỗi ảnh một dòng, mục tiêu <= ~680KB raw) mà vẫn sắc nét nhất có thể.
+func downscaleJPEGForStrip(img image.Image) ([]byte, error) {
+	profiles := []struct {
+		side    int
+		quality int
+	}{{1400, 92}, {1150, 90}, {950, 88}, {800, 85}}
+	var lastErr error
+	var out []byte
+	for _, p := range profiles {
+		b, err := downscaleJPEGQ(img, p.side, p.quality)
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		out = b
+		if len(b) <= 680_000 {
+			return b, nil
+		}
+	}
+	if out != nil {
+		return out, nil
+	}
+	return nil, lastErr
 }
 
 // resizeTo scale ảnh về đúng w×h (dùng cho khung ở kích thước tự nhiên).
@@ -569,7 +634,7 @@ func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRec
 // tuần tự như web: tích lũy ảnh vào phiên, ghép vào ô trống đầu tiên, các ô
 // còn trống hiện ảnh guide. handled=false khi filter không phải photobooth
 // nhiều ô hoặc không xác định được phiên — caller fallback luồng cũ.
-func BurnPhotoboothStrip(ctx context.Context, photoURL, filterID, authHeader string) ([]byte, bool, error) {
+func BurnPhotoboothStrip(ctx context.Context, photoURL, filterID, authHeader, uidHint string) ([]byte, bool, error) {
 	frame, ok := PhotoboothFrameByID(filterID)
 	if !ok {
 		return nil, false, nil
@@ -582,7 +647,7 @@ func BurnPhotoboothStrip(ctx context.Context, photoURL, filterID, authHeader str
 	if !strings.HasPrefix(strings.ToLower(photoURL), "http") {
 		return nil, false, nil
 	}
-	key := stripSessionKey(photoURL, authHeader, frame.ID)
+	key := stripSessionKey(photoURL, authHeader, frame.ID, uidHint)
 	if key == "" {
 		return nil, false, nil
 	}
@@ -601,7 +666,7 @@ func BurnPhotoboothStrip(ctx context.Context, photoURL, filterID, authHeader str
 	if err != nil {
 		return nil, true, err
 	}
-	thumb, err := downscaleJPEG(photoImg, stripMaxSide)
+	thumb, err := downscaleJPEGForStrip(photoImg)
 	if err != nil {
 		return nil, true, err
 	}

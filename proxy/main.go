@@ -481,7 +481,7 @@ func (s *proxyServer) handleMITM(w http.ResponseWriter, r *http.Request) {
 			if photoURL != "" && handler.IsOverlayOrPhotoboothFilter(filterID) {
 				// Photobooth nhiều ô: tích lũy ảnh theo phiên (UID trong URL ảnh),
 				// ghép vào ô trống đầu tiên như web — các ô còn trống hiện ảnh guide.
-				if out, handled, err := handler.BurnPhotoboothStrip(r.Context(), photoURL, filterID, r.Header.Get("Authorization")); handled {
+				if out, handled, err := handler.BurnPhotoboothStrip(r.Context(), photoURL, filterID, r.Header.Get("Authorization"), handler.ExtractUIDHint(body)); handled {
 					if err == nil {
 						w.Header().Set("Content-Type", "application/json; charset=utf-8")
 						w.Header().Set("Content-Length", strconv.Itoa(len(out)))

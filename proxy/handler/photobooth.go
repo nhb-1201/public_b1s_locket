@@ -79,6 +79,39 @@ func ExtractPhotoURLAndFilterID(body []byte) (string, string) {
 	return photoURL, filterID
 }
 
+var uidHintRe = regexp.MustCompile(`(?i)"(?:original_app_user_id|user_id|userid|uid)"\s*:\s*"([^"]{4,64})"`)
+
+// ExtractUIDHint trích UID ổn định của người dùng từ body request (ưu tiên
+// khóa phiên strip theo tài khoản — không đổi khi token đăng nhập xoay vòng).
+func ExtractUIDHint(body []byte) string {
+	if len(body) == 0 {
+		return ""
+	}
+	var root map[string]any
+	if err := json.Unmarshal(body, &root); err == nil && root != nil {
+		scopes := []map[string]any{root}
+		if data, ok := root["data"].(map[string]any); ok && data != nil {
+			scopes = append(scopes, data)
+		}
+		if req, ok := root["request"].(map[string]any); ok && req != nil {
+			scopes = append(scopes, req)
+		}
+		for _, scope := range scopes {
+			for _, k := range []string{"original_app_user_id", "userId", "user_id", "uid"} {
+				if s, ok := scope[k].(string); ok {
+					if s = strings.TrimSpace(s); s != "" {
+						return s
+					}
+				}
+			}
+		}
+	}
+	if m := uidHintRe.FindSubmatch(body); m != nil {
+		return strings.TrimSpace(string(m[1]))
+	}
+	return ""
+}
+
 // pickString trả về giá trị chuỗi đầu tiên tìm thấy trong map.
 func pickString(scope map[string]any, keys []string) string {
 	for _, key := range keys {
