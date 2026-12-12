@@ -60,15 +60,20 @@ def main():
         code, _label = cat_info(f.get("cat", ""))
         counters[code] = counters.get(code, 0) + 1
         seq = counters[code]
-        new_id = f"b1spotobot_{code}_{seq:03d}"
-        orig_id = f["id"]
-        basename = f"B1sPotoBot_{code}_{seq:03d}_{orig_id}.png"
-        if len(basename) > 180:
-            basename = basename[:176] + ".png"
-        src_path = SRC / f"{orig_id}.png"
-        if not src_path.exists():
-            failed.append(orig_id)
-            continue
+        # Chạy lại sau lần đầu: catalog id/file đã là dạng b1spotobot_*/B1sPotoBot_* —
+        # giữ nguyên định danh cũ, suy origId (tên file gốc trong src-cache) từ basename.
+        existing_file = str(f.get("file") or "")
+        if existing_file.startswith("B1sPotoBot_") and str(f.get("id", "")).startswith("b1spotobot_"):
+            new_id = f["id"]
+            basename = existing_file
+            prefix = f"B1sPotoBot_{code}_{seq:03d}_"
+            orig_id = basename[len(prefix):-4] if basename.startswith(prefix) else f["id"]
+        else:
+            new_id = f"b1spotobot_{code}_{seq:03d}"
+            orig_id = f["id"]
+            basename = f"B1sPotoBot_{code}_{seq:03d}_{orig_id}.png"
+            if len(basename) > 180:
+                basename = basename[:176] + ".png"
 
         cat_dir = FRAMES_DIR / code
         thumb_dir = THUMBS_DIR / code
@@ -101,6 +106,11 @@ def main():
                 "width": fw,
                 "height": fh,
             })
+            continue
+
+        src_path = SRC / f"{orig_id}.png"
+        if not src_path.exists():
+            failed.append(orig_id)
             continue
 
         with Image.open(src_path) as im:
@@ -177,11 +187,16 @@ def main():
     (PB / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # catalog.json: cập nhật link GitHub + tên mới (nguồn cho frontend/live)
-    by_orig = {f["origId"]: f for f in out_frames}
+    # Chạy lại: catalog id đã là b1spotobot_* — map theo cả id mới lẫn origId.
+    by_any = {}
+    for nf in out_frames:
+        by_any[nf["id"]] = nf
+        by_any[nf["origId"]] = nf
     for f in catalog.get("frames", []):
-        nf = by_orig.get(f["id"])
+        nf = by_any.get(f["id"]) or by_any.get(f.get("origId", ""))
         if nf:
             f["id"] = nf["id"]
+            f["origId"] = nf["origId"]
             f["img"] = nf["img"]
             f["thumb"] = nf["thumb"]
             f["file"] = nf["file"]

@@ -99,7 +99,8 @@
    "catLabel": "💞 Ghép Đôi Ngẫu Nhiên",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/ghepdoi/B1sPotoBot_ghepdoi_001_photobooth_pair_match.webp",
    "path": "frames/ghepdoi/B1sPotoBot_ghepdoi_001_photobooth_pair_match.png",
-   "catCode": "ghepdoi"
+   "catCode": "ghepdoi",
+   "origId": "photobooth_pair_match"
   },
   {
    "id": "b1spotobot_ghepdoi_002",
@@ -126,7 +127,8 @@
    "catLabel": "💞 Ghép Đôi Ngẫu Nhiên",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/ghepdoi/B1sPotoBot_ghepdoi_002_photobooth_pair_match_red.webp",
    "path": "frames/ghepdoi/B1sPotoBot_ghepdoi_002_photobooth_pair_match_red.png",
-   "catCode": "ghepdoi"
+   "catCode": "ghepdoi",
+   "origId": "photobooth_pair_match_red"
   },
   {
    "id": "b1spotobot_ghepdoi_003",
@@ -153,7 +155,8 @@
    "catLabel": "💞 Ghép Đôi Ngẫu Nhiên",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/ghepdoi/B1sPotoBot_ghepdoi_003_photobooth_pair_match_purple.webp",
    "path": "frames/ghepdoi/B1sPotoBot_ghepdoi_003_photobooth_pair_match_purple.png",
-   "catCode": "ghepdoi"
+   "catCode": "ghepdoi",
+   "origId": "photobooth_pair_match_purple"
   },
   {
    "id": "b1spotobot_ghepdoi_004",
@@ -180,7 +183,8 @@
    "catLabel": "💞 Ghép Đôi Ngẫu Nhiên",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/ghepdoi/B1sPotoBot_ghepdoi_004_photobooth_pair_match_blue.webp",
    "path": "frames/ghepdoi/B1sPotoBot_ghepdoi_004_photobooth_pair_match_blue.png",
-   "catCode": "ghepdoi"
+   "catCode": "ghepdoi",
+   "origId": "photobooth_pair_match_blue"
   },
   {
    "id": "b1spotobot_ghepdoi_005",
@@ -207,7 +211,8 @@
    "catLabel": "💞 Ghép Đôi Ngẫu Nhiên",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/ghepdoi/B1sPotoBot_ghepdoi_005_photobooth_pair_match_yellow.webp",
    "path": "frames/ghepdoi/B1sPotoBot_ghepdoi_005_photobooth_pair_match_yellow.png",
-   "catCode": "ghepdoi"
+   "catCode": "ghepdoi",
+   "origId": "photobooth_pair_match_yellow"
   },
   {
    "id": "b1spotobot_ghepdoi_006",
@@ -234,7 +239,8 @@
    "catLabel": "💞 Ghép Đôi Ngẫu Nhiên",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/ghepdoi/B1sPotoBot_ghepdoi_006_photobooth_pair_match_pink.webp",
    "path": "frames/ghepdoi/B1sPotoBot_ghepdoi_006_photobooth_pair_match_pink.png",
-   "catCode": "ghepdoi"
+   "catCode": "ghepdoi",
+   "origId": "photobooth_pair_match_pink"
   },
   {
    "id": "b1spotobot_hanquoc_001",
@@ -273,7 +279,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_001_photobooth_4cut.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_001_photobooth_4cut.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_4cut"
   },
   {
    "id": "b1spotobot_hanquoc_002",
@@ -294,7 +301,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_002_photobooth_lidi_memories.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_002_photobooth_lidi_memories.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_lidi_memories"
   },
   {
    "id": "b1spotobot_hanquoc_003",
@@ -315,7 +323,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_003_photobooth_lidi_polaroid.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_003_photobooth_lidi_polaroid.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_lidi_polaroid"
   },
   {
    "id": "b1spotobot_hanquoc_004",
@@ -336,7 +345,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_004_photobooth_lidi_y2k.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_004_photobooth_lidi_y2k.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_lidi_y2k"
   },
   {
    "id": "b1spotobot_hanquoc_005",
@@ -363,7 +373,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_005_photobooth_lidi_filmstrip.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_005_photobooth_lidi_filmstrip.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_lidi_filmstrip"
   },
   {
    "id": "b1spotobot_hanquoc_006",
@@ -390,7 +401,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_006_photobooth_lidi_duet.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_006_photobooth_lidi_duet.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_lidi_duet"
   },
   {
    "id": "b1spotobot_hanquoc_007",
@@ -429,7 +441,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_007_photobooth_lidi_checker.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_007_photobooth_lidi_checker.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_lidi_checker"
   },
   {
    "id": "b1spotobot_hanquoc_008",
@@ -468,7 +481,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_008_photobooth_lidi_grid4.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_008_photobooth_lidi_grid4.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_lidi_grid4"
   },
   {
    "id": "b1spotobot_hanquoc_009",
@@ -507,7 +521,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_009_photobooth_locket_palette.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_009_photobooth_locket_palette.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_locket_palette"
   },
   {
    "id": "b1spotobot_hanquoc_010",
@@ -546,7 +561,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_010_photobooth_locket_photo_grid.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_010_photobooth_locket_photo_grid.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_locket_photo_grid"
   },
   {
    "id": "b1spotobot_hanquoc_011",
@@ -585,7 +601,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_011_photobooth_denim_b_n_trong_su_t.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_011_photobooth_denim_b_n_trong_su_t.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_denim_b_n_trong_su_t"
   },
   {
    "id": "b1spotobot_hanquoc_012",
@@ -624,7 +641,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_012_photobooth_pastel_pink.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_012_photobooth_pastel_pink.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_pastel_pink"
   },
   {
    "id": "b1spotobot_hanquoc_013",
@@ -651,7 +669,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_013_photobooth_dual_film.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_013_photobooth_dual_film.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_dual_film"
   },
   {
    "id": "b1spotobot_hanquoc_014",
@@ -678,7 +697,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_014_photobooth_elegant_strip.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_014_photobooth_elegant_strip.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_elegant_strip"
   },
   {
    "id": "b1spotobot_hanquoc_015",
@@ -717,7 +737,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_015_photobooth_silver_stars.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_015_photobooth_silver_stars.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_silver_stars"
   },
   {
    "id": "b1spotobot_hanquoc_016",
@@ -756,7 +777,8 @@
    "catLabel": "📸 Photobooth Hàn Quốc",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/hanquoc/B1sPotoBot_hanquoc_016_photobooth_modern_minimal.webp",
    "path": "frames/hanquoc/B1sPotoBot_hanquoc_016_photobooth_modern_minimal.png",
-   "catCode": "hanquoc"
+   "catCode": "hanquoc",
+   "origId": "photobooth_modern_minimal"
   },
   {
    "id": "b1spotobot_cute_001",
@@ -795,7 +817,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_001_photobooth_cute_cinnamoroll.webp",
    "path": "frames/cute/B1sPotoBot_cute_001_photobooth_cute_cinnamoroll.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "photobooth_cute_cinnamoroll"
   },
   {
    "id": "b1spotobot_cute_002",
@@ -834,7 +857,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_002_photobooth_cute_mymelody.webp",
    "path": "frames/cute/B1sPotoBot_cute_002_photobooth_cute_mymelody.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "photobooth_cute_mymelody"
   },
   {
    "id": "b1spotobot_cute_003",
@@ -855,7 +879,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_003_photobooth_cute.webp",
    "path": "frames/cute/B1sPotoBot_cute_003_photobooth_cute.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "photobooth_cute"
   },
   {
    "id": "b1spotobot_cute_004",
@@ -876,7 +901,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_004_photoboot.webp",
    "path": "frames/cute/B1sPotoBot_cute_004_photoboot.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "photoboot"
   },
   {
    "id": "b1spotobot_cute_005",
@@ -897,7 +923,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_005_cmt_locket.webp",
    "path": "frames/cute/B1sPotoBot_cute_005_cmt_locket.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "cmt_locket"
   },
   {
    "id": "b1spotobot_cute_006",
@@ -918,7 +945,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_006_sticker_b_nh_lu_n_minh_tu.webp",
    "path": "frames/cute/B1sPotoBot_cute_006_sticker_b_nh_lu_n_minh_tu.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "sticker_b_nh_lu_n_minh_tu"
   },
   {
    "id": "b1spotobot_cute_007",
@@ -939,7 +967,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_007_lop_xe.webp",
    "path": "frames/cute/B1sPotoBot_cute_007_lop_xe.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "lop_xe"
   },
   {
    "id": "b1spotobot_cute_008",
@@ -978,7 +1007,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_008_khung_nh_hello_kitty_pastel_retro.webp",
    "path": "frames/cute/B1sPotoBot_cute_008_khung_nh_hello_kitty_pastel_retro.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_nh_hello_kitty_pastel_retro"
   },
   {
    "id": "b1spotobot_cute_009",
@@ -1017,7 +1047,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_009_khung_photobooth_kh_ng_long_v_ng.webp",
    "path": "frames/cute/B1sPotoBot_cute_009_khung_photobooth_kh_ng_long_v_ng.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_photobooth_kh_ng_long_v_ng"
   },
   {
    "id": "b1spotobot_cute_010",
@@ -1038,7 +1069,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_010_khung_gia_dinh_nha_ca.webp",
    "path": "frames/cute/B1sPotoBot_cute_010_khung_gia_dinh_nha_ca.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_gia_dinh_nha_ca"
   },
   {
    "id": "b1spotobot_cute_011",
@@ -1077,7 +1109,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_011_khung_photobooth_c_n_con_ti_m_b_nh.webp",
    "path": "frames/cute/B1sPotoBot_cute_011_khung_photobooth_c_n_con_ti_m_b_nh.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_photobooth_c_n_con_ti_m_b_nh"
   },
   {
    "id": "b1spotobot_cute_012",
@@ -1116,7 +1149,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_012_khung_nh_g_u_pastel_ng_t_ng_o.webp",
    "path": "frames/cute/B1sPotoBot_cute_012_khung_nh_g_u_pastel_ng_t_ng_o.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_nh_g_u_pastel_ng_t_ng_o"
   },
   {
    "id": "b1spotobot_cute_013",
@@ -1155,7 +1189,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_013_khung_v_ng_b_n_n_t_ch_p_tr_n.webp",
    "path": "frames/cute/B1sPotoBot_cute_013_khung_v_ng_b_n_n_t_ch_p_tr_n.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_v_ng_b_n_n_t_ch_p_tr_n"
   },
   {
    "id": "b1spotobot_cute_014",
@@ -1176,7 +1211,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_014_khung_hello_kitty_pastel_ng_t_ng_o.webp",
    "path": "frames/cute/B1sPotoBot_cute_014_khung_hello_kitty_pastel_ng_t_ng_o.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_hello_kitty_pastel_ng_t_ng_o"
   },
   {
    "id": "b1spotobot_cute_015",
@@ -1197,7 +1233,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_015_khung_hello_kitty_h_ng_pastel.webp",
    "path": "frames/cute/B1sPotoBot_cute_015_khung_hello_kitty_h_ng_pastel.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_hello_kitty_h_ng_pastel"
   },
   {
    "id": "b1spotobot_cute_016",
@@ -1218,7 +1255,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_016_khung_nh_shin_chan_vi_n_m_nh.webp",
    "path": "frames/cute/B1sPotoBot_cute_016_khung_nh_shin_chan_vi_n_m_nh.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_nh_shin_chan_vi_n_m_nh"
   },
   {
    "id": "b1spotobot_cute_017",
@@ -1239,7 +1277,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_017_khung_anh_o_kitty_v_sao.webp",
    "path": "frames/cute/B1sPotoBot_cute_017_khung_anh_o_kitty_v_sao.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "khung_anh_o_kitty_v_sao"
   },
   {
    "id": "b1spotobot_cute_018",
@@ -1260,7 +1299,8 @@
    "catLabel": "🎀 Khung Trend & Cute",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/cute/B1sPotoBot_cute_018_sinh_nh_t_hello_kitty_ho_i_c.webp",
    "path": "frames/cute/B1sPotoBot_cute_018_sinh_nh_t_hello_kitty_ho_i_c.png",
-   "catCode": "cute"
+   "catCode": "cute",
+   "origId": "sinh_nh_t_hello_kitty_ho_i_c"
   },
   {
    "id": "b1spotobot_pastel_001",
@@ -1299,7 +1339,8 @@
    "catLabel": "🎨 Khung Viền Pastel",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/pastel/B1sPotoBot_pastel_001_photobooth_lidi_polkadot.webp",
    "path": "frames/pastel/B1sPotoBot_pastel_001_photobooth_lidi_polkadot.png",
-   "catCode": "pastel"
+   "catCode": "pastel",
+   "origId": "photobooth_lidi_polkadot"
   },
   {
    "id": "b1spotobot_pastel_002",
@@ -1320,7 +1361,8 @@
    "catLabel": "🎨 Khung Viền Pastel",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/pastel/B1sPotoBot_pastel_002_khung_nh_hoa_pastel_vi_n_xanh_m_nh.webp",
    "path": "frames/pastel/B1sPotoBot_pastel_002_khung_nh_hoa_pastel_vi_n_xanh_m_nh.png",
-   "catCode": "pastel"
+   "catCode": "pastel",
+   "origId": "khung_nh_hoa_pastel_vi_n_xanh_m_nh"
   },
   {
    "id": "b1spotobot_pastel_003",
@@ -1341,7 +1383,8 @@
    "catLabel": "🎨 Khung Viền Pastel",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/pastel/B1sPotoBot_pastel_003_khung_nh_vu_ng_m_ng_nh_n_b_c.webp",
    "path": "frames/pastel/B1sPotoBot_pastel_003_khung_nh_vu_ng_m_ng_nh_n_b_c.png",
-   "catCode": "pastel"
+   "catCode": "pastel",
+   "origId": "khung_nh_vu_ng_m_ng_nh_n_b_c"
   },
   {
    "id": "b1spotobot_pastel_004",
@@ -1362,7 +1405,8 @@
    "catLabel": "🎨 Khung Viền Pastel",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/pastel/B1sPotoBot_pastel_004_khung_kh_ng_gian_xanh_pastel.webp",
    "path": "frames/pastel/B1sPotoBot_pastel_004_khung_kh_ng_gian_xanh_pastel.png",
-   "catCode": "pastel"
+   "catCode": "pastel",
+   "origId": "khung_kh_ng_gian_xanh_pastel"
   },
   {
    "id": "b1spotobot_pastel_005",
@@ -1383,7 +1427,8 @@
    "catLabel": "🎨 Khung Viền Pastel",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/pastel/B1sPotoBot_pastel_005_khung_vu_ng_ng_i_sao_h_ng_pastel.webp",
    "path": "frames/pastel/B1sPotoBot_pastel_005_khung_vu_ng_ng_i_sao_h_ng_pastel.png",
-   "catCode": "pastel"
+   "catCode": "pastel",
+   "origId": "khung_vu_ng_ng_i_sao_h_ng_pastel"
   },
   {
    "id": "b1spotobot_pastel_006",
@@ -1404,7 +1449,8 @@
    "catLabel": "🎨 Khung Viền Pastel",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/pastel/B1sPotoBot_pastel_006_khung_nh_pastel_vi_n_s_h_i_c_u.webp",
    "path": "frames/pastel/B1sPotoBot_pastel_006_khung_nh_pastel_vi_n_s_h_i_c_u.png",
-   "catCode": "pastel"
+   "catCode": "pastel",
+   "origId": "khung_nh_pastel_vi_n_s_h_i_c_u"
   },
   {
    "id": "b1spotobot_pastel_007",
@@ -1425,7 +1471,8 @@
    "catLabel": "🎨 Khung Viền Pastel",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/pastel/B1sPotoBot_pastel_007_khung_xanh_v_tay_sao_v_ng.webp",
    "path": "frames/pastel/B1sPotoBot_pastel_007_khung_xanh_v_tay_sao_v_ng.png",
-   "catCode": "pastel"
+   "catCode": "pastel",
+   "origId": "khung_xanh_v_tay_sao_v_ng"
   },
   {
    "id": "b1spotobot_pastel_008",
@@ -1446,7 +1493,8 @@
    "catLabel": "🎨 Khung Viền Pastel",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/pastel/B1sPotoBot_pastel_008_khung_nh_n_pastel_vi_n_ren.webp",
    "path": "frames/pastel/B1sPotoBot_pastel_008_khung_nh_n_pastel_vi_n_ren.png",
-   "catCode": "pastel"
+   "catCode": "pastel",
+   "origId": "khung_nh_n_pastel_vi_n_ren"
   },
   {
    "id": "b1spotobot_codien_001",
@@ -1473,7 +1521,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_001_photobooth_wedding_forever.webp",
    "path": "frames/codien/B1sPotoBot_codien_001_photobooth_wedding_forever.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_wedding_forever"
   },
   {
    "id": "b1spotobot_codien_002",
@@ -1500,7 +1549,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_002_photobooth_lidi_newspaper.webp",
    "path": "frames/codien/B1sPotoBot_codien_002_photobooth_lidi_newspaper.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_lidi_newspaper"
   },
   {
    "id": "b1spotobot_codien_003",
@@ -1539,7 +1589,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_003_photobooth_lidi_classic.webp",
    "path": "frames/codien/B1sPotoBot_codien_003_photobooth_lidi_classic.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_lidi_classic"
   },
   {
    "id": "b1spotobot_codien_004",
@@ -1578,7 +1629,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_004_scrapbook_du_l_ch_vintage_b_n_nh.webp",
    "path": "frames/codien/B1sPotoBot_codien_004_scrapbook_du_l_ch_vintage_b_n_nh.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "scrapbook_du_l_ch_vintage_b_n_nh"
   },
   {
    "id": "b1spotobot_codien_005",
@@ -1617,7 +1669,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_005_photobooth_golden_royal.webp",
    "path": "frames/codien/B1sPotoBot_codien_005_photobooth_golden_royal.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_golden_royal"
   },
   {
    "id": "b1spotobot_codien_006",
@@ -1656,7 +1709,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_006_photobooth_violet_amethyst.webp",
    "path": "frames/codien/B1sPotoBot_codien_006_photobooth_violet_amethyst.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_violet_amethyst"
   },
   {
    "id": "b1spotobot_codien_007",
@@ -1695,7 +1749,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_007_photobooth_vintage_travel.webp",
    "path": "frames/codien/B1sPotoBot_codien_007_photobooth_vintage_travel.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_vintage_travel"
   },
   {
    "id": "b1spotobot_codien_008",
@@ -1734,7 +1789,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_008_photobooth_retro_newsprint.webp",
    "path": "frames/codien/B1sPotoBot_codien_008_photobooth_retro_newsprint.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_retro_newsprint"
   },
   {
    "id": "b1spotobot_codien_009",
@@ -1773,7 +1829,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_009_photobooth_brown_polka.webp",
    "path": "frames/codien/B1sPotoBot_codien_009_photobooth_brown_polka.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_brown_polka"
   },
   {
    "id": "b1spotobot_codien_010",
@@ -1812,7 +1869,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_010_photobooth_crayon_shinchan.webp",
    "path": "frames/codien/B1sPotoBot_codien_010_photobooth_crayon_shinchan.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_crayon_shinchan"
   },
   {
    "id": "b1spotobot_codien_011",
@@ -1851,7 +1909,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_011_photobooth_hello_kitty_pink.webp",
    "path": "frames/codien/B1sPotoBot_codien_011_photobooth_hello_kitty_pink.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_hello_kitty_pink"
   },
   {
    "id": "b1spotobot_codien_012",
@@ -1890,7 +1949,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_012_photobooth_j97_fandom.webp",
    "path": "frames/codien/B1sPotoBot_codien_012_photobooth_j97_fandom.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_j97_fandom"
   },
   {
    "id": "b1spotobot_codien_013",
@@ -1929,7 +1989,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_013_photobooth_christmas_vintage.webp",
    "path": "frames/codien/B1sPotoBot_codien_013_photobooth_christmas_vintage.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_christmas_vintage"
   },
   {
    "id": "b1spotobot_codien_014",
@@ -1968,7 +2029,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_014_photobooth_mymelody_pastel_friends.webp",
    "path": "frames/codien/B1sPotoBot_codien_014_photobooth_mymelody_pastel_friends.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_mymelody_pastel_friends"
   },
   {
    "id": "b1spotobot_codien_015",
@@ -2007,7 +2069,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_015_photobooth_free_fire.webp",
    "path": "frames/codien/B1sPotoBot_codien_015_photobooth_free_fire.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_free_fire"
   },
   {
    "id": "b1spotobot_codien_016",
@@ -2046,7 +2109,8 @@
    "catLabel": "💎 Photobooth Cổ Điển",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/codien/B1sPotoBot_codien_016_photobooth_nam_mui_2027.webp",
    "path": "frames/codien/B1sPotoBot_codien_016_photobooth_nam_mui_2027.png",
-   "catCode": "codien"
+   "catCode": "codien",
+   "origId": "photobooth_nam_mui_2027"
   },
   {
    "id": "b1spotobot_giangsinh_001",
@@ -2085,7 +2149,8 @@
    "catLabel": "🎄 Giáng Sinh & Mùa Đông",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/giangsinh/B1sPotoBot_giangsinh_001_photobooth_xmas_wreath.webp",
    "path": "frames/giangsinh/B1sPotoBot_giangsinh_001_photobooth_xmas_wreath.png",
-   "catCode": "giangsinh"
+   "catCode": "giangsinh",
+   "origId": "photobooth_xmas_wreath"
   },
   {
    "id": "b1spotobot_giangsinh_002",
@@ -2106,7 +2171,8 @@
    "catLabel": "🎄 Giáng Sinh & Mùa Đông",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/giangsinh/B1sPotoBot_giangsinh_002_khung_giang_sinh_merry_christmas.webp",
    "path": "frames/giangsinh/B1sPotoBot_giangsinh_002_khung_giang_sinh_merry_christmas.png",
-   "catCode": "giangsinh"
+   "catCode": "giangsinh",
+   "origId": "khung_giang_sinh_merry_christmas"
   },
   {
    "id": "b1spotobot_giangsinh_003",
@@ -2145,7 +2211,8 @@
    "catLabel": "🎄 Giáng Sinh & Mùa Đông",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/giangsinh/B1sPotoBot_giangsinh_003_photobooth_gingerbread_candy.webp",
    "path": "frames/giangsinh/B1sPotoBot_giangsinh_003_photobooth_gingerbread_candy.png",
-   "catCode": "giangsinh"
+   "catCode": "giangsinh",
+   "origId": "photobooth_gingerbread_candy"
   },
   {
    "id": "b1spotobot_giangsinh_004",
@@ -2184,7 +2251,8 @@
    "catLabel": "🎄 Giáng Sinh & Mùa Đông",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/giangsinh/B1sPotoBot_giangsinh_004_photobooth_snowman_xmas.webp",
    "path": "frames/giangsinh/B1sPotoBot_giangsinh_004_photobooth_snowman_xmas.png",
-   "catCode": "giangsinh"
+   "catCode": "giangsinh",
+   "origId": "photobooth_snowman_xmas"
   },
   {
    "id": "b1spotobot_giangsinh_005",
@@ -2223,7 +2291,8 @@
    "catLabel": "🎄 Giáng Sinh & Mùa Đông",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/giangsinh/B1sPotoBot_giangsinh_005_photobooth_frozen_winter.webp",
    "path": "frames/giangsinh/B1sPotoBot_giangsinh_005_photobooth_frozen_winter.png",
-   "catCode": "giangsinh"
+   "catCode": "giangsinh",
+   "origId": "photobooth_frozen_winter"
   },
   {
    "id": "b1spotobot_trend_001",
@@ -2244,7 +2313,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_001_cmt_anhdim.webp",
    "path": "frames/trend/B1sPotoBot_trend_001_cmt_anhdim.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_anhdim"
   },
   {
    "id": "b1spotobot_trend_002",
@@ -2265,7 +2335,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_002_cmt_binh_luan_minh_tue.webp",
    "path": "frames/trend/B1sPotoBot_trend_002_cmt_binh_luan_minh_tue.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_binh_luan_minh_tue"
   },
   {
    "id": "b1spotobot_trend_003",
@@ -2286,7 +2357,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_003_cmt_chi_can_mot_vet_xuoc.webp",
    "path": "frames/trend/B1sPotoBot_trend_003_cmt_chi_can_mot_vet_xuoc.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_chi_can_mot_vet_xuoc"
   },
   {
    "id": "b1spotobot_trend_004",
@@ -2307,7 +2379,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_004_cmt_chuano.webp",
    "path": "frames/trend/B1sPotoBot_trend_004_cmt_chuano.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_chuano"
   },
   {
    "id": "b1spotobot_trend_005",
@@ -2328,7 +2401,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_005_cmt_dichup.webp",
    "path": "frames/trend/B1sPotoBot_trend_005_cmt_dichup.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_dichup"
   },
   {
    "id": "b1spotobot_trend_006",
@@ -2349,7 +2423,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_006_cmt_duanma.webp",
    "path": "frames/trend/B1sPotoBot_trend_006_cmt_duanma.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_duanma"
   },
   {
    "id": "b1spotobot_trend_007",
@@ -2370,7 +2445,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_007_cmt_flash.webp",
    "path": "frames/trend/B1sPotoBot_trend_007_cmt_flash.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_flash"
   },
   {
    "id": "b1spotobot_trend_008",
@@ -2391,7 +2467,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_008_cmt_phai_luon_tu_te.webp",
    "path": "frames/trend/B1sPotoBot_trend_008_cmt_phai_luon_tu_te.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_phai_luon_tu_te"
   },
   {
    "id": "b1spotobot_trend_009",
@@ -2412,7 +2489,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_009_cmt_posst.webp",
    "path": "frames/trend/B1sPotoBot_trend_009_cmt_posst.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_posst"
   },
   {
    "id": "b1spotobot_trend_010",
@@ -2433,7 +2511,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_010_cmt_siuu.webp",
    "path": "frames/trend/B1sPotoBot_trend_010_cmt_siuu.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_siuu"
   },
   {
    "id": "b1spotobot_trend_011",
@@ -2454,7 +2533,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_011_cmt_sontung.webp",
    "path": "frames/trend/B1sPotoBot_trend_011_cmt_sontung.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_sontung"
   },
   {
    "id": "b1spotobot_trend_012",
@@ -2475,7 +2555,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_012_cmt_xinh.webp",
    "path": "frames/trend/B1sPotoBot_trend_012_cmt_xinh.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "cmt_xinh"
   },
   {
    "id": "b1spotobot_trend_013",
@@ -2496,7 +2577,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_013_pb_khung1_chi_chi_em_em_3.webp",
    "path": "frames/trend/B1sPotoBot_trend_013_pb_khung1_chi_chi_em_em_3.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "pb_khung1_chi_chi_em_em_3"
   },
   {
    "id": "b1spotobot_trend_014",
@@ -2517,7 +2599,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_014_trend_bang_tin_khan.webp",
    "path": "frames/trend/B1sPotoBot_trend_014_trend_bang_tin_khan.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_bang_tin_khan"
   },
   {
    "id": "b1spotobot_trend_015",
@@ -2538,7 +2621,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_015_trend_binh_luan_duoc_ghim.webp",
    "path": "frames/trend/B1sPotoBot_trend_015_trend_binh_luan_duoc_ghim.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_binh_luan_duoc_ghim"
   },
   {
    "id": "b1spotobot_trend_016",
@@ -2559,7 +2643,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_016_trend_camera_an_ninh.webp",
    "path": "frames/trend/B1sPotoBot_trend_016_trend_camera_an_ninh.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_camera_an_ninh"
   },
   {
    "id": "b1spotobot_trend_017",
@@ -2580,7 +2665,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_017_trend_chat_nhom_leak.webp",
    "path": "frames/trend/B1sPotoBot_trend_017_trend_chat_nhom_leak.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_chat_nhom_leak"
   },
   {
    "id": "b1spotobot_trend_018",
@@ -2601,7 +2687,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_018_trend_giao_vien_cham_bai.webp",
    "path": "frames/trend/B1sPotoBot_trend_018_trend_giao_vien_cham_bai.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_giao_vien_cham_bai"
   },
   {
    "id": "b1spotobot_trend_019",
@@ -2622,7 +2709,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_019_trend_hoa_don_di_choi.webp",
    "path": "frames/trend/B1sPotoBot_trend_019_trend_hoa_don_di_choi.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_hoa_don_di_choi"
   },
   {
    "id": "b1spotobot_trend_020",
@@ -2643,7 +2731,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_020_trend_nhiem_vu_hom_nay_la.webp",
    "path": "frames/trend/B1sPotoBot_trend_020_trend_nhiem_vu_hom_nay_la.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_nhiem_vu_hom_nay_la"
   },
   {
    "id": "b1spotobot_trend_021",
@@ -2664,7 +2753,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_021_trend_thong_bao_ngan_hang.webp",
    "path": "frames/trend/B1sPotoBot_trend_021_trend_thong_bao_ngan_hang.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_thong_bao_ngan_hang"
   },
   {
    "id": "b1spotobot_trend_022",
@@ -2685,7 +2775,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_022_trend_ve_giu_xe.webp",
    "path": "frames/trend/B1sPotoBot_trend_022_trend_ve_giu_xe.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_ve_giu_xe"
   },
   {
    "id": "b1spotobot_trend_023",
@@ -2706,7 +2797,8 @@
    "catLabel": "🔥 Khung Trend & Bình Luận",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/trend/B1sPotoBot_trend_023_trend_vo_hoc_sinh.webp",
    "path": "frames/trend/B1sPotoBot_trend_023_trend_vo_hoc_sinh.png",
-   "catCode": "trend"
+   "catCode": "trend",
+   "origId": "trend_vo_hoc_sinh"
   },
   {
    "id": "b1spotobot_mauanh_001",
@@ -2727,7 +2819,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_001_photo_effect_am_ap.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_001_photo_effect_am_ap.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_am_ap"
   },
   {
    "id": "b1spotobot_mauanh_002",
@@ -2748,7 +2841,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_002_photo_effect_am_mat_ong.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_002_photo_effect_am_mat_ong.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_am_mat_ong"
   },
   {
    "id": "b1spotobot_mauanh_003",
@@ -2769,7 +2863,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_003_photo_effect_blue_hour.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_003_photo_effect_blue_hour.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_blue_hour"
   },
   {
    "id": "b1spotobot_mauanh_004",
@@ -2790,7 +2885,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_004_photo_effect_co_dien.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_004_photo_effect_co_dien.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_co_dien"
   },
   {
    "id": "b1spotobot_mauanh_005",
@@ -2811,7 +2907,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_005_photo_effect_dem_xanh.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_005_photo_effect_dem_xanh.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_dem_xanh"
   },
   {
    "id": "b1spotobot_mauanh_006",
@@ -2832,7 +2929,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_006_photo_effect_film.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_006_photo_effect_film.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_film"
   },
   {
    "id": "b1spotobot_mauanh_007",
@@ -2853,7 +2951,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_007_photo_effect_film_nau.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_007_photo_effect_film_nau.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_film_nau"
   },
   {
    "id": "b1spotobot_mauanh_008",
@@ -2874,7 +2973,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_008_photo_effect_hong_milk.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_008_photo_effect_hong_milk.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_hong_milk"
   },
   {
    "id": "b1spotobot_mauanh_009",
@@ -2895,7 +2995,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_009_photo_effect_lo_sang_film.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_009_photo_effect_lo_sang_film.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_lo_sang_film"
   },
   {
    "id": "b1spotobot_mauanh_010",
@@ -2916,7 +3017,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_010_photo_effect_mat_lanh.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_010_photo_effect_mat_lanh.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_mat_lanh"
   },
   {
    "id": "b1spotobot_mauanh_011",
@@ -2937,7 +3039,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_011_photo_effect_matcha.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_011_photo_effect_matcha.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_matcha"
   },
   {
    "id": "b1spotobot_mauanh_012",
@@ -2958,7 +3061,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_012_photo_effect_matte.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_012_photo_effect_matte.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_matte"
   },
   {
    "id": "b1spotobot_mauanh_013",
@@ -2979,7 +3083,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_013_photo_effect_nhat.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_013_photo_effect_nhat.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_nhat"
   },
   {
    "id": "b1spotobot_mauanh_014",
@@ -3000,7 +3105,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_014_photo_effect_pastel.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_014_photo_effect_pastel.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_pastel"
   },
   {
    "id": "b1spotobot_mauanh_015",
@@ -3021,7 +3127,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_015_photo_effect_teal_va_cam.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_015_photo_effect_teal_va_cam.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_teal_va_cam"
   },
   {
    "id": "b1spotobot_mauanh_016",
@@ -3042,7 +3149,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_016_photo_effect_tim_y2k.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_016_photo_effect_tim_y2k.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_tim_y2k"
   },
   {
    "id": "b1spotobot_mauanh_017",
@@ -3063,7 +3171,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_017_photo_effect_trang_den.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_017_photo_effect_trang_den.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_trang_den"
   },
   {
    "id": "b1spotobot_mauanh_018",
@@ -3084,7 +3193,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_018_photo_effect_tuong_phan.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_018_photo_effect_tuong_phan.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_tuong_phan"
   },
   {
    "id": "b1spotobot_mauanh_019",
@@ -3105,7 +3215,8 @@
    "catLabel": "🌈 Hiệu Ứng Màu Ảnh",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/mauanh/B1sPotoBot_mauanh_019_photo_effect_xanh_film.webp",
    "path": "frames/mauanh/B1sPotoBot_mauanh_019_photo_effect_xanh_film.png",
-   "catCode": "mauanh"
+   "catCode": "mauanh",
+   "origId": "photo_effect_xanh_film"
   },
   {
    "id": "b1spotobot_1o_001",
@@ -3126,7 +3237,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_001_pb_khung1_99_phan_tram_co_the_la_ngai.webp",
    "path": "frames/1o/B1sPotoBot_1o_001_pb_khung1_99_phan_tram_co_the_la_ngai.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_99_phan_tram_co_the_la_ngai"
   },
   {
    "id": "b1spotobot_1o_002",
@@ -3147,7 +3259,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_002_pb_khung1_anh_hellokitty_v_sao.webp",
    "path": "frames/1o/B1sPotoBot_1o_002_pb_khung1_anh_hellokitty_v_sao.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_anh_hellokitty_v_sao"
   },
   {
    "id": "b1spotobot_1o_003",
@@ -3158,17 +3271,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 432,
+     "y": 78,
+     "w": 348,
+     "h": 462
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_003_pb_khung1_anh_tho.webp",
    "path": "frames/1o/B1sPotoBot_1o_003_pb_khung1_anh_tho.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_anh_tho"
   },
   {
    "id": "b1spotobot_1o_004",
@@ -3189,7 +3303,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_004_pb_khung1_ban_la_gi_ma_toi_phai_ban_tam.webp",
    "path": "frames/1o/B1sPotoBot_1o_004_pb_khung1_ban_la_gi_ma_toi_phai_ban_tam.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_ban_la_gi_ma_toi_phai_ban_tam"
   },
   {
    "id": "b1spotobot_1o_005",
@@ -3200,17 +3315,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 426,
+     "y": 264,
+     "w": 372,
+     "h": 564
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_005_pb_khung1_Camera_iPhone.webp",
    "path": "frames/1o/B1sPotoBot_1o_005_pb_khung1_Camera_iPhone.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_Camera_iPhone"
   },
   {
    "id": "b1spotobot_1o_006",
@@ -3231,7 +3347,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_006_pb_khung1_camfuji.webp",
    "path": "frames/1o/B1sPotoBot_1o_006_pb_khung1_camfuji.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_camfuji"
   },
   {
    "id": "b1spotobot_1o_007",
@@ -3242,17 +3359,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 300,
+     "y": 318,
+     "w": 600,
+     "h": 564
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_007_pb_khung1_card.webp",
    "path": "frames/1o/B1sPotoBot_1o_007_pb_khung1_card.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_card"
   },
   {
    "id": "b1spotobot_1o_008",
@@ -3273,7 +3391,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_008_pb_khung1_chua_som.webp",
    "path": "frames/1o/B1sPotoBot_1o_008_pb_khung1_chua_som.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_chua_som"
   },
   {
    "id": "b1spotobot_1o_009",
@@ -3294,7 +3413,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_009_pb_khung1_chuong_cuoi.webp",
    "path": "frames/1o/B1sPotoBot_1o_009_pb_khung1_chuong_cuoi.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_chuong_cuoi"
   },
   {
    "id": "b1spotobot_1o_010",
@@ -3315,7 +3435,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_010_pb_khung1_color.webp",
    "path": "frames/1o/B1sPotoBot_1o_010_pb_khung1_color.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_color"
   },
   {
    "id": "b1spotobot_1o_011",
@@ -3336,7 +3457,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_011_pb_khung1_cute.webp",
    "path": "frames/1o/B1sPotoBot_1o_011_pb_khung1_cute.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_cute"
   },
   {
    "id": "b1spotobot_1o_012",
@@ -3357,7 +3479,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_012_pb_khung1_dech_quan_tam.webp",
    "path": "frames/1o/B1sPotoBot_1o_012_pb_khung1_dech_quan_tam.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_dech_quan_tam"
   },
   {
    "id": "b1spotobot_1o_013",
@@ -3378,7 +3501,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_013_pb_khung1_denim_ripped.webp",
    "path": "frames/1o/B1sPotoBot_1o_013_pb_khung1_denim_ripped.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_denim_ripped"
   },
   {
    "id": "b1spotobot_1o_014",
@@ -3399,7 +3523,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_014_pb_khung1_dia.webp",
    "path": "frames/1o/B1sPotoBot_1o_014_pb_khung1_dia.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_dia"
   },
   {
    "id": "b1spotobot_1o_015",
@@ -3410,17 +3535,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 642,
+     "y": 323,
+     "w": 270,
+     "h": 297
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_015_pb_khung1_faker.webp",
    "path": "frames/1o/B1sPotoBot_1o_015_pb_khung1_faker.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_faker"
   },
   {
    "id": "b1spotobot_1o_016",
@@ -3441,7 +3567,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_016_pb_khung1_film_nostalgia.webp",
    "path": "frames/1o/B1sPotoBot_1o_016_pb_khung1_film_nostalgia.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_film_nostalgia"
   },
   {
    "id": "b1spotobot_1o_017",
@@ -3462,7 +3589,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_017_pb_khung1_frame_classic_pb.webp",
    "path": "frames/1o/B1sPotoBot_1o_017_pb_khung1_frame_classic_pb.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_frame_classic_pb"
   },
   {
    "id": "b1spotobot_1o_018",
@@ -3489,7 +3617,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_018_pb_khung1_han_toan.webp",
    "path": "frames/1o/B1sPotoBot_1o_018_pb_khung1_han_toan.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_han_toan"
   },
   {
    "id": "b1spotobot_1o_019",
@@ -3510,7 +3639,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_019_pb_khung1_hello_kitty_hong_pastel.webp",
    "path": "frames/1o/B1sPotoBot_1o_019_pb_khung1_hello_kitty_hong_pastel.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_hello_kitty_hong_pastel"
   },
   {
    "id": "b1spotobot_1o_020",
@@ -3531,7 +3661,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_020_pb_khung1_hello_kitty_pastel_ngot_ngao.webp",
    "path": "frames/1o/B1sPotoBot_1o_020_pb_khung1_hello_kitty_pastel_ngot_ngao.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_hello_kitty_pastel_ngot_ngao"
   },
   {
    "id": "b1spotobot_1o_021",
@@ -3552,7 +3683,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_021_pb_khung1_hoa_pastel_vien_xanh_xinh.webp",
    "path": "frames/1o/B1sPotoBot_1o_021_pb_khung1_hoa_pastel_vien_xanh_xinh.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_hoa_pastel_vien_xanh_xinh"
   },
   {
    "id": "b1spotobot_1o_022",
@@ -3573,7 +3705,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_022_pb_khung1_hoang_tu_am_o.webp",
    "path": "frames/1o/B1sPotoBot_1o_022_pb_khung1_hoang_tu_am_o.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_hoang_tu_am_o"
   },
   {
    "id": "b1spotobot_1o_023",
@@ -3594,7 +3727,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_023_pb_khung1_hoi_chieu_troi_mua.webp",
    "path": "frames/1o/B1sPotoBot_1o_023_pb_khung1_hoi_chieu_troi_mua.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_hoi_chieu_troi_mua"
   },
   {
    "id": "b1spotobot_1o_024",
@@ -3615,7 +3749,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_024_pb_khung1_ins.webp",
    "path": "frames/1o/B1sPotoBot_1o_024_pb_khung1_ins.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_ins"
   },
   {
    "id": "b1spotobot_1o_025",
@@ -3626,17 +3761,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 306,
+     "y": 138,
+     "w": 588,
+     "h": 516
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_025_pb_khung1_iphone.webp",
    "path": "frames/1o/B1sPotoBot_1o_025_pb_khung1_iphone.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_iphone"
   },
   {
    "id": "b1spotobot_1o_026",
@@ -3657,7 +3793,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_026_pb_khung1_kho_do_danh.webp",
    "path": "frames/1o/B1sPotoBot_1o_026_pb_khung1_kho_do_danh.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_kho_do_danh"
   },
   {
    "id": "b1spotobot_1o_027",
@@ -3668,17 +3805,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 372,
+     "y": 162,
+     "w": 456,
+     "h": 456
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_027_pb_khung1_khong_buong.webp",
    "path": "frames/1o/B1sPotoBot_1o_027_pb_khung1_khong_buong.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_khong_buong"
   },
   {
    "id": "b1spotobot_1o_028",
@@ -3699,7 +3837,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_028_pb_khung1_khong_can_ai_duyet.webp",
    "path": "frames/1o/B1sPotoBot_1o_028_pb_khung1_khong_can_ai_duyet.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_khong_can_ai_duyet"
   },
   {
    "id": "b1spotobot_1o_029",
@@ -3720,7 +3859,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_029_pb_khung1_khong_gian_xanh_pastel.webp",
    "path": "frames/1o/B1sPotoBot_1o_029_pb_khung1_khong_gian_xanh_pastel.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_khong_gian_xanh_pastel"
   },
   {
    "id": "b1spotobot_1o_030",
@@ -3741,7 +3881,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_030_pb_khung1_khong_tin_dan_ong.webp",
    "path": "frames/1o/B1sPotoBot_1o_030_pb_khung1_khong_tin_dan_ong.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_khong_tin_dan_ong"
   },
   {
    "id": "b1spotobot_1o_031",
@@ -3762,7 +3903,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_031_pb_khung1_ki_niem_tuoi_dep.webp",
    "path": "frames/1o/B1sPotoBot_1o_031_pb_khung1_ki_niem_tuoi_dep.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_ki_niem_tuoi_dep"
   },
   {
    "id": "b1spotobot_1o_032",
@@ -3773,17 +3915,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 360,
+     "y": 234,
+     "w": 456,
+     "h": 474
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_032_pb_khung1_locket_camera.webp",
    "path": "frames/1o/B1sPotoBot_1o_032_pb_khung1_locket_camera.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_locket_camera"
   },
   {
    "id": "b1spotobot_1o_033",
@@ -3804,7 +3947,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_033_pb_khung1_loi_cua_tao_a.webp",
    "path": "frames/1o/B1sPotoBot_1o_033_pb_khung1_loi_cua_tao_a.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_loi_cua_tao_a"
   },
   {
    "id": "b1spotobot_1o_034",
@@ -3825,7 +3969,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_034_pb_khung1_love_e_nhiu.webp",
    "path": "frames/1o/B1sPotoBot_1o_034_pb_khung1_love_e_nhiu.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_love_e_nhiu"
   },
   {
    "id": "b1spotobot_1o_035",
@@ -3836,17 +3981,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 246,
+     "y": 258,
+     "w": 708,
+     "h": 624
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_035_pb_khung1_luffy.webp",
    "path": "frames/1o/B1sPotoBot_1o_035_pb_khung1_luffy.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_luffy"
   },
   {
    "id": "b1spotobot_1o_036",
@@ -3867,7 +4013,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_036_pb_khung1_mat_tin_hieu.webp",
    "path": "frames/1o/B1sPotoBot_1o_036_pb_khung1_mat_tin_hieu.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_mat_tin_hieu"
   },
   {
    "id": "b1spotobot_1o_037",
@@ -3878,17 +4025,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 492,
+     "y": 276,
+     "w": 336,
+     "h": 342
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_037_pb_khung1_matmoc.webp",
    "path": "frames/1o/B1sPotoBot_1o_037_pb_khung1_matmoc.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_matmoc"
   },
   {
    "id": "b1spotobot_1o_038",
@@ -3899,17 +4047,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 174,
+     "y": 120,
+     "w": 828,
+     "h": 558
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_038_pb_khung1_maytinh.webp",
    "path": "frames/1o/B1sPotoBot_1o_038_pb_khung1_maytinh.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_maytinh"
   },
   {
    "id": "b1spotobot_1o_039",
@@ -3930,7 +4079,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_039_pb_khung1_me_con_dien.webp",
    "path": "frames/1o/B1sPotoBot_1o_039_pb_khung1_me_con_dien.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_me_con_dien"
   },
   {
    "id": "b1spotobot_1o_040",
@@ -3941,17 +4091,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 588,
+     "y": 720,
+     "w": 384,
+     "h": 294
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_040_pb_khung1_meme_meo.webp",
    "path": "frames/1o/B1sPotoBot_1o_040_pb_khung1_meme_meo.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_meme_meo"
   },
   {
    "id": "b1spotobot_1o_041",
@@ -3972,7 +4123,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_041_pb_khung1_menu_ios.webp",
    "path": "frames/1o/B1sPotoBot_1o_041_pb_khung1_menu_ios.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_menu_ios"
   },
   {
    "id": "b1spotobot_1o_042",
@@ -3993,7 +4145,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_042_pb_khung1_meow.webp",
    "path": "frames/1o/B1sPotoBot_1o_042_pb_khung1_meow.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_meow"
   },
   {
    "id": "b1spotobot_1o_043",
@@ -4004,17 +4157,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 714,
+     "y": 396,
+     "w": 228,
+     "h": 222
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_043_pb_khung1_messi.webp",
    "path": "frames/1o/B1sPotoBot_1o_043_pb_khung1_messi.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_messi"
   },
   {
    "id": "b1spotobot_1o_044",
@@ -4035,7 +4189,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_044_pb_khung1_met5_ma_cai_toi5m1.webp",
    "path": "frames/1o/B1sPotoBot_1o_044_pb_khung1_met5_ma_cai_toi5m1.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_met5_ma_cai_toi5m1"
   },
   {
    "id": "b1spotobot_1o_045",
@@ -4056,7 +4211,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_045_pb_khung1_mo_long_lan_nao_la_du_ma_lan_do.webp",
    "path": "frames/1o/B1sPotoBot_1o_045_pb_khung1_mo_long_lan_nao_la_du_ma_lan_do.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_mo_long_lan_nao_la_du_ma_lan_do"
   },
   {
    "id": "b1spotobot_1o_046",
@@ -4067,17 +4223,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 408,
+     "y": 234,
+     "w": 252,
+     "h": 384
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_046_pb_khung1_mona_lisa.webp",
    "path": "frames/1o/B1sPotoBot_1o_046_pb_khung1_mona_lisa.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_mona_lisa"
   },
   {
    "id": "b1spotobot_1o_047",
@@ -4098,7 +4255,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_047_pb_khung1_nen_mua.webp",
    "path": "frames/1o/B1sPotoBot_1o_047_pb_khung1_nen_mua.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_nen_mua"
   },
   {
    "id": "b1spotobot_1o_048",
@@ -4119,7 +4277,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_048_pb_khung1_ngoi_sao_hong_pastel.webp",
    "path": "frames/1o/B1sPotoBot_1o_048_pb_khung1_ngoi_sao_hong_pastel.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_ngoi_sao_hong_pastel"
   },
   {
    "id": "b1spotobot_1o_049",
@@ -4140,7 +4299,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_049_pb_khung1_noi_ko_buon_la_noi_doi.webp",
    "path": "frames/1o/B1sPotoBot_1o_049_pb_khung1_noi_ko_buon_la_noi_doi.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_noi_ko_buon_la_noi_doi"
   },
   {
    "id": "b1spotobot_1o_050",
@@ -4161,7 +4321,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_050_pb_khung1_oi_tinh_yeu.webp",
    "path": "frames/1o/B1sPotoBot_1o_050_pb_khung1_oi_tinh_yeu.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_oi_tinh_yeu"
   },
   {
    "id": "b1spotobot_1o_051",
@@ -4182,7 +4343,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_051_pb_khung1_ong_troi_that_bat_cong.webp",
    "path": "frames/1o/B1sPotoBot_1o_051_pb_khung1_ong_troi_that_bat_cong.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_ong_troi_that_bat_cong"
   },
   {
    "id": "b1spotobot_1o_052",
@@ -4203,7 +4365,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_052_pb_khung1_pastel_so_hai_cau.webp",
    "path": "frames/1o/B1sPotoBot_1o_052_pb_khung1_pastel_so_hai_cau.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_pastel_so_hai_cau"
   },
   {
    "id": "b1spotobot_1o_053",
@@ -4224,7 +4387,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_053_pb_khung1_pastel_vien_ren.webp",
    "path": "frames/1o/B1sPotoBot_1o_053_pb_khung1_pastel_vien_ren.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_pastel_vien_ren"
   },
   {
    "id": "b1spotobot_1o_054",
@@ -4245,7 +4409,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_054_pb_khung1_photobooth_cute.webp",
    "path": "frames/1o/B1sPotoBot_1o_054_pb_khung1_photobooth_cute.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_photobooth_cute"
   },
   {
    "id": "b1spotobot_1o_055",
@@ -4266,7 +4431,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_055_pb_khung1_ptb.webp",
    "path": "frames/1o/B1sPotoBot_1o_055_pb_khung1_ptb.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_ptb"
   },
   {
    "id": "b1spotobot_1o_056",
@@ -4277,17 +4443,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 144,
+     "y": 312,
+     "w": 426,
+     "h": 468
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_056_pb_khung1_ronaldo_cup.webp",
    "path": "frames/1o/B1sPotoBot_1o_056_pb_khung1_ronaldo_cup.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_ronaldo_cup"
   },
   {
    "id": "b1spotobot_1o_057",
@@ -4308,7 +4475,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_057_pb_khung1_sao_nen_trang.webp",
    "path": "frames/1o/B1sPotoBot_1o_057_pb_khung1_sao_nen_trang.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_sao_nen_trang"
   },
   {
    "id": "b1spotobot_1o_058",
@@ -4329,7 +4497,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_058_pb_khung1_selflove.webp",
    "path": "frames/1o/B1sPotoBot_1o_058_pb_khung1_selflove.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_selflove"
   },
   {
    "id": "b1spotobot_1o_059",
@@ -4350,7 +4519,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_059_pb_khung1_shin_chan.webp",
    "path": "frames/1o/B1sPotoBot_1o_059_pb_khung1_shin_chan.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_shin_chan"
   },
   {
    "id": "b1spotobot_1o_060",
@@ -4371,7 +4541,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_060_pb_khung1_sinh_nhat_hello_kitty.webp",
    "path": "frames/1o/B1sPotoBot_1o_060_pb_khung1_sinh_nhat_hello_kitty.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_sinh_nhat_hello_kitty"
   },
   {
    "id": "b1spotobot_1o_061",
@@ -4392,7 +4563,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_061_pb_khung1_song_basic.webp",
    "path": "frames/1o/B1sPotoBot_1o_061_pb_khung1_song_basic.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_song_basic"
   },
   {
    "id": "b1spotobot_1o_062",
@@ -4413,7 +4585,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_062_pb_khung1_spiderred.webp",
    "path": "frames/1o/B1sPotoBot_1o_062_pb_khung1_spiderred.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_spiderred"
   },
   {
    "id": "b1spotobot_1o_063",
@@ -4424,17 +4597,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 336,
+     "y": 606,
+     "w": 528,
+     "h": 510
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_063_pb_khung1_spotify_hong.webp",
    "path": "frames/1o/B1sPotoBot_1o_063_pb_khung1_spotify_hong.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_spotify_hong"
   },
   {
    "id": "b1spotobot_1o_064",
@@ -4445,17 +4619,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 222,
+     "y": 233,
+     "w": 540,
+     "h": 569
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_064_pb_khung1_spotifyPC.webp",
    "path": "frames/1o/B1sPotoBot_1o_064_pb_khung1_spotifyPC.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_spotifyPC"
   },
   {
    "id": "b1spotobot_1o_065",
@@ -4476,7 +4651,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_065_pb_khung1_tao_song_sao.webp",
    "path": "frames/1o/B1sPotoBot_1o_065_pb_khung1_tao_song_sao.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_tao_song_sao"
   },
   {
    "id": "b1spotobot_1o_066",
@@ -4497,7 +4673,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_066_pb_khung1_the_gioi_cua_2_ta.webp",
    "path": "frames/1o/B1sPotoBot_1o_066_pb_khung1_the_gioi_cua_2_ta.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_the_gioi_cua_2_ta"
   },
   {
    "id": "b1spotobot_1o_067",
@@ -4508,17 +4685,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 570,
+     "y": 48,
+     "w": 216,
+     "h": 312
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_067_pb_khung1_the_hinh.webp",
    "path": "frames/1o/B1sPotoBot_1o_067_pb_khung1_the_hinh.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_the_hinh"
   },
   {
    "id": "b1spotobot_1o_068",
@@ -4539,7 +4717,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_068_pb_khung1_thieu_vang_ngot_ngao_cua_em.webp",
    "path": "frames/1o/B1sPotoBot_1o_068_pb_khung1_thieu_vang_ngot_ngao_cua_em.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_thieu_vang_ngot_ngao_cua_em"
   },
   {
    "id": "b1spotobot_1o_069",
@@ -4550,17 +4729,18 @@
    "slots": 1,
    "geo": [
     {
-     "x": 0,
-     "y": 0,
-     "w": 1254,
-     "h": 1254
+     "x": 312,
+     "y": 282,
+     "w": 576,
+     "h": 624
     }
    ],
    "cat": "pb_1shot_collection",
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_069_pb_khung1_thu_tinh.webp",
    "path": "frames/1o/B1sPotoBot_1o_069_pb_khung1_thu_tinh.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_thu_tinh"
   },
   {
    "id": "b1spotobot_1o_070",
@@ -4581,7 +4761,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_070_pb_khung1_tivi.webp",
    "path": "frames/1o/B1sPotoBot_1o_070_pb_khung1_tivi.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_tivi"
   },
   {
    "id": "b1spotobot_1o_071",
@@ -4602,7 +4783,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_071_pb_khung1_tuyet_vong.webp",
    "path": "frames/1o/B1sPotoBot_1o_071_pb_khung1_tuyet_vong.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_tuyet_vong"
   },
   {
    "id": "b1spotobot_1o_072",
@@ -4623,7 +4805,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_072_pb_khung1_uoc_gi_buon_cung_ra_tien.webp",
    "path": "frames/1o/B1sPotoBot_1o_072_pb_khung1_uoc_gi_buon_cung_ra_tien.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_uoc_gi_buon_cung_ra_tien"
   },
   {
    "id": "b1spotobot_1o_073",
@@ -4644,7 +4827,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_073_pb_khung1_xanh_tay_sao_vang.webp",
    "path": "frames/1o/B1sPotoBot_1o_073_pb_khung1_xanh_tay_sao_vang.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_xanh_tay_sao_vang"
   },
   {
    "id": "b1spotobot_1o_074",
@@ -4665,7 +4849,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_074_pb_khung1_xinh_gai_tinh_quai.webp",
    "path": "frames/1o/B1sPotoBot_1o_074_pb_khung1_xinh_gai_tinh_quai.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_xinh_gai_tinh_quai"
   },
   {
    "id": "b1spotobot_1o_075",
@@ -4686,7 +4871,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_075_pb_khung1_y2k_silver_holo.webp",
    "path": "frames/1o/B1sPotoBot_1o_075_pb_khung1_y2k_silver_holo.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_y2k_silver_holo"
   },
   {
    "id": "b1spotobot_1o_076",
@@ -4707,7 +4893,8 @@
    "catLabel": "✨ Khung 1 Ô Aesthetic",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/1o/B1sPotoBot_1o_076_pb_khung1_yeu_giau_chu_co_phai_yeu_dau_dau_ma_doi_ghen.webp",
    "path": "frames/1o/B1sPotoBot_1o_076_pb_khung1_yeu_giau_chu_co_phai_yeu_dau_dau_ma_doi_ghen.png",
-   "catCode": "1o"
+   "catCode": "1o",
+   "origId": "pb_khung1_yeu_giau_chu_co_phai_yeu_dau_dau_ma_doi_ghen"
   },
   {
    "id": "b1spotobot_2o_001",
@@ -4734,7 +4921,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_001_pb_khung2_anhco.webp",
    "path": "frames/2o/B1sPotoBot_2o_001_pb_khung2_anhco.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_anhco"
   },
   {
    "id": "b1spotobot_2o_002",
@@ -4761,7 +4949,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_002_pb_khung2_anhdep.webp",
    "path": "frames/2o/B1sPotoBot_2o_002_pb_khung2_anhdep.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_anhdep"
   },
   {
    "id": "b1spotobot_2o_003",
@@ -4788,7 +4977,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_003_pb_khung2_camera_pic.webp",
    "path": "frames/2o/B1sPotoBot_2o_003_pb_khung2_camera_pic.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_camera_pic"
   },
   {
    "id": "b1spotobot_2o_004",
@@ -4815,7 +5005,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_004_pb_khung2_cuoi_vespa.webp",
    "path": "frames/2o/B1sPotoBot_2o_004_pb_khung2_cuoi_vespa.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_cuoi_vespa"
   },
   {
    "id": "b1spotobot_2o_005",
@@ -4842,7 +5033,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_005_pb_khung2_di_choi_thoi.webp",
    "path": "frames/2o/B1sPotoBot_2o_005_pb_khung2_di_choi_thoi.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_di_choi_thoi"
   },
   {
    "id": "b1spotobot_2o_006",
@@ -4869,7 +5061,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_006_pb_khung2_dieu_em_uoc_ao.webp",
    "path": "frames/2o/B1sPotoBot_2o_006_pb_khung2_dieu_em_uoc_ao.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_dieu_em_uoc_ao"
   },
   {
    "id": "b1spotobot_2o_007",
@@ -4896,7 +5089,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_007_pb_khung2_khi_e_vang.webp",
    "path": "frames/2o/B1sPotoBot_2o_007_pb_khung2_khi_e_vang.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_khi_e_vang"
   },
   {
    "id": "b1spotobot_2o_008",
@@ -4935,7 +5129,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_008_pb_khung2_khi_tinh_iu_den.webp",
    "path": "frames/2o/B1sPotoBot_2o_008_pb_khung2_khi_tinh_iu_den.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_khi_tinh_iu_den"
   },
   {
    "id": "b1spotobot_2o_009",
@@ -4962,7 +5157,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_009_pb_khung2_ki_niem.webp",
    "path": "frames/2o/B1sPotoBot_2o_009_pb_khung2_ki_niem.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_ki_niem"
   },
   {
    "id": "b1spotobot_2o_010",
@@ -4989,7 +5185,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_010_pb_khung2_len_do.webp",
    "path": "frames/2o/B1sPotoBot_2o_010_pb_khung2_len_do.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_len_do"
   },
   {
    "id": "b1spotobot_2o_011",
@@ -5016,7 +5213,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_011_pb_khung2_love_postcard.webp",
    "path": "frames/2o/B1sPotoBot_2o_011_pb_khung2_love_postcard.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_love_postcard"
   },
   {
    "id": "b1spotobot_2o_012",
@@ -5043,7 +5241,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_012_pb_khung2_may_anh.webp",
    "path": "frames/2o/B1sPotoBot_2o_012_pb_khung2_may_anh.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_may_anh"
   },
   {
    "id": "b1spotobot_2o_013",
@@ -5070,7 +5269,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_013_pb_khung2_merry_christmas.webp",
    "path": "frames/2o/B1sPotoBot_2o_013_pb_khung2_merry_christmas.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_merry_christmas"
   },
   {
    "id": "b1spotobot_2o_014",
@@ -5097,7 +5297,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_014_pb_khung2_monkey.webp",
    "path": "frames/2o/B1sPotoBot_2o_014_pb_khung2_monkey.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_monkey"
   },
   {
    "id": "b1spotobot_2o_015",
@@ -5124,7 +5325,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_015_pb_khung2_outfit.webp",
    "path": "frames/2o/B1sPotoBot_2o_015_pb_khung2_outfit.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_outfit"
   },
   {
    "id": "b1spotobot_2o_016",
@@ -5151,7 +5353,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_016_pb_khung2_Polaroid_vintage.webp",
    "path": "frames/2o/B1sPotoBot_2o_016_pb_khung2_Polaroid_vintage.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_Polaroid_vintage"
   },
   {
    "id": "b1spotobot_2o_017",
@@ -5178,7 +5381,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_017_pb_khung2_soulmate.webp",
    "path": "frames/2o/B1sPotoBot_2o_017_pb_khung2_soulmate.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_soulmate"
   },
   {
    "id": "b1spotobot_2o_018",
@@ -5205,7 +5409,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_018_pb_khung2_thang_ngay_ben_nhau.webp",
    "path": "frames/2o/B1sPotoBot_2o_018_pb_khung2_thang_ngay_ben_nhau.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_thang_ngay_ben_nhau"
   },
   {
    "id": "b1spotobot_2o_019",
@@ -5232,7 +5437,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_019_pb_khung2_thelove.webp",
    "path": "frames/2o/B1sPotoBot_2o_019_pb_khung2_thelove.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_thelove"
   },
   {
    "id": "b1spotobot_2o_020",
@@ -5259,7 +5465,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_020_pb_khung2_thu_tinh.webp",
    "path": "frames/2o/B1sPotoBot_2o_020_pb_khung2_thu_tinh.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_thu_tinh"
   },
   {
    "id": "b1spotobot_2o_021",
@@ -5286,7 +5493,8 @@
    "catLabel": "✌️ Photobooth 2 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/2o/B1sPotoBot_2o_021_pb_khung2_tin_nong.webp",
    "path": "frames/2o/B1sPotoBot_2o_021_pb_khung2_tin_nong.png",
-   "catCode": "2o"
+   "catCode": "2o",
+   "origId": "pb_khung2_tin_nong"
   },
   {
    "id": "b1spotobot_3o_001",
@@ -5319,7 +5527,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_001_pb_khung3_christmas1.webp",
    "path": "frames/3o/B1sPotoBot_3o_001_pb_khung3_christmas1.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_christmas1"
   },
   {
    "id": "b1spotobot_3o_002",
@@ -5352,7 +5561,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_002_pb_khung3_christmas2.webp",
    "path": "frames/3o/B1sPotoBot_3o_002_pb_khung3_christmas2.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_christmas2"
   },
   {
    "id": "b1spotobot_3o_003",
@@ -5385,7 +5595,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_003_pb_khung3_christmas3.webp",
    "path": "frames/3o/B1sPotoBot_3o_003_pb_khung3_christmas3.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_christmas3"
   },
   {
    "id": "b1spotobot_3o_004",
@@ -5418,7 +5629,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_004_pb_khung3_da_bao.webp",
    "path": "frames/3o/B1sPotoBot_3o_004_pb_khung3_da_bao.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_da_bao"
   },
   {
    "id": "b1spotobot_3o_005",
@@ -5451,7 +5663,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_005_pb_khung3_fruit.webp",
    "path": "frames/3o/B1sPotoBot_3o_005_pb_khung3_fruit.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_fruit"
   },
   {
    "id": "b1spotobot_3o_006",
@@ -5484,7 +5697,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_006_pb_khung3_google.webp",
    "path": "frames/3o/B1sPotoBot_3o_006_pb_khung3_google.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_google"
   },
   {
    "id": "b1spotobot_3o_007",
@@ -5517,7 +5731,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_007_pb_khung3_hen_nha.webp",
    "path": "frames/3o/B1sPotoBot_3o_007_pb_khung3_hen_nha.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_hen_nha"
   },
   {
    "id": "b1spotobot_3o_008",
@@ -5550,7 +5765,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_008_pb_khung3_hoi_ban_than.webp",
    "path": "frames/3o/B1sPotoBot_3o_008_pb_khung3_hoi_ban_than.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_hoi_ban_than"
   },
   {
    "id": "b1spotobot_3o_009",
@@ -5583,7 +5799,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_009_pb_khung3_love_so_much.webp",
    "path": "frames/3o/B1sPotoBot_3o_009_pb_khung3_love_so_much.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_love_so_much"
   },
   {
    "id": "b1spotobot_3o_010",
@@ -5616,7 +5833,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_010_pb_khung3_memory.webp",
    "path": "frames/3o/B1sPotoBot_3o_010_pb_khung3_memory.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_memory"
   },
   {
    "id": "b1spotobot_3o_011",
@@ -5649,7 +5867,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_011_pb_khung3_mothaiba.webp",
    "path": "frames/3o/B1sPotoBot_3o_011_pb_khung3_mothaiba.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_mothaiba"
   },
   {
    "id": "b1spotobot_3o_012",
@@ -5682,7 +5901,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_012_pb_khung3_ngay_mai_tuoi_sang.webp",
    "path": "frames/3o/B1sPotoBot_3o_012_pb_khung3_ngay_mai_tuoi_sang.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_ngay_mai_tuoi_sang"
   },
   {
    "id": "b1spotobot_3o_013",
@@ -5715,7 +5935,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_013_pb_khung3_photo_iphone.webp",
    "path": "frames/3o/B1sPotoBot_3o_013_pb_khung3_photo_iphone.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_photo_iphone"
   },
   {
    "id": "b1spotobot_3o_014",
@@ -5748,7 +5969,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_014_pb_khung3_photodump.webp",
    "path": "frames/3o/B1sPotoBot_3o_014_pb_khung3_photodump.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_photodump"
   },
   {
    "id": "b1spotobot_3o_015",
@@ -5781,7 +6003,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_015_pb_khung3_Polaroid.webp",
    "path": "frames/3o/B1sPotoBot_3o_015_pb_khung3_Polaroid.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_Polaroid"
   },
   {
    "id": "b1spotobot_3o_016",
@@ -5814,7 +6037,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_016_pb_khung3_polaroid2.webp",
    "path": "frames/3o/B1sPotoBot_3o_016_pb_khung3_polaroid2.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_polaroid2"
   },
   {
    "id": "b1spotobot_3o_017",
@@ -5847,7 +6071,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_017_pb_khung3_taste_of_love.webp",
    "path": "frames/3o/B1sPotoBot_3o_017_pb_khung3_taste_of_love.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_taste_of_love"
   },
   {
    "id": "b1spotobot_3o_018",
@@ -5880,7 +6105,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_018_pb_khung3_Vinyl.webp",
    "path": "frames/3o/B1sPotoBot_3o_018_pb_khung3_Vinyl.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_Vinyl"
   },
   {
    "id": "b1spotobot_3o_019",
@@ -5913,7 +6139,8 @@
    "catLabel": "🖼️ Photobooth 3 Ô",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/3o/B1sPotoBot_3o_019_pb_khung3_we_are_friend.webp",
    "path": "frames/3o/B1sPotoBot_3o_019_pb_khung3_we_are_friend.png",
-   "catCode": "3o"
+   "catCode": "3o",
+   "origId": "pb_khung3_we_are_friend"
   },
   {
    "id": "b1spotobot_4o_001",
@@ -5952,7 +6179,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_001_pb_khung4_4cut.webp",
    "path": "frames/4o/B1sPotoBot_4o_001_pb_khung4_4cut.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_4cut"
   },
   {
    "id": "b1spotobot_4o_002",
@@ -5991,7 +6219,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_002_pb_khung4_berry_days.webp",
    "path": "frames/4o/B1sPotoBot_4o_002_pb_khung4_berry_days.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_berry_days"
   },
   {
    "id": "b1spotobot_4o_003",
@@ -6030,7 +6259,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_003_pb_khung4_cham_bi.webp",
    "path": "frames/4o/B1sPotoBot_4o_003_pb_khung4_cham_bi.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_cham_bi"
   },
   {
    "id": "b1spotobot_4o_004",
@@ -6069,7 +6299,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_004_pb_khung4_cham_bi_den.webp",
    "path": "frames/4o/B1sPotoBot_4o_004_pb_khung4_cham_bi_den.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_cham_bi_den"
   },
   {
    "id": "b1spotobot_4o_005",
@@ -6108,7 +6339,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_005_pb_khung4_christmas_palette.webp",
    "path": "frames/4o/B1sPotoBot_4o_005_pb_khung4_christmas_palette.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_christmas_palette"
   },
   {
    "id": "b1spotobot_4o_006",
@@ -6147,7 +6379,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_006_pb_khung4_denim_ripped_2x2.webp",
    "path": "frames/4o/B1sPotoBot_4o_006_pb_khung4_denim_ripped_2x2.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_denim_ripped_2x2"
   },
   {
    "id": "b1spotobot_4o_007",
@@ -6186,7 +6419,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_007_pb_khung4_dream_cream.webp",
    "path": "frames/4o/B1sPotoBot_4o_007_pb_khung4_dream_cream.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_dream_cream"
   },
   {
    "id": "b1spotobot_4o_008",
@@ -6225,7 +6459,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_008_pb_khung4_equinox.webp",
    "path": "frames/4o/B1sPotoBot_4o_008_pb_khung4_equinox.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_equinox"
   },
   {
    "id": "b1spotobot_4o_009",
@@ -6264,7 +6499,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_009_pb_khung4_fairy_film.webp",
    "path": "frames/4o/B1sPotoBot_4o_009_pb_khung4_fairy_film.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_fairy_film"
   },
   {
    "id": "b1spotobot_4o_010",
@@ -6303,7 +6539,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_010_pb_khung4_film.webp",
    "path": "frames/4o/B1sPotoBot_4o_010_pb_khung4_film.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_film"
   },
   {
    "id": "b1spotobot_4o_011",
@@ -6342,7 +6579,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_011_pb_khung4_foto_lush.webp",
    "path": "frames/4o/B1sPotoBot_4o_011_pb_khung4_foto_lush.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_foto_lush"
   },
   {
    "id": "b1spotobot_4o_012",
@@ -6381,7 +6619,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_012_pb_khung4_happy_birthday.webp",
    "path": "frames/4o/B1sPotoBot_4o_012_pb_khung4_happy_birthday.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_happy_birthday"
   },
   {
    "id": "b1spotobot_4o_013",
@@ -6420,7 +6659,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_013_pb_khung4_happy_snap.webp",
    "path": "frames/4o/B1sPotoBot_4o_013_pb_khung4_happy_snap.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_happy_snap"
   },
   {
    "id": "b1spotobot_4o_014",
@@ -6459,7 +6699,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_014_pb_khung4_holo_4cut.webp",
    "path": "frames/4o/B1sPotoBot_4o_014_pb_khung4_holo_4cut.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_holo_4cut"
   },
   {
    "id": "b1spotobot_4o_015",
@@ -6498,7 +6739,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_015_pb_khung4_i_love_you.webp",
    "path": "frames/4o/B1sPotoBot_4o_015_pb_khung4_i_love_you.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_i_love_you"
   },
   {
    "id": "b1spotobot_4o_016",
@@ -6537,7 +6779,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_016_pb_khung4_inspire_arena.webp",
    "path": "frames/4o/B1sPotoBot_4o_016_pb_khung4_inspire_arena.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_inspire_arena"
   },
   {
    "id": "b1spotobot_4o_017",
@@ -6576,7 +6819,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_017_pb_khung4_likeble.webp",
    "path": "frames/4o/B1sPotoBot_4o_017_pb_khung4_likeble.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_likeble"
   },
   {
    "id": "b1spotobot_4o_018",
@@ -6615,7 +6859,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_018_pb_khung4_merry_christmas.webp",
    "path": "frames/4o/B1sPotoBot_4o_018_pb_khung4_merry_christmas.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_merry_christmas"
   },
   {
    "id": "b1spotobot_4o_019",
@@ -6654,7 +6899,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_019_pb_khung4_mimi.webp",
    "path": "frames/4o/B1sPotoBot_4o_019_pb_khung4_mimi.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_mimi"
   },
   {
    "id": "b1spotobot_4o_020",
@@ -6693,7 +6939,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_020_pb_khung4_my_vault.webp",
    "path": "frames/4o/B1sPotoBot_4o_020_pb_khung4_my_vault.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_my_vault"
   },
   {
    "id": "b1spotobot_4o_021",
@@ -6732,7 +6979,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_021_pb_khung4_razzle.webp",
    "path": "frames/4o/B1sPotoBot_4o_021_pb_khung4_razzle.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_razzle"
   },
   {
    "id": "b1spotobot_4o_022",
@@ -6771,7 +7019,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_022_pb_khung4_ripped_paper_4cut.webp",
    "path": "frames/4o/B1sPotoBot_4o_022_pb_khung4_ripped_paper_4cut.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_ripped_paper_4cut"
   },
   {
    "id": "b1spotobot_4o_023",
@@ -6810,7 +7059,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_023_pb_khung4_scrapbook.webp",
    "path": "frames/4o/B1sPotoBot_4o_023_pb_khung4_scrapbook.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_scrapbook"
   },
   {
    "id": "b1spotobot_4o_024",
@@ -6849,7 +7099,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_024_pb_khung4_scrapbook_do.webp",
    "path": "frames/4o/B1sPotoBot_4o_024_pb_khung4_scrapbook_do.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_scrapbook_do"
   },
   {
    "id": "b1spotobot_4o_025",
@@ -6888,7 +7139,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_025_pb_khung4_scrapbook_ripped_4cut.webp",
    "path": "frames/4o/B1sPotoBot_4o_025_pb_khung4_scrapbook_ripped_4cut.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_scrapbook_ripped_4cut"
   },
   {
    "id": "b1spotobot_4o_026",
@@ -6927,7 +7179,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_026_pb_khung4_shin1.webp",
    "path": "frames/4o/B1sPotoBot_4o_026_pb_khung4_shin1.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_shin1"
   },
   {
    "id": "b1spotobot_4o_027",
@@ -6966,7 +7219,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_027_pb_khung4_shin2.webp",
    "path": "frames/4o/B1sPotoBot_4o_027_pb_khung4_shin2.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_shin2"
   },
   {
    "id": "b1spotobot_4o_028",
@@ -7005,7 +7259,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_028_pb_khung4_shin3.webp",
    "path": "frames/4o/B1sPotoBot_4o_028_pb_khung4_shin3.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_shin3"
   },
   {
    "id": "b1spotobot_4o_029",
@@ -7044,7 +7299,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_029_pb_khung4_sky_diary.webp",
    "path": "frames/4o/B1sPotoBot_4o_029_pb_khung4_sky_diary.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_sky_diary"
   },
   {
    "id": "b1spotobot_4o_030",
@@ -7083,7 +7339,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_030_pb_khung4_smile.webp",
    "path": "frames/4o/B1sPotoBot_4o_030_pb_khung4_smile.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_smile"
   },
   {
    "id": "b1spotobot_4o_031",
@@ -7128,7 +7385,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_031_pb_khung4_so_cool.webp",
    "path": "frames/4o/B1sPotoBot_4o_031_pb_khung4_so_cool.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_so_cool"
   },
   {
    "id": "b1spotobot_4o_032",
@@ -7167,7 +7425,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_032_pb_khung4_soulmate_film.webp",
    "path": "frames/4o/B1sPotoBot_4o_032_pb_khung4_soulmate_film.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_soulmate_film"
   },
   {
    "id": "b1spotobot_4o_033",
@@ -7206,7 +7465,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_033_pb_khung4_twinkle_booth.webp",
    "path": "frames/4o/B1sPotoBot_4o_033_pb_khung4_twinkle_booth.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_twinkle_booth"
   },
   {
    "id": "b1spotobot_4o_034",
@@ -7245,7 +7505,8 @@
    "catLabel": "🎞️ Photobooth 4 Ô Mới",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/4o/B1sPotoBot_4o_034_pb_khung4_your_title.webp",
    "path": "frames/4o/B1sPotoBot_4o_034_pb_khung4_your_title.png",
-   "catCode": "4o"
+   "catCode": "4o",
+   "origId": "pb_khung4_your_title"
   },
   {
    "id": "b1spotobot_khac_001",
@@ -7254,12 +7515,26 @@
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/khac/B1sPotoBot_khac_001_photobooth_custom_mxedrlln.png",
    "file": "B1sPotoBot_khac_001_photobooth_custom_mxedrlln.png",
    "slots": 2,
-   "geo": [],
+   "geo": [
+    {
+     "x": 396,
+     "y": 0,
+     "w": 792,
+     "h": 594
+    },
+    {
+     "x": 396,
+     "y": 612,
+     "w": 792,
+     "h": 588
+    }
+   ],
    "cat": "",
    "catLabel": "",
    "thumb": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/thumbs/khac/B1sPotoBot_khac_001_photobooth_custom_mxedrlln.webp",
    "path": "frames/khac/B1sPotoBot_khac_001_photobooth_custom_mxedrlln.png",
-   "catCode": "khac"
+   "catCode": "khac",
+   "origId": "photobooth_custom_mxedrlln"
   }
  ]
 }
