@@ -161,7 +161,7 @@ func buildMobileConfig(caDER []byte, dohURL string, domains []string) []byte {
 	b.WriteString("\t\t\t<key>PayloadContent</key>\n\t\t\t<data>\n")
 	b.WriteString(wrapBase64(base64.StdEncoding.EncodeToString(caDER), 76))
 	b.WriteString("\n\t\t\t</data>\n")
-	b.WriteString("\t\t\t<key>PayloadDescription</key>\n\t\t\t<string>Chứng chỉ gốc của B1sTeam — Nguyễn Hoàng Bách · 083.3399.553. Cài 1 lần, bật trong Cài đặt tin cậy chứng nhận để LocketGold hoạt động vĩnh viễn.</string>\n")
+	b.WriteString("\t\t\t<key>PayloadDescription</key>\n\t\t\t<string>Chứng chỉ gốc của B1sTeam — Nguyễn Hoàng Bách · 083.3399.553. Xác thực bởi Nguyễn Hoàng Bách - LocketGold Free. Cài 1 lần, bật trong Cài đặt tin cậy chứng nhận để LocketGold hoạt động vĩnh viễn.</string>\n")
 	b.WriteString("\t\t\t<key>PayloadDisplayName</key>\n\t\t\t<string>B1sTeam Root CA ✦ Nguyễn Hoàng Bách</string>\n")
 	b.WriteString("\t\t\t<key>PayloadEnabled</key>\n\t\t\t<true/>\n")
 	b.WriteString("\t\t\t<key>PayloadIdentifier</key>\n\t\t\t<string>vn.b1steam.locketgold.rootca</string>\n")
@@ -182,7 +182,7 @@ func buildMobileConfig(caDER []byte, dohURL string, domains []string) []byte {
 	}
 	b.WriteString("\t\t\t\t</array>\n")
 	b.WriteString("\t\t\t</dict>\n")
-	b.WriteString("\t\t\t<key>PayloadDescription</key>\n\t\t\t<string>Đường truyền DNS riêng của B1sTeam (Nguyễn Hoàng Bách · 083.3399.553) — LocketGold chạy MITM nội bộ, cấu hình 1 lần là xong, không cần Shadowrocket.</string>\n")
+	b.WriteString("\t\t\t<key>PayloadDescription</key>\n\t\t\t<string>Đường truyền DNS riêng của B1sTeam (Nguyễn Hoàng Bách · 083.3399.553) — Xác thực bởi Nguyễn Hoàng Bách - LocketGold Free. LocketGold chạy MITM nội bộ, cấu hình 1 lần là xong, không cần Shadowrocket.</string>\n")
 	b.WriteString("\t\t\t<key>PayloadDisplayName</key>\n\t\t\t<string>B1sTeam DNS ✦ LocketGold</string>\n")
 	b.WriteString("\t\t\t<key>PayloadIdentifier</key>\n\t\t\t<string>vn.b1steam.locketgold.dns</string>\n")
 	b.WriteString("\t\t\t<key>PayloadOrganization</key>\n\t\t\t<string>B1sTeam — b1s.id.vn</string>\n")
@@ -193,7 +193,7 @@ func buildMobileConfig(caDER []byte, dohURL string, domains []string) []byte {
 	b.WriteString("\t\t</dict>\n")
 
 	b.WriteString("\t</array>\n")
-	b.WriteString("\t<key>PayloadDescription</key>\n\t<string>✦ LOCKETGOLD FREE — Gold VIP vĩnh viễn 0₫\nThiết kế bởi Nguyễn Hoàng Bách\nZalo 083.3399.553 · b1s.id.vn/locketvip\nCài 1 hồ sơ là xong:\ncài đặt → tin cậy Root CA → cài lại Locket\nKhông app lạ · Không mật khẩu · Không jailbreak</string>\n")
+	b.WriteString("\t<key>PayloadDescription</key>\n\t<string>✦ LOCKETGOLD FREE — Gold VIP vĩnh viễn 0₫\nXác thực bởi Nguyễn Hoàng Bách - LocketGold Free\nThiết kế bởi Nguyễn Hoàng Bách\nZalo 083.3399.553 · b1s.id.vn/locketvip\nCài 1 hồ sơ là xong:\ncài đặt → tin cậy Root CA → cài lại Locket\nKhông app lạ · Không mật khẩu · Không jailbreak</string>\n")
 	b.WriteString("\t<key>PayloadDisplayName</key>\n\t<string>B1sTeam LocketGold ✦ by Nguyễn Hoàng Bách</string>\n")
 	b.WriteString("\t<key>PayloadIdentifier</key>\n\t<string>vn.b1steam.locketgold.profile</string>\n")
 	b.WriteString("\t<key>PayloadOrganization</key>\n\t<string>Nguyễn Hoàng Bách · B1sTeam</string>\n")

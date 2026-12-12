@@ -14,7 +14,7 @@
   },
   {
    "id": "frame_trend_hot",
-   "label": "🔥 Khung Trend &amp; Bình Luận",
+   "label": "🔥 Khung Trend & Bình Luận",
    "count": 23
   },
   {
@@ -49,7 +49,7 @@
   },
   {
    "id": "frame_trend_cute",
-   "label": "🎀 Khung Trend &amp; Cute",
+   "label": "🎀 Khung Trend & Cute",
    "count": 18
   },
   {
@@ -64,7 +64,7 @@
   },
   {
    "id": "holiday_winter",
-   "label": "🎄 Giáng Sinh &amp; Mùa Đông",
+   "label": "🎄 Giáng Sinh & Mùa Đông",
    "count": 5
   },
   {
@@ -2495,7 +2495,7 @@
   {
    "id": "b1spotobot_trend_010",
    "raw": "cmt_siuu",
-   "name": "SIUUU Ronaldo",
+   "name": "Ronaldo SIUUU",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_010_cmt_siuu.png",
    "file": "B1sPotoBot_trend_010_cmt_siuu.png",
    "slots": 1,
@@ -2627,7 +2627,7 @@
   {
    "id": "b1spotobot_trend_016",
    "raw": "trend_camera_an_ninh",
-   "name": "Camera An Ninh",
+   "name": "Camera an ninh",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/trend/B1sPotoBot_trend_016_trend_camera_an_ninh.png",
    "file": "B1sPotoBot_trend_016_trend_camera_an_ninh.png",
    "slots": 1,
@@ -3645,7 +3645,7 @@
   {
    "id": "b1spotobot_1o_020",
    "raw": "pb_khung1_hello_kitty_pastel_ngot_ngao",
-   "name": "Hello Kitty Ngọt Ngào",
+   "name": "Hello Kitty Ngọt Ngào (2)",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_020_pb_khung1_hello_kitty_pastel_ngot_ngao.png",
    "file": "B1sPotoBot_1o_020_pb_khung1_hello_kitty_pastel_ngot_ngao.png",
    "slots": 1,
@@ -3843,7 +3843,7 @@
   {
    "id": "b1spotobot_1o_029",
    "raw": "pb_khung1_khong_gian_xanh_pastel",
-   "name": "Không Gian Xanh Pastel",
+   "name": "Không Gian Xanh Pastel (2)",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_029_pb_khung1_khong_gian_xanh_pastel.png",
    "file": "B1sPotoBot_1o_029_pb_khung1_khong_gian_xanh_pastel.png",
    "slots": 1,
@@ -3909,7 +3909,7 @@
   {
    "id": "b1spotobot_1o_032",
    "raw": "pb_khung1_locket_camera",
-   "name": "Locket Camera",
+   "name": "Máy ảnh Locket",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_032_pb_khung1_locket_camera.png",
    "file": "B1sPotoBot_1o_032_pb_khung1_locket_camera.png",
    "slots": 1,
@@ -4261,7 +4261,7 @@
   {
    "id": "b1spotobot_1o_048",
    "raw": "pb_khung1_ngoi_sao_hong_pastel",
-   "name": "Ngôi Sao Hồng Pastel",
+   "name": "Ngôi Sao Hồng Pastel (2)",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_048_pb_khung1_ngoi_sao_hong_pastel.png",
    "file": "B1sPotoBot_1o_048_pb_khung1_ngoi_sao_hong_pastel.png",
    "slots": 1,
@@ -4481,7 +4481,7 @@
   {
    "id": "b1spotobot_1o_058",
    "raw": "pb_khung1_selflove",
-   "name": "Self Love",
+   "name": "Yêu bản thân",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_058_pb_khung1_selflove.png",
    "file": "B1sPotoBot_1o_058_pb_khung1_selflove.png",
    "slots": 1,
@@ -4613,7 +4613,7 @@
   {
    "id": "b1spotobot_1o_064",
    "raw": "pb_khung1_spotifyPC",
-   "name": "Spotify PC",
+   "name": "Spotify trên máy tính",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_064_pb_khung1_spotifyPC.png",
    "file": "B1sPotoBot_1o_064_pb_khung1_spotifyPC.png",
    "slots": 1,
@@ -4811,7 +4811,7 @@
   {
    "id": "b1spotobot_1o_073",
    "raw": "pb_khung1_xanh_tay_sao_vang",
-   "name": "Xanh Vẽ Tay Sao Vàng",
+   "name": "Xanh Vẽ Tay Sao Vàng (2)",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/1o/B1sPotoBot_1o_073_pb_khung1_xanh_tay_sao_vang.png",
    "file": "B1sPotoBot_1o_073_pb_khung1_xanh_tay_sao_vang.png",
    "slots": 1,
@@ -6665,7 +6665,7 @@
   {
    "id": "b1spotobot_4o_014",
    "raw": "pb_khung4_holo_4cut",
-   "name": "Hologram 4Cut",
+   "name": "Hologram 4 ô",
    "img": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/frames/4o/B1sPotoBot_4o_014_pb_khung4_holo_4cut.png",
    "file": "B1sPotoBot_4o_014_pb_khung4_holo_4cut.png",
    "slots": 4,

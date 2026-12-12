@@ -101,13 +101,13 @@ function verifyProxyKey(req: Request, env: Env): boolean {
 }
 
 function sq(img: PhotonImage): PhotonImage {
-  // cover-crop về vuông 1024x1024
+  // cover-crop về vuông 1600x1600 (net toi da cho dien thoai hien dai)
   const w = img.get_width(), h = img.get_height();
   const side = Math.min(w, h);
   const x = Math.floor((w - side) / 2), y = Math.floor((h - side) / 2);
   const cropped = crop(img, x, y, x + side, y + side);
   try { img.free(); } catch (e) {}
-  return resize(cropped, 1024, 1024, SamplingFilter.Lanczos3);
+  return resize(cropped, 1600, 1600, SamplingFilter.Lanczos3);
 }
 
 function jsonResponse(obj: unknown, status = 200): Response {
@@ -141,10 +141,10 @@ async function frameImage(imgBytes: Uint8Array, filterId: string): Promise<{ b64
   if (!frame && frameName !== "frame-12-gold") {
     try { frame = await loadFrame("frame-12-gold"); } catch (e) {}
   }
-  // Khung kích thước khác 1024² (vd frame-01..07 = 1254²) → resize về đúng 1024² trước khi watermark
+  // Khung kích thước khác 1600² (vd frame-01..07 = 1254²) → resize về đúng 1600² trước khi watermark
   try {
-    if (frame && (frame.get_width() !== 1024 || frame.get_height() !== 1024)) {
-      const resized = resize(frame, 1024, 1024, SamplingFilter.Lanczos3);
+    if (frame && (frame.get_width() !== 1600 || frame.get_height() !== 1600)) {
+      const resized = resize(frame, 1600, 1600, SamplingFilter.Lanczos3);
       try { frame.free(); } catch (e) {}
       frame = resized;
     }

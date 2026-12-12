@@ -86,7 +86,7 @@ func BurnFrame(ctx context.Context, photoURL, frameURL string) ([]byte, error) {
 	draw.Draw(photoSquare, photoSquare.Bounds(), frame, image.Point{}, draw.Over)
 
 	var buf bytes.Buffer
-	if err := jpeg.Encode(&buf, photoSquare, &jpeg.Options{Quality: 92}); err != nil {
+	if err := jpeg.Encode(&buf, photoSquare, &jpeg.Options{Quality: 95}); err != nil {
 		return nil, err
 	}
 	dataURL := "data:image/jpeg;base64," + base64.StdEncoding.EncodeToString(buf.Bytes())

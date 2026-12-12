@@ -296,7 +296,36 @@ func coverFitDraw(dst *image.RGBA, rect image.Rectangle, img image.Image) {
 	tmp := image.NewRGBA(image.Rect(0, 0, dw, dh))
 	// CatmullRom sắc nét hơn Bilinear khi thu nhỏ ảnh chụp vào ô.
 	draw.CatmullRom.Scale(tmp, tmp.Bounds(), img, src, draw.Over, nil)
+	// Làm sắc nét nhẹ tự động — ảnh chụp lên màu căng, không mờ sương.
+	sharpenRGBA(tmp, 0.35)
 	draw.Draw(dst, rect, tmp, image.Point{}, draw.Over)
+}
+
+// sharpenRGBA áp mặt nạ không sắc nét 3×3 nhẹ (amount ~0.35) tại chỗ.
+func sharpenRGBA(img *image.RGBA, amount float64) {
+	w, h := img.Bounds().Dx(), img.Bounds().Dy()
+	if w < 3 || h < 3 {
+		return
+	}
+	src := make([]byte, len(img.Pix))
+	copy(src, img.Pix)
+	stride := img.Stride
+	centerMul := 1 + 4*amount
+	for y := 1; y < h-1; y++ {
+		for x := 1; x < w-1; x++ {
+			i := y*stride + x*4
+			for c := 0; c < 3; c++ {
+				v := float64(src[i+c])*centerMul -
+					amount*float64(src[i-stride+c]+src[i+stride+c]+src[i-4+c]+src[i+4+c])
+				if v < 0 {
+					v = 0
+				} else if v > 255 {
+					v = 255
+				}
+				img.Pix[i+c] = uint8(v + 0.5)
+			}
+		}
+	}
 }
 
 func resizeTo1024(img image.Image) *image.RGBA {
@@ -344,7 +373,7 @@ func downscaleJPEGForStrip(img image.Image) ([]byte, error) {
 	profiles := []struct {
 		side    int
 		quality int
-	}{{1400, 92}, {1150, 90}, {950, 88}, {800, 85}}
+	}{{1800, 93}, {1400, 92}, {1150, 90}, {950, 88}, {800, 85}}
 	var lastErr error
 	var out []byte
 	for _, p := range profiles {
@@ -591,8 +620,8 @@ func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRec
 		fw, fh = 1024, 1024
 	}
 	scale := 1.0
-	if long := max(fw, fh); long > 1600 {
-		scale = 1600 / float64(long)
+	if long := max(fw, fh); long > 2048 {
+		scale = 2048 / float64(long)
 	}
 	cw := max(1, int(float64(fw)*scale+0.5))
 	ch := max(1, int(float64(fh)*scale+0.5))
