@@ -132,7 +132,6 @@ var supplementalMatchDomains = []string{
 	"api.rc-backup.com",
 	"rev.cat",
 	"firebasestorage.googleapis.com",
-	"storage.googleapis.com",
 	"firebaseremoteconfig.googleapis.com",
 	"firebaseremoteconfig.google.com",
 	"remoteconfig.googleapis.com",

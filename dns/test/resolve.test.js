@@ -71,7 +71,8 @@ test('the allow-list contains every Locket/Firebase/RevenueCat host', () => {
     'locket.camera',
     'us-central1-locket-4252a.cloudfunctions.net',
     'firebasestorage.googleapis.com',
-    'storage.googleapis.com',
+    // storage.googleapis.com cố ý KHÔNG whitelist: host dùng chung của mọi
+    // app — đi thẳng DNS nhà mạng, chỉ firebasestorage mới qua MITM.
   ];
   for (const host of expected) {
     assert.equal(isWhitelisted(host), true, `${host} phải nằm trong allow-list`);
@@ -81,6 +82,7 @@ test('the allow-list contains every Locket/Firebase/RevenueCat host', () => {
 });
 
 test('unknown hosts are not part of the allow-list', () => {
+  assert.equal(isWhitelisted('storage.googleapis.com'), false);
   assert.equal(isWhitelisted('example.com'), false);
   assert.equal(isWhitelisted('evil-revenuecat.com'), false);
   assert.equal(isWhitelisted(''), false);

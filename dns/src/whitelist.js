@@ -19,7 +19,6 @@ export const EXACT_HOSTS = Object.freeze([
   'locket.camera',
   'us-central1-locket-4252a.cloudfunctions.net',
   'firebasestorage.googleapis.com',
-  'storage.googleapis.com',
 ]);
 
 /** Suffix patterns (`*.example.com`), the apex host is included as well. */
