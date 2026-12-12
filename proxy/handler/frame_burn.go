@@ -67,7 +67,8 @@ func BurnFrame(ctx context.Context, photoURL, frameURL string) ([]byte, error) {
 		x0 := (pw - side) / 2
 		y0 := (ph - side) / 2
 		photoSquare = image.NewRGBA(image.Rect(0, 0, 1024, 1024))
-		draw.ApproxBiLinear.Scale(photoSquare, photoSquare.Bounds(), photo, image.Rect(x0, y0, x0+side, y0+side), draw.Over, nil)
+		// CatmullRom giữ nét khi thu nhỏ ảnh chụp lớn về 1024.
+		draw.CatmullRom.Scale(photoSquare, photoSquare.Bounds(), photo, image.Rect(x0, y0, x0+side, y0+side), draw.Over, nil)
 	}
 
 	// frame → 1024×1024 nếu khác size
@@ -82,7 +83,7 @@ func BurnFrame(ctx context.Context, photoURL, frameURL string) ([]byte, error) {
 	draw.Draw(photoSquare, photoSquare.Bounds(), frame, image.Point{}, draw.Over)
 
 	var buf bytes.Buffer
-	if err := jpeg.Encode(&buf, photoSquare, &jpeg.Options{Quality: 90}); err != nil {
+	if err := jpeg.Encode(&buf, photoSquare, &jpeg.Options{Quality: 92}); err != nil {
 		return nil, err
 	}
 	dataURL := "data:image/jpeg;base64," + base64.StdEncoding.EncodeToString(buf.Bytes())

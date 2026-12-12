@@ -132,8 +132,8 @@ func stripRects(f PhotoboothFrame) []PhotoboothRect {
 
 const (
 	stripTTL         = 10 * time.Minute
-	stripMaxSessions = 256
-	stripMaxSide     = 800
+	stripMaxSessions = 160
+	stripMaxSide     = 1400
 )
 
 type stripSession struct {
@@ -259,7 +259,8 @@ func coverFitDraw(dst *image.RGBA, rect image.Rectangle, img image.Image) {
 		src = image.Rect(img.Bounds().Min.X, img.Bounds().Min.Y+y0, img.Bounds().Min.X+iw, img.Bounds().Min.Y+y0+sh)
 	}
 	tmp := image.NewRGBA(image.Rect(0, 0, dw, dh))
-	draw.ApproxBiLinear.Scale(tmp, tmp.Bounds(), img, src, draw.Over, nil)
+	// CatmullRom sắc nét hơn Bilinear khi thu nhỏ ảnh chụp vào ô.
+	draw.CatmullRom.Scale(tmp, tmp.Bounds(), img, src, draw.Over, nil)
 	draw.Draw(dst, rect, tmp, image.Point{}, draw.Over)
 }
 
@@ -288,11 +289,11 @@ func downscaleJPEG(img image.Image, maxSide int) ([]byte, error) {
 			nw = max(1, w*maxSide/h)
 		}
 		tmp := image.NewRGBA(image.Rect(0, 0, nw, nh))
-		draw.ApproxBiLinear.Scale(tmp, tmp.Bounds(), img, img.Bounds(), draw.Over, nil)
+		draw.CatmullRom.Scale(tmp, tmp.Bounds(), img, img.Bounds(), draw.Over, nil)
 		src = tmp
 	}
 	var buf bytes.Buffer
-	if err := jpeg.Encode(&buf, src, &jpeg.Options{Quality: 85}); err != nil {
+	if err := jpeg.Encode(&buf, src, &jpeg.Options{Quality: 92}); err != nil {
 		return nil, err
 	}
 	return buf.Bytes(), nil
@@ -525,8 +526,8 @@ func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRec
 		fw, fh = 1024, 1024
 	}
 	scale := 1.0
-	if long := max(fw, fh); long > 1200 {
-		scale = 1200 / float64(long)
+	if long := max(fw, fh); long > 1600 {
+		scale = 1600 / float64(long)
 	}
 	cw := max(1, int(float64(fw)*scale+0.5))
 	ch := max(1, int(float64(fh)*scale+0.5))
@@ -558,7 +559,7 @@ func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRec
 		draw.Draw(canvas, canvas.Bounds(), resizeTo(frameImg, cw, ch), image.Point{}, draw.Over)
 	}
 	var buf bytes.Buffer
-	if err := jpeg.Encode(&buf, canvas, &jpeg.Options{Quality: 90}); err != nil {
+	if err := jpeg.Encode(&buf, canvas, &jpeg.Options{Quality: 92}); err != nil {
 		return nil, 0, 0, err
 	}
 	return buf.Bytes(), cw, ch, nil
