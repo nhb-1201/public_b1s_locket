@@ -415,7 +415,13 @@ func (s *proxyServer) modify(resp *http.Response) error {
 
 // proxyError tra 502 khi upstream loi.
 func (s *proxyServer) proxyError(w http.ResponseWriter, r *http.Request, err error) {
-	s.log.Warn("upstream loi", "host", r.Host, "path", r.URL.Path, "error", err)
+	// Client hủy kết nối (đóng tab/chuyển màn hình) là nhiễu thường gặp ở
+	// quy mô nghìn user — log debug thay vì warn để đỡ nghẽn log/cost.
+	if errors.Is(err, context.Canceled) {
+		s.log.Debug("upstream: client huy ket noi", "host", r.Host, "path", r.URL.Path)
+	} else {
+		s.log.Warn("upstream loi", "host", r.Host, "path", r.URL.Path, "error", err)
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(http.StatusBadGateway)
 	_, _ = w.Write([]byte(`{"ok":false,"error":"upstream_error","service":"b1steam-locketgold"}`))
