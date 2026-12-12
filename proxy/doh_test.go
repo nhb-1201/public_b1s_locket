@@ -2,12 +2,23 @@ package main
 
 import (
 	"bytes"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/base64"
 	"encoding/binary"
+	"encoding/hex"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 )
+
+func makeUserTokenForTest(uid, secret string) string {
+	mac := hmac.New(sha256.New, []byte(secret))
+	mac.Write([]byte(uid))
+	sig := hex.EncodeToString(mac.Sum(nil))[:32]
+	return base64.RawURLEncoding.EncodeToString([]byte(uid)) + "." + sig
+}
 
 func withDoHToken(req *http.Request) *http.Request {
 	req.SetPathValue("token", "testtoken123")
@@ -197,6 +208,39 @@ func TestDoHBadToken404(t *testing.T) {
 	handleFlyDNS(rec2, req2)
 	if rec2.Code != http.StatusNotFound {
 		t.Fatalf("thieu env token phai 404, duoc %d", rec2.Code)
+	}
+}
+
+func TestDoHPerUserToken(t *testing.T) {
+	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_TOKEN_SECRET", "test-secret-value")
+	t.Setenv("DOH_PATH_TOKEN", "")
+
+	good := makeUserTokenForTest("user-abc-123", "test-secret-value")
+	req := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	req.SetPathValue("token", good)
+	rec := httptest.NewRecorder()
+	handleFlyDNS(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("user token dung phai 200, duoc %d", rec.Code)
+	}
+
+	bad := makeUserTokenForTest("user-abc-123", "wrong-secret")
+	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	req2.SetPathValue("token", bad)
+	rec2 := httptest.NewRecorder()
+	handleFlyDNS(rec2, req2)
+	if rec2.Code != http.StatusNotFound {
+		t.Fatalf("user token sai secret phai 404, duoc %d", rec2.Code)
+	}
+
+	t.Setenv("DOH_DENY_USERS", "user-abc-123")
+	req3 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	req3.SetPathValue("token", good)
+	rec3 := httptest.NewRecorder()
+	handleFlyDNS(rec3, req3)
+	if rec3.Code != http.StatusNotFound {
+		t.Fatalf("user bi chan phai 404, duoc %d", rec3.Code)
 	}
 }
 

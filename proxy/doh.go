@@ -13,9 +13,12 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/hmac"
+	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/base64"
 	"encoding/binary"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -292,16 +295,21 @@ func dohBlockedUA(ua string) bool {
 }
 
 // dohTokenOK kiem tra quyen goi DoH:
-//   - Duong co token /{token}/fly/dns-query: dung token moi qua duoc.
+//   - Token rieng theo tai khoan: <base64url(userId)>.<hmac32> voi
+//     DOH_TOKEN_SECRET (backend sinh, local nay kiem chung — khong can DB).
+//   - Token dung chung DOH_PATH_TOKEN (ho so tai bang Fly static).
 //   - Duong cu /fly/dns-query (ho so da cai truoc day): chi chap nhan khi
 //     Host la doh.b1s.id.vn — hostname chinh da cutover sang tunnel local,
 //     giu nguyen tuong thich cho may da cai ho so ma khong phai cai lai.
 //
-// Khong dat DOH_PATH_TOKEN (may Fly production) -> token route tat han 404.
+// Khong dat secret nao (may Fly production) -> token route tat han 404.
 func dohTokenOK(r *http.Request) bool {
-	want := strings.TrimSpace(os.Getenv("DOH_PATH_TOKEN"))
-	if want != "" {
-		if got := r.PathValue("token"); len(got) == len(want) && subtle.ConstantTimeCompare([]byte(got), []byte(want)) == 1 {
+	tok := r.PathValue("token")
+	if tok != "" {
+		if dohUserTokenValid(tok) {
+			return true
+		}
+		if want := strings.TrimSpace(os.Getenv("DOH_PATH_TOKEN")); want != "" && len(tok) == len(want) && subtle.ConstantTimeCompare([]byte(tok), []byte(want)) == 1 {
 			return true
 		}
 	}
@@ -309,6 +317,35 @@ func dohTokenOK(r *http.Request) bool {
 		return true
 	}
 	return false
+}
+
+// dohUserTokenValid kiem chung token theo tai khoan + danh sach chan rieng.
+func dohUserTokenValid(tok string) bool {
+	secret := strings.TrimSpace(os.Getenv("DOH_TOKEN_SECRET"))
+	if secret == "" {
+		return false
+	}
+	parts := strings.SplitN(tok, ".", 2)
+	if len(parts) != 2 || len(parts[1]) != 32 {
+		return false
+	}
+	uidBytes, err := base64.RawURLEncoding.DecodeString(parts[0])
+	if err != nil {
+		return false
+	}
+	uid := string(uidBytes)
+	if uid == "" {
+		return false
+	}
+	for _, denied := range strings.Split(os.Getenv("DOH_DENY_USERS"), ",") {
+		if strings.TrimSpace(denied) == uid {
+			return false
+		}
+	}
+	mac := hmac.New(sha256.New, []byte(secret))
+	mac.Write([]byte(uid))
+	expect := hex.EncodeToString(mac.Sum(nil))[:32]
+	return subtle.ConstantTimeCompare([]byte(parts[1]), []byte(expect)) == 1
 }
 
 func handleFlyDNS(w http.ResponseWriter, r *http.Request) {

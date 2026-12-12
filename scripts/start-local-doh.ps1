@@ -40,6 +40,22 @@ if (-not (Test-Path $tokenFile)) {
 }
 $env:DOH_PATH_TOKEN = (Get-Content $tokenFile -Raw).Trim()
 $env:GOMEMLIMIT = "768MiB"
+# Secret HMAC cho token theo tai khoan (backend dung chung de sinh token).
+$secretFile = Join-Path $LocalDir "doh-token-secret.txt"
+if (-not (Test-Path $secretFile)) {
+  $sbytes = New-Object byte[] 32
+  [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($sbytes)
+  $sval = ($sbytes | ForEach-Object { $_.ToString("x2") }) -join ""
+  Set-Content -Path $secretFile -Value $sval -Encoding ascii -NoNewline
+  Write-Host "[local-doh] Da tao HMAC secret (luu tai doh-token-secret.txt) - can dat len backend: wrangler secret put DOH_TOKEN_SECRET"
+}
+$env:DOH_TOKEN_SECRET = (Get-Content $secretFile -Raw).Trim()
+$env:LOG_LEVEL = "warn"
+# Chong phinh dia: don log cu >50MB moi lan khoi dong.
+foreach ($logName in @("proxy-out.log", "proxy-err.log", "tunnel-out.log", "tunnel-err.log")) {
+  $lp = Join-Path $LocalDir $logName
+  if ((Test-Path $lp) -and ((Get-Item $lp).Length -gt 50MB)) { Clear-Content $lp }
+}
 
 if (-not (Test-PortListen 18080)) {
   $env:FLY_PROXY_IP = "50.31.246.73"
