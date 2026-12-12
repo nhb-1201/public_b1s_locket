@@ -1,0 +1,142 @@
+package handler
+
+import (
+	"bytes"
+	"fmt"
+	"image"
+	"image/color"
+	"image/jpeg"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestStripSessionKey(t *testing.T) {
+	enc := "https://firebasestorage.googleapis.com/v0/b/locket-img/o/users%2FCmgxKFFIk0YEiHIDKTUOzOmcO5J3%2Fpublic%2Fimg1.jpg?alt=media&token=x"
+	k := stripSessionKey(enc, "", "b1spotobot_hanquoc_001")
+	if !strings.HasPrefix(k, "u:CmgxKFFIk0YEiHIDKTUOzOmcO5J3|") {
+		t.Fatalf("encoded firebase uid key sai: %q", k)
+	}
+	plain := "https://firebasestorage.googleapis.com/v0/b/locket-img/o/users/abc12345XYZ/public/a.jpg"
+	if k2 := stripSessionKey(plain, "", "F1"); k2 != "u:abc12345XYZ|f1" {
+		t.Fatalf("plain uid key sai: %q", k2)
+	}
+	a1 := stripSessionKey("https://example.com/x.jpg", "Bearer tok1", "F1")
+	a2 := stripSessionKey("https://example.com/x.jpg", "Bearer tok2", "F1")
+	if a1 == "" || a1 == a2 || !strings.HasPrefix(a1, "a:") {
+		t.Fatalf("auth fallback key sai: %q %q", a1, a2)
+	}
+	if stripSessionKey("https://example.com/x.jpg", "", "F1") != "" {
+		t.Fatal("không UID không auth phải trả rỗng")
+	}
+}
+
+func TestStripRectsCollapseSingle(t *testing.T) {
+	// Geo lệch của khung 1 ô (2 vùng chồng 56%) → gộp 1 ô theo khung bao.
+	f := PhotoboothFrame{
+		Slots: 1,
+		Geo: []PhotoboothRect{
+			{X: 140, Y: 208, W: 284, H: 292},
+			{X: 208, Y: 132, W: 284, H: 292},
+		},
+	}
+	r := stripRects(f)
+	if len(r) != 1 || r[0] != (PhotoboothRect{X: 140, Y: 132, W: 352, H: 368}) {
+		t.Fatalf("collapse sai: %+v", r)
+	}
+	// Khung 4 ô chuẩn giữ nguyên.
+	g := PhotoboothFrame{
+		Slots: 4,
+		Geo: []PhotoboothRect{
+			{X: 144, Y: 232, W: 455, H: 367},
+			{X: 655, Y: 232, W: 455, H: 367},
+			{X: 144, Y: 655, W: 455, H: 367},
+			{X: 655, Y: 655, W: 455, H: 367},
+		},
+	}
+	if r2 := stripRects(g); len(r2) != 4 {
+		t.Fatalf("grid 4 ô bị đổi: %+v", r2)
+	}
+}
+
+func TestAddToStripSessionSequential(t *testing.T) {
+	key := fmt.Sprintf("u:testsequential%d|b1spotobot_test", time.Now().UnixNano())
+	snap, done := addToStripSession(key, "https://x/1.jpg", []byte("p1"), 2)
+	if len(snap) != 1 || done {
+		t.Fatalf("ảnh 1: len=%d done=%v", len(snap), done)
+	}
+	// Retry cùng URL — không được chiếm ô 2.
+	snap, done = addToStripSession(key, "https://x/1.jpg", []byte("p1"), 2)
+	if len(snap) != 1 || done {
+		t.Fatalf("retry URL: len=%d done=%v", len(snap), done)
+	}
+	snap, done = addToStripSession(key, "https://x/2.jpg", []byte("p2"), 2)
+	if len(snap) != 2 || !done || string(snap[0]) != "p1" || string(snap[1]) != "p2" {
+		t.Fatalf("ảnh 2: snap=%q done=%v", snap, done)
+	}
+	// Phiên đã chốt và xóa — ảnh tiếp theo mở strip mới từ ô 1.
+	snap, done = addToStripSession(key, "https://x/3.jpg", []byte("p3"), 2)
+	if len(snap) != 1 || done || string(snap[0]) != "p3" {
+		t.Fatalf("strip mới: snap=%q done=%v", snap, done)
+	}
+}
+
+func solidJPEGBytes(t *testing.T, c color.RGBA) []byte {
+	t.Helper()
+	img := image.NewRGBA(image.Rect(0, 0, 200, 200))
+	for y := 0; y < 200; y++ {
+		for x := 0; x < 200; x++ {
+			img.SetRGBA(x, y, c)
+		}
+	}
+	var buf bytes.Buffer
+	if err := jpeg.Encode(&buf, img, &jpeg.Options{Quality: 92}); err != nil {
+		t.Fatal(err)
+	}
+	return buf.Bytes()
+}
+
+func TestCompositeStripOrderAndGuides(t *testing.T) {
+	rects := []PhotoboothRect{
+		{X: 0, Y: 0, W: 600, H: 600},
+		{X: 624, Y: 0, W: 600, H: 600},
+		{X: 0, Y: 624, W: 600, H: 600},
+		{X: 624, Y: 624, W: 600, H: 600},
+	}
+	// Khung trong suốt hoàn toàn (chỉ để kiểm tra lớp ảnh/guide bên dưới).
+	frameImg := image.NewRGBA(image.Rect(0, 0, 1024, 1024))
+	red := solidJPEGBytes(t, color.RGBA{R: 220, G: 30, B: 30, A: 255})
+	blue := solidJPEGBytes(t, color.RGBA{R: 30, G: 80, B: 230, A: 255})
+
+	out, err := compositeStrip([][]byte{red, blue}, frameImg, rects)
+	if err != nil {
+		t.Fatal(err)
+	}
+	img, _, err := image.Decode(bytes.NewReader(out))
+	if err != nil {
+		t.Fatal(err)
+	}
+	px := func(x, y int) (int, int, int) {
+		r, g, b, _ := img.At(x, y).RGBA()
+		return int(r >> 8), int(g >> 8), int(b >> 8)
+	}
+	// Ô 1 = ảnh đỏ đầu tiên (ô trống đầu tiên), ô 2 = ảnh xanh thứ hai.
+	if r, g, b := px(256, 256); !(r > 150 && g < 110 && b < 110) {
+		t.Fatalf("ô1 phải là ảnh đỏ, được rgb(%d,%d,%d)", r, g, b)
+	}
+	if r, g, b := px(768, 256); !(b > 140 && r < 120 && g < 160) {
+		t.Fatalf("ô2 phải là ảnh xanh, được rgb(%d,%d,%d)", r, g, b)
+	}
+	// Ô 3,4 chưa chụp → ảnh guide (không phải trắng trơn, không phải đỏ/xanh).
+	r3, g3, b3 := px(256, 768)
+	if r3 == 255 && g3 == 255 && b3 == 255 {
+		t.Fatal("ô3 trống phải hiện ảnh guide, đang trắng trơn")
+	}
+	if r3 == 220 && g3 == 30 {
+		t.Fatal("ô3 không được trùng ảnh ô1")
+	}
+	r4, g4, b4 := px(768, 768)
+	if r4 == 255 && g4 == 255 && b4 == 255 {
+		t.Fatal("ô4 trống phải hiện ảnh guide, đang trắng trơn")
+	}
+}

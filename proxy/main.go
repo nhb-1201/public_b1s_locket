@@ -479,6 +479,19 @@ func (s *proxyServer) handleMITM(w http.ResponseWriter, r *http.Request) {
 			r.Body = io.NopCloser(bytes.NewReader(body))
 			photoURL, filterID := handler.ExtractPhotoURLAndFilterID(body)
 			if photoURL != "" && handler.IsOverlayOrPhotoboothFilter(filterID) {
+				// Photobooth nhiều ô: tích lũy ảnh theo phiên (UID trong URL ảnh),
+				// ghép vào ô trống đầu tiên như web — các ô còn trống hiện ảnh guide.
+				if out, handled, err := handler.BurnPhotoboothStrip(r.Context(), photoURL, filterID, r.Header.Get("Authorization")); handled {
+					if err == nil {
+						w.Header().Set("Content-Type", "application/json; charset=utf-8")
+						w.Header().Set("Content-Length", strconv.Itoa(len(out)))
+						w.Header().Set("X-B1s-Frame-Source", "go-strip")
+						w.WriteHeader(http.StatusOK)
+						_, _ = w.Write(out)
+						return
+					}
+					s.log.Warn("photobooth strip lỗi — fallback burn/mock", "filter", filterID, "error", err)
+				}
 				// App store flow: resolve filter_id → frame URL từ RC → MITM Go composites
 				// server-side (x/image + draw) → trả ảnh ĐÃ CÓ khung. Fallback: mock nếu lỗi.
 				frameURL := handler.ResolveOverlayFrameURL(filterID)

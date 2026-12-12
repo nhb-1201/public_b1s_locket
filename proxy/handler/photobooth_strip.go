@@ -1,0 +1,388 @@
+package handler
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	_ "embed"
+	"encoding/base64"
+	"encoding/hex"
+	"fmt"
+	"image"
+	"image/color"
+	"image/jpeg"
+	"regexp"
+	"strings"
+	"sync"
+	"time"
+
+	"golang.org/x/image/draw"
+)
+
+// ── Ảnh guide B1sTeam cho ô photobooth còn trống trong app Locket ──────────
+// (cùng bộ ảnh với web studio: 2/4 hồng, 3/4 xanh ôm gấu, 4/4 xanh nằm mây)
+
+//go:embed assets/guides/guide-2-4.webp
+var guide24WebP []byte
+
+//go:embed assets/guides/guide-3-4.webp
+var guide34WebP []byte
+
+//go:embed assets/guides/guide-4-4.webp
+var guide44WebP []byte
+
+var guideOnce sync.Once
+var guideByFrac map[string]image.Image
+
+func guideImages() map[string]image.Image {
+	guideOnce.Do(func() {
+		guideByFrac = map[string]image.Image{}
+		for frac, raw := range map[string][]byte{
+			"2/4": guide24WebP,
+			"3/4": guide34WebP,
+			"4/4": guide44WebP,
+		} {
+			if img, _, err := image.Decode(bytes.NewReader(raw)); err == nil {
+				guideByFrac[frac] = img
+			}
+		}
+	})
+	return guideByFrac
+}
+
+// guideFracLabel nhãn phân số của ô — khớp web studio (khung 2 ô: ô cuối = 3/4).
+func guideFracLabel(index, total int) string {
+	if total == 2 && index == 1 {
+		return "3/4"
+	}
+	return fmt.Sprintf("%d/%d", index+1, total)
+}
+
+// ── Tra cứu khung photobooth theo id trong manifest embed ─────────────────
+
+var photoboothByIDOnce sync.Once
+var photoboothByID map[string]PhotoboothFrame
+
+// PhotoboothFrameByID trả về khung photobooth theo id (khớp cả id gốc dvk qua Raw).
+func PhotoboothFrameByID(id string) (PhotoboothFrame, bool) {
+	photoboothByIDOnce.Do(func() {
+		photoboothByID = map[string]PhotoboothFrame{}
+		cat, err := PhotoboothManifest()
+		if err != nil || cat == nil {
+			return
+		}
+		for _, f := range cat.Frames {
+			photoboothByID[strings.ToLower(f.ID)] = f
+			if f.Raw != "" {
+				k := strings.ToLower(f.Raw)
+				if _, exists := photoboothByID[k]; !exists {
+					photoboothByID[k] = f
+				}
+			}
+		}
+	})
+	f, ok := photoboothByID[strings.ToLower(strings.TrimSpace(id))]
+	return f, ok
+}
+
+func rectOverlapRatio(a, b PhotoboothRect) float64 {
+	ix := max(0, min(a.X+a.W, b.X+b.W)-max(a.X, b.X))
+	iy := max(0, min(a.Y+a.H, b.Y+b.H)-max(a.Y, b.Y))
+	minArea := min(a.W*a.H, b.W*b.H)
+	if minArea <= 0 {
+		return 0
+	}
+	return float64(ix*iy) / float64(minArea)
+}
+
+// stripRects là geo hiệu lực cho luồng ghép strip phía app: khung khai báo
+// 1 ô nhưng geo gồm 2 vùng chồng lấp >50% (geo lệch) thì gộp về 1 ô duy nhất.
+func stripRects(f PhotoboothFrame) []PhotoboothRect {
+	geo := f.Geo
+	if len(geo) <= 1 {
+		return geo
+	}
+	if f.Slots == 1 {
+		for i := range geo {
+			for j := i + 1; j < len(geo); j++ {
+				if rectOverlapRatio(geo[i], geo[j]) > 0.5 {
+					x0, y0 := geo[0].X, geo[0].Y
+					x1, y1 := geo[0].X+geo[0].W, geo[0].Y+geo[0].H
+					for _, r := range geo {
+						x0 = min(x0, r.X)
+						y0 = min(y0, r.Y)
+						x1 = max(x1, r.X+r.W)
+						y1 = max(y1, r.Y+r.H)
+					}
+					return []PhotoboothRect{{X: x0, Y: y0, W: x1 - x0, H: y1 - y0}}
+				}
+			}
+		}
+	}
+	return geo
+}
+
+// ── Phiên tích lũy ảnh photobooth theo người dùng ──────────────────────────
+// App Locket chỉ gửi từng ảnh một; proxy tích lũy theo phiên (UID trích từ
+// URL ảnh Firebase) rồi ghép dần vào ô trống đầu tiên — đúng luồng web:
+// ảnh 1 → ô 1 (lưu tạm), ảnh 2 → ô 2, … đủ ô thì chốt strip và xóa phiên.
+
+const (
+	stripTTL         = 10 * time.Minute
+	stripMaxSessions = 256
+	stripMaxSide     = 800
+)
+
+type stripSession struct {
+	photos  [][]byte // JPEG đã hạ size, theo thứ tự đến = thứ tự ô
+	urls    []string // dedupe theo URL gốc (chống request retry)
+	updated time.Time
+}
+
+var (
+	stripMu       sync.Mutex
+	stripSessions = map[string]*stripSession{}
+)
+
+var stripUIDRe = regexp.MustCompile(`(?i)(?:^|/|%2f)users(?:/|%2f)([A-Za-z0-9_-]{8,})`)
+
+// stripSessionKey xác định phiên theo UID trong URL ảnh; thiếu UID thì băm
+// header Authorization; không có cả hai thì trả "" (không tích lũy được).
+func stripSessionKey(photoURL, authHeader, filterID string) string {
+	id := strings.ToLower(strings.TrimSpace(filterID))
+	if m := stripUIDRe.FindStringSubmatch(photoURL); m != nil {
+		return "u:" + m[1] + "|" + id
+	}
+	auth := strings.TrimSpace(authHeader)
+	if auth != "" {
+		sum := sha256.Sum256([]byte(auth))
+		return "a:" + hex.EncodeToString(sum[:8]) + "|" + id
+	}
+	return ""
+}
+
+func pruneStripSessionsLocked(now time.Time) {
+	for k, s := range stripSessions {
+		if now.Sub(s.updated) > stripTTL {
+			delete(stripSessions, k)
+		}
+	}
+	for len(stripSessions) > stripMaxSessions {
+		oldestKey, oldest := "", time.Time{}
+		for k, s := range stripSessions {
+			if oldestKey == "" || s.updated.Before(oldest) {
+				oldestKey, oldest = k, s.updated
+			}
+		}
+		if oldestKey == "" {
+			break
+		}
+		delete(stripSessions, oldestKey)
+	}
+}
+
+// addToStripSession ghi ảnh vào phiên, trả snapshot ảnh theo thứ tự ô và
+// cờ đã đủ ô (đủ thì phiên bị xóa — lần chụp kế tiếp mở strip mới).
+func addToStripSession(key, photoURL string, jpegBytes []byte, slots int) ([][]byte, bool) {
+	stripMu.Lock()
+	defer stripMu.Unlock()
+	now := time.Now()
+	pruneStripSessionsLocked(now)
+	sess := stripSessions[key]
+	if sess == nil {
+		sess = &stripSession{}
+		stripSessions[key] = sess
+	}
+	duplicate := false
+	for _, u := range sess.urls {
+		if u == photoURL {
+			duplicate = true
+			break
+		}
+	}
+	if !duplicate {
+		sess.photos = append(sess.photos, jpegBytes)
+		sess.urls = append(sess.urls, photoURL)
+		sess.updated = now
+	}
+	if slots > 0 && len(sess.photos) > slots {
+		// Vượt số ô (phiên cũ chưa kịp xóa): mở strip mới từ ảnh hiện tại.
+		sess.photos = [][]byte{jpegBytes}
+		sess.urls = []string{photoURL}
+		sess.updated = now
+	}
+	snapshot := make([][]byte, len(sess.photos))
+	copy(snapshot, sess.photos)
+	complete := slots > 0 && len(snapshot) >= slots
+	if complete {
+		delete(stripSessions, key)
+	}
+	return snapshot, complete
+}
+
+// ── Ghép strip ─────────────────────────────────────────────────────────────
+
+func decodeJPEGOrImage(raw []byte) (image.Image, error) {
+	img, _, err := image.Decode(bytes.NewReader(raw))
+	return img, err
+}
+
+// coverFitDraw vẽ img phủ kín rect đích (center-crop theo tỉ lệ rect).
+func coverFitDraw(dst *image.RGBA, rect image.Rectangle, img image.Image) {
+	dw, dh := rect.Dx(), rect.Dy()
+	if dw <= 0 || dh <= 0 || img == nil {
+		return
+	}
+	iw, ih := img.Bounds().Dx(), img.Bounds().Dy()
+	if iw <= 0 || ih <= 0 {
+		return
+	}
+	tr := float64(dw) / float64(dh)
+	ir := float64(iw) / float64(ih)
+	var src image.Rectangle
+	if ir > tr {
+		sw := int(float64(ih) * tr)
+		if sw < 1 {
+			sw = 1
+		}
+		x0 := (iw - sw) / 2
+		src = image.Rect(img.Bounds().Min.X+x0, img.Bounds().Min.Y, img.Bounds().Min.X+x0+sw, img.Bounds().Min.Y+ih)
+	} else {
+		sh := int(float64(iw) / tr)
+		if sh < 1 {
+			sh = 1
+		}
+		y0 := (ih - sh) / 2
+		src = image.Rect(img.Bounds().Min.X, img.Bounds().Min.Y+y0, img.Bounds().Min.X+iw, img.Bounds().Min.Y+y0+sh)
+	}
+	tmp := image.NewRGBA(image.Rect(0, 0, dw, dh))
+	draw.ApproxBiLinear.Scale(tmp, tmp.Bounds(), img, src, draw.Over, nil)
+	draw.Draw(dst, rect, tmp, image.Point{}, draw.Over)
+}
+
+func resizeTo1024(img image.Image) *image.RGBA {
+	w, h := img.Bounds().Dx(), img.Bounds().Dy()
+	out := image.NewRGBA(image.Rect(0, 0, 1024, 1024))
+	if w == 1024 && h == 1024 && img.Bounds().Min.X == 0 && img.Bounds().Min.Y == 0 {
+		if rgba, ok := img.(*image.RGBA); ok {
+			return rgba
+		}
+	}
+	draw.ApproxBiLinear.Scale(out, out.Bounds(), img, img.Bounds(), draw.Over, nil)
+	return out
+}
+
+func downscaleJPEG(img image.Image, maxSide int) ([]byte, error) {
+	w, h := img.Bounds().Dx(), img.Bounds().Dy()
+	src := img
+	if side := max(w, h); side > maxSide && side > 0 {
+		nw, nh := w, h
+		if w >= h {
+			nw = maxSide
+			nh = max(1, h*maxSide/w)
+		} else {
+			nh = maxSide
+			nw = max(1, w*maxSide/h)
+		}
+		tmp := image.NewRGBA(image.Rect(0, 0, nw, nh))
+		draw.ApproxBiLinear.Scale(tmp, tmp.Bounds(), img, img.Bounds(), draw.Over, nil)
+		src = tmp
+	}
+	var buf bytes.Buffer
+	if err := jpeg.Encode(&buf, src, &jpeg.Options{Quality: 85}); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
+// compositeStrip ghép các ảnh đã tích lũy vào ô theo thứ tự (ô trống đầu
+// tiên trước), ô còn trống chèn ảnh guide, cuối cùng vẽ khung lên trên.
+// Trả JPEG bytes của strip 1024×1024.
+func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRect) ([]byte, error) {
+	canvas := image.NewRGBA(image.Rect(0, 0, 1024, 1024))
+	draw.Draw(canvas, canvas.Bounds(), &image.Uniform{color.White}, image.Point{}, draw.Src)
+	guides := guideImages()
+	total := len(rects)
+	for i, r := range rects {
+		dst := image.Rect(
+			max(0, r.X*1024/1200),
+			max(0, r.Y*1024/1200),
+			min(1024, (r.X+r.W)*1024/1200),
+			min(1024, (r.Y+r.H)*1024/1200),
+		)
+		if dst.Dx() <= 0 || dst.Dy() <= 0 {
+			continue
+		}
+		if i < len(photos) {
+			if img, err := decodeJPEGOrImage(photos[i]); err == nil {
+				coverFitDraw(canvas, dst, img)
+				continue
+			}
+		}
+		if g, ok := guides[guideFracLabel(i, total)]; ok {
+			coverFitDraw(canvas, dst, g)
+		}
+	}
+	if frameImg != nil {
+		draw.Draw(canvas, canvas.Bounds(), resizeTo1024(frameImg), image.Point{}, draw.Over)
+	}
+	var buf bytes.Buffer
+	if err := jpeg.Encode(&buf, canvas, &jpeg.Options{Quality: 90}); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
+// BurnPhotoboothStrip xử lý một lần chụp photobooth từ app Locket theo luồng
+// tuần tự như web: tích lũy ảnh vào phiên, ghép vào ô trống đầu tiên, các ô
+// còn trống hiện ảnh guide. handled=false khi filter không phải photobooth
+// nhiều ô hoặc không xác định được phiên — caller fallback luồng cũ.
+func BurnPhotoboothStrip(ctx context.Context, photoURL, filterID, authHeader string) ([]byte, bool, error) {
+	frame, ok := PhotoboothFrameByID(filterID)
+	if !ok {
+		return nil, false, nil
+	}
+	rects := stripRects(frame)
+	if len(rects) <= 1 {
+		return nil, false, nil
+	}
+	photoURL = strings.TrimSpace(photoURL)
+	if !strings.HasPrefix(strings.ToLower(photoURL), "http") {
+		return nil, false, nil
+	}
+	key := stripSessionKey(photoURL, authHeader, frame.ID)
+	if key == "" {
+		return nil, false, nil
+	}
+	frameURL := strings.TrimSpace(frame.URL)
+	if frameURL == "" {
+		frameURL = ResolveOverlayFrameURL(frame.ID)
+	}
+	if frameURL == "" {
+		return nil, false, nil
+	}
+
+	c, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+
+	photoImg, err := fetchAndDecode(c, photoURL)
+	if err != nil {
+		return nil, true, err
+	}
+	thumb, err := downscaleJPEG(photoImg, stripMaxSide)
+	if err != nil {
+		return nil, true, err
+	}
+	snapshot, _ := addToStripSession(key, photoURL, thumb, len(rects))
+
+	frameImg, err := fetchAndDecode(c, frameURL)
+	if err != nil {
+		return nil, true, err
+	}
+	jpegBytes, err := compositeStrip(snapshot, frameImg, rects)
+	if err != nil {
+		return nil, true, err
+	}
+	out, err := locketLikeJSON("data:image/jpeg;base64,"+base64.StdEncoding.EncodeToString(jpegBytes), 1024, 1024)
+	return out, true, err
+}
