@@ -200,7 +200,7 @@ test('the worker answers the health probe', async () => {
   assert.equal(body.ok, true);
   assert.equal(body.service, 'b1steam-dns');
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), '*');
-  assert.equal(response.headers.get('Cache-Control'), 'max-age=60');
+  assert.equal(response.headers.get('Cache-Control'), 'public, max-age=60, s-maxage=60');
   assert.equal(response.headers.get('Vary'), 'Accept');
 });
 

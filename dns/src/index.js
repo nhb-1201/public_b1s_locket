@@ -51,7 +51,9 @@ const FLY_TTL = 60;
  */
 export function baseHeaders(extra = {}) {
   return {
-    'Cache-Control': 'max-age=60',
+    // Cache o edge (s-maxage) de giam tai upstream khi hang nghin thiet bi
+    // cung truy van mot ten — TTL tra loi van duoc ton trong o muc DNS.
+    'Cache-Control': 'public, max-age=60, s-maxage=60',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'accept, content-type',

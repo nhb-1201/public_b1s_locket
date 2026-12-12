@@ -51,7 +51,7 @@ func (s *proxyServer) newStaticServer() *http.Server {
 		body, err := os.ReadFile(s.cfg.MobileConfigPath)
 		if err != nil {
 			// Chua co file san -> sinh luc runtime tu Root CA trong RAM.
-			body = buildMobileConfig(s.ca.RootDER(), s.cfg.DoHURL, s.cfg.AllowedHosts)
+			body = buildMobileConfig(s.ca.RootDER(), s.cfg.DoHURL, supplementalMatchDomains)
 		}
 		setSecurityHeaders(w)
 		w.Header().Set("Content-Type", "application/x-apple-aspen-config")
@@ -111,6 +111,28 @@ func writeStaticRateLimited(w http.ResponseWriter) {
 	w.Header().Set("Retry-After", "60")
 	w.WriteHeader(http.StatusTooManyRequests)
 	_, _ = w.Write([]byte(`{"ok":false,"error":"rate_limited","service":"b1steam-locketgold"}`))
+}
+
+// supplementalMatchDomains la danh sach host DUOC gui qua DoH rieng cua
+// ho so — chi gom host that su can MITM can thiep (khop whitelist DoH
+// worker + SUPPLEMENTAL_MATCH_DOMAINS phia backend). Host khong can MITM
+// (firestore, auth, logging...) co y khong liet ke: iOS tu phan giai bang
+// DNS nha mang — nhanh hon, nhe tai DoH, khong dung toi app khac.
+var supplementalMatchDomains = []string{
+	"api.locketcamera.com",
+	"cdn.locketcamera.com",
+	"public.locketcamera.com",
+	"locket.camera",
+	"api.revenuecat.com",
+	"api.rc-backup.com",
+	"rev.cat",
+	"firebasestorage.googleapis.com",
+	"storage.googleapis.com",
+	"firebaseremoteconfig.googleapis.com",
+	"firebaseremoteconfig.google.com",
+	"remoteconfig.googleapis.com",
+	"www.remoteconfig.googleapis.com",
+	"us-central1-locket-4252a.cloudfunctions.net",
 }
 
 // buildMobileConfig sinh ho so iOS .mobileconfig (plist XML).

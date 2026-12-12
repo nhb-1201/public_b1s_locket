@@ -251,15 +251,18 @@ def main():
     fm["updated"] = today
     fm_path.write_text(json.dumps(fm, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    # Frontend photobooth-data.ts
+    # Frontend photobooth-data.ts — ảnh đi qua proxy cùng-origin của backend
+    # (/api/v2/locket/gh/..., edge cache 30 ngày) thay vì raw.githubusercontent
+    # trực tiếp (hay chậm/đứt từ VN). Manifest cho app/Go vẫn giữ RAW_BASE.
+    WEB_BASE = "/api/v2/locket/gh/assets/photobooth"
     ts_frames = []
     for f in out_frames:
         ts_frames.append({
             "id": f["id"],
             "raw": f["raw"],
             "name": f["name"],
-            "img": f["img"],
-            "thumb": f["thumb"],
+            "img": f["img"].replace(RAW_BASE, WEB_BASE),
+            "thumb": f["thumb"].replace(RAW_BASE, WEB_BASE),
             "file": f["path"],
             "slots": f["slots"],
             "geo": f["geo"],
@@ -269,7 +272,7 @@ def main():
     ts_categories = [{"id": c["id"], "label": c["label"], "count": c["count"]} for c in categories]
     ts = (
         "// Photobooth catalog — sinh tự động bởi public_b1s_locket/scripts/process-photobooth.py.\n"
-        "// Ảnh host trên GitHub raw (public_b1s_locket/assets/photobooth) — client tải trực tiếp, backend không proxy.\n"
+        "// Ảnh host trên GitHub (public_b1s_locket/assets/photobooth) — web tải qua proxy /api/v2/locket/gh (edge cache), fallback trực tiếp GitHub raw.\n"
         "export interface PhotoboothRect { x: number; y: number; w: number; h: number }\n\n"
         "export interface PhotoboothFrame {\n"
         "  id: string;\n"
@@ -287,10 +290,10 @@ def main():
         "export const PHOTOBOOTH_BASE = 1200;\n\n"
         f"export const PHOTOBOOTH_CATEGORIES: PhotoboothCategory[] = {json.dumps(ts_categories, ensure_ascii=False, indent=1)};\n\n"
         f"export const PHOTOBOOTH_FRAMES: PhotoboothFrame[] = {json.dumps(ts_frames, ensure_ascii=False, indent=1)};\n\n"
-        "/** URL khung qua backend proxy (fallback khi GitHub raw lỗi) — file là basename .png đã allow-list ở backend. */\n"
+        "/** URL dự phòng trực tiếp GitHub raw khi proxy cùng-origin lỗi (file gồm thư mục frames|thumbs/<cat>/<file>). */\n"
         "export function pbFrameProxyUrl(file: string): string {\n"
-        "  const base = file.split('/').pop() || file;\n"
-        "  return '/api/v2/locket/pb/' + encodeURIComponent(base);\n"
+        "  const rel = file.split('/').map((s) => encodeURIComponent(s)).join('/');\n"
+        "  return 'https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/photobooth/' + rel;\n"
         "}\n"
     )
     frontend_ts = ROOT.parent / "frontend" / "src" / "components" / "locketgold" / "photobooth-data.ts"
