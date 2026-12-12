@@ -11,7 +11,6 @@ package main
 // 60s (ke ca wire). Rate limit rieng cho DNS (burst 600, refill 10/s/IP).
 
 import (
-	"bytes"
 	"context"
 	"crypto/hmac"
 	"crypto/sha256"
@@ -31,8 +30,6 @@ import (
 	"sync"
 	"time"
 )
-
-var dohUpstreams = []string{"https://1.1.1.1/dns-query", "https://1.0.0.1/dns-query"}
 
 const dohTTL = 60
 
@@ -73,9 +70,10 @@ func dohFlyIPString() string {
 // Tự động xoay: thứ tự trả lời là [địa chỉ preferred MỚI NHẤT của Windows,
 // địa chỉ ổn định theo MAC] — địa chỉ đầu đổi thì iPhone vẫn còn bản dự phòng.
 var (
-	localV6Mu     sync.Mutex
-	localV6Cache  []string
-	localV6Cached time.Time
+	localV6Mu         sync.Mutex
+	localV6Cache      []string
+	localV6Cached     time.Time
+	localV6Refreshing bool
 )
 
 // localOnlyMode: khi LOCAL_ONLY=1 (chi dat tren may nha), DoH TAM AN duong Fly:
@@ -84,6 +82,14 @@ var (
 // (TTL 60s). Luu y: iPhone chi co IPv4 se fallback DNS nha mang (khong qua MITM).
 func localOnlyMode() bool {
 	return strings.TrimSpace(os.Getenv("LOCAL_ONLY")) == "1"
+}
+
+// localIPv6OnlyMode: chỉ dùng IPv6 (chỉ máy nhà đặt LOCAL_IPV6_ONLY=1). Khi bật:
+// KHÔNG bao giờ trả bản ghi A — không Fly, không IPv4 local. Đây là trạng thái
+// vận hành chính hiện tại: mọi đường truyền đi qua MITM local theo IPv6; mạng
+// không có IPv6 sẽ fallback DNS nhà mạng (không qua MITM) thay vì qua Fly.
+func localIPv6OnlyMode() bool {
+	return strings.TrimSpace(os.Getenv("LOCAL_IPV6_ONLY")) == "1"
 }
 
 // localAutoAllocMode: phân bổ tự động (chỉ máy nhà đặt LOCAL_AUTO_ALLOC=1).
@@ -103,27 +109,50 @@ func flyAIncluded(localOnly, autoAlloc, hasV6 bool) bool {
 	return autoAlloc && !hasV6
 }
 
+// localMITMIPv6Addrs: cache 60 giây + stale-while-revalidate.
+// Việc hỏi Windows (tiến trình PowerShell) tốn vài trăm ms và KHÔNG BAO GIỜ chạy
+// dưới khóa đang giữ của đường trả lời: hết hạn mà còn cache cũ (<5 phút) thì trả
+// cache ngay và làm tươi ở goroutine nền (tối đa 1 lần mỗi đợt).
 func localMITMIPv6Addrs() []string {
 	if strings.TrimSpace(os.Getenv("LOCAL_MITM_IPV6")) != "1" {
 		return nil
 	}
 	localV6Mu.Lock()
-	defer localV6Mu.Unlock()
-	if !localV6Cached.IsZero() && time.Since(localV6Cached) < 15*time.Second {
+	if !localV6Cached.IsZero() && time.Since(localV6Cached) < 60*time.Second {
+		defer localV6Mu.Unlock()
 		return append([]string(nil), localV6Cache...)
 	}
-	if picked := pickLocalGUAs(); len(picked) > 0 {
-		localV6Cache = picked
-		localV6Cached = time.Now()
-		return append([]string(nil), picked...)
-	}
-	// Tránh sập đáp án: giữ địa chỉ cũ tối đa 5 phút khi mạng chập chờn.
 	if len(localV6Cache) > 0 && time.Since(localV6Cached) < 5*time.Minute {
+		if !localV6Refreshing {
+			localV6Refreshing = true
+			go refreshLocalV6()
+		}
+		defer localV6Mu.Unlock()
 		return append([]string(nil), localV6Cache...)
 	}
-	localV6Cache = nil
+	localV6Mu.Unlock()
+	// Không còn gì để trả (lần đầu hoặc cache quá cũ): lấy đồng bộ một lần.
+	picked := pickLocalGUAs()
+	localV6Mu.Lock()
+	defer localV6Mu.Unlock()
+	if len(picked) > 0 {
+		localV6Cache = picked
+	} else {
+		localV6Cache = nil
+	}
 	localV6Cached = time.Now()
-	return nil
+	return append([]string(nil), localV6Cache...)
+}
+
+func refreshLocalV6() {
+	picked := pickLocalGUAs()
+	localV6Mu.Lock()
+	if len(picked) > 0 {
+		localV6Cache = picked
+	}
+	localV6Cached = time.Now()
+	localV6Refreshing = false
+	localV6Mu.Unlock()
 }
 
 // localMITMIPv6 giữ hợp đồng cũ: địa chỉ đầu tiên (mới nhất) hoặc "".
@@ -204,37 +233,67 @@ func pickLocalGUA() string {
 // Ưu tiên env tĩnh LOCAL_IPV4_ADDR; không đặt thì tự detect qua dịch vụ echo IP
 // (cache 5 phút, giữ giá trị cũ tối đa 30 phút khi detect lỗi để tránh sập đáp án).
 var (
-	localV4Mu     sync.Mutex
-	localV4Cache  string
-	localV4Cached time.Time
+	localV4Mu         sync.Mutex
+	localV4Cache      string
+	localV4Cached     time.Time
+	localV4Refreshing bool
 )
 
+// fetchLocalV4 lấy giá trị IPv4 mới (env tĩnh trước, detect sau) — không khóa.
+func fetchLocalV4() string {
+	if st := strings.TrimSpace(os.Getenv("LOCAL_IPV4_ADDR")); st != "" {
+		if addr, err := netip.ParseAddr(st); err == nil && addr.Is4() && addr.IsGlobalUnicast() {
+			return addr.String()
+		}
+	}
+	return detectPublicIPv4()
+}
+
+// localPublicIPv4: cache 5 phút + stale-while-revalidate như IPv6 (detect tốn
+// thời gian mạng, không bao giờ chặn đường trả lời khi còn cache cũ <30 phút).
 func localPublicIPv4() string {
 	if strings.TrimSpace(os.Getenv("LOCAL_IPV4")) != "1" {
 		return ""
 	}
 	localV4Mu.Lock()
-	defer localV4Mu.Unlock()
 	if localV4Cache != "" && time.Since(localV4Cached) < 5*time.Minute {
+		defer localV4Mu.Unlock()
 		return localV4Cache
-	}
-	if st := strings.TrimSpace(os.Getenv("LOCAL_IPV4_ADDR")); st != "" {
-		if addr, err := netip.ParseAddr(st); err == nil && addr.Is4() && addr.IsGlobalUnicast() {
-			localV4Cache = addr.String()
-			localV4Cached = time.Now()
-			return localV4Cache
-		}
-	}
-	if detected := detectPublicIPv4(); detected != "" {
-		localV4Cache = detected
-		localV4Cached = time.Now()
-		return detected
 	}
 	if localV4Cache != "" && time.Since(localV4Cached) < 30*time.Minute {
+		if !localV4Refreshing {
+			localV4Refreshing = true
+			go func() {
+				if v := fetchLocalV4(); v != "" {
+					localV4Mu.Lock()
+					localV4Cache = v
+					noteLocalV4Fresh()
+					localV4Mu.Unlock()
+				} else {
+					localV4Mu.Lock()
+					localV4Refreshing = false
+					localV4Mu.Unlock()
+				}
+			}()
+		}
+		defer localV4Mu.Unlock()
 		return localV4Cache
+	}
+	localV4Mu.Unlock()
+	v := fetchLocalV4()
+	localV4Mu.Lock()
+	defer localV4Mu.Unlock()
+	if v != "" {
+		localV4Cache = v
 	}
 	localV4Cached = time.Now()
 	return localV4Cache
+}
+
+// noteLocalV4Fresh đánh dấu cache IPv4 vừa làm tươi (gọi khi đang giữ localV4Mu).
+func noteLocalV4Fresh() {
+	localV4Cached = time.Now()
+	localV4Refreshing = false
 }
 
 func detectPublicIPv4() string {
@@ -286,6 +345,9 @@ func fetchPublicIP(u string) string {
 // local. Không có IPv4 local thì Fly xuất hiện theo quy tắc flyAIncluded (song
 // song mặc định, hoặc tự cứu khi LOCAL_ONLY nhưng mất IPv6 local).
 func dohAAnswer() (string, bool) {
+	if localIPv6OnlyMode() {
+		return "", false
+	}
 	if v4 := localPublicIPv4(); v4 != "" {
 		return v4, true
 	}
@@ -489,31 +551,6 @@ func buildDoHWireResponse(query []byte, q *dohQuestion, ip [4]byte, hasIP bool) 
 	return out
 }
 
-// buildDoHWireResponseAAAA dựng response wire cho bản ghi AAAA (RDATA 16 byte).
-func buildDoHWireResponseAAAA(query []byte, q *dohQuestion, ip [16]byte) []byte {
-	questionBytes := query[12:q.end]
-	out := make([]byte, 12+len(questionBytes)+28)
-	copy(out[0:2], query[0:2])
-	flags := uint16(0x8000) // QR
-	if len(query) >= 3 && query[2]&0x01 != 0 {
-		flags |= 0x0100 // RD copy
-	}
-	flags |= 0x0080 // RA
-	binary.BigEndian.PutUint16(out[2:], flags)
-	binary.BigEndian.PutUint16(out[4:], 1) // QDCOUNT
-	binary.BigEndian.PutUint16(out[6:], 1) // ANCOUNT
-	copy(out[12:], questionBytes)
-	off := 12 + len(questionBytes)
-	out[off] = 0xc0
-	out[off+1] = 0x0c
-	binary.BigEndian.PutUint16(out[off+2:], 28) // TYPE AAAA
-	binary.BigEndian.PutUint16(out[off+4:], 1)  // CLASS IN
-	binary.BigEndian.PutUint32(out[off+6:], dohTTL)
-	binary.BigEndian.PutUint16(out[off+10:], 16)
-	copy(out[off+12:], ip[:])
-	return out
-}
-
 // buildDoHWireResponseAAAAList dựng response wire với 1..n bản ghi AAAA
 // (thứ tự = mức ưu tiên: phần tử đầu là địa chỉ mới nhất nên iOS thử trước).
 func buildDoHWireResponseAAAAList(query []byte, q *dohQuestion, ips []netip.Addr) []byte {
@@ -542,34 +579,6 @@ func buildDoHWireResponseAAAAList(query []byte, q *dohQuestion, ips []netip.Addr
 		off += 28
 	}
 	return out
-}
-
-func dohForwardWire(ctx context.Context, query []byte) ([]byte, error) {
-	var lastErr error
-	for _, ep := range dohUpstreams {
-		c, cancel := context.WithTimeout(ctx, 4*time.Second)
-		req, err := http.NewRequestWithContext(c, http.MethodPost, ep, bytes.NewReader(query))
-		if err != nil {
-			cancel()
-			continue
-		}
-		req.Header.Set("Content-Type", "application/dns-message")
-		req.Header.Set("Accept", "application/dns-message")
-		resp, err := http.DefaultClient.Do(req)
-		if err != nil {
-			lastErr = err
-			cancel()
-			continue
-		}
-		body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
-		resp.Body.Close()
-		cancel()
-		if err == nil && resp.StatusCode == http.StatusOK && len(body) >= 12 {
-			return body, nil
-		}
-		lastErr = fmt.Errorf("upstream %d", resp.StatusCode)
-	}
-	return nil, lastErr
 }
 
 func dohJSONHeaders(w http.ResponseWriter) {

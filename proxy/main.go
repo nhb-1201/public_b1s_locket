@@ -604,6 +604,7 @@ func (s *proxyServer) writeVersion(w http.ResponseWriter) {
 		"local_mitm_ipv6_enabled": strings.TrimSpace(os.Getenv("LOCAL_MITM_IPV6")) == "1",
 		"local_ipv4_enabled":      strings.TrimSpace(os.Getenv("LOCAL_IPV4")) == "1",
 		"local_only":              localOnlyMode(),
+		"local_ipv6_only":         localIPv6OnlyMode(),
 		"local_auto_alloc":        localAutoAllocMode(),
 		"local_ipv6_count":        len(localMITMIPv6Addrs()),
 		"local_ipv4_active":       localPublicIPv4() != "",

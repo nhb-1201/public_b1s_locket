@@ -272,7 +272,7 @@ func TestBuildWireResponseAAAA(t *testing.T) {
 		t.Fatalf("parse query: %v", err)
 	}
 	ip := netip.MustParseAddr("2001:db8::1").As16()
-	resp := buildDoHWireResponseAAAA(query, q, ip)
+	resp := buildDoHWireResponseAAAAList(query, q, []netip.Addr{netip.AddrFrom16(ip)})
 	if len(resp) != len(query)+28 {
 		t.Fatalf("do dai response sai: duoc %d, mong doi %d", len(resp), len(query)+28)
 	}
@@ -498,5 +498,56 @@ func TestDoHLocalIPv4WinsOverFly(t *testing.T) {
 	}
 	if ip != [4]byte{203, 0, 113, 77} {
 		t.Fatalf("wire A RDATA phai la 203.0.113.77, duoc %v", ip)
+	}
+}
+
+func TestDoHIPv6OnlySuppressesAllA(t *testing.T) {
+	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
+	t.Setenv("LOCAL_MITM_IPV6", "1")
+	t.Setenv("LOCAL_IPV4", "1")
+	t.Setenv("LOCAL_IPV4_ADDR", "203.0.113.77")
+	t.Setenv("LOCAL_AUTO_ALLOC", "1")
+	t.Setenv("LOCAL_IPV6_ONLY", "1")
+
+	// JSON A: trống dù có cả IPv4 local lẫn Fly — chỉ IPv6 được phép ra đáp án.
+	req := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	rec := httptest.NewRecorder()
+	handleFlyDNS(rec, withDoHToken(req))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("JSON A IPv6-only phai 200, duoc %d", rec.Code)
+	}
+	var aResp struct {
+		Answer []map[string]any `json:"Answer"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &aResp); err != nil {
+		t.Fatalf("JSON loi: %v", err)
+	}
+	if len(aResp.Answer) != 0 {
+		t.Fatalf("IPv6-only phai an moi ban ghi A, duoc %v", aResp.Answer)
+	}
+
+	// Wire A: ANCOUNT phai bang 0.
+	q := buildWireQueryForTest(0x6666, "api.revenuecat.com", 1)
+	wreq := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
+	wreq.Header.Set("Content-Type", "application/dns-message")
+	wrec := httptest.NewRecorder()
+	handleFlyDNS(wrec, withDoHToken(wreq))
+	if got := int(binary.BigEndian.Uint16(wrec.Body.Bytes()[6:])); got != 0 {
+		t.Fatalf("wire A IPv6-only phai ANCOUNT=0, duoc %d", got)
+	}
+
+	// AAAA van co khi may co GUA (chi-IPv6 nghia la duong AAAA la duong duy nhat).
+	reqA := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=AAAA", nil)
+	recA := httptest.NewRecorder()
+	handleFlyDNS(recA, withDoHToken(reqA))
+	var aaaaResp struct {
+		Answer []map[string]any `json:"Answer"`
+	}
+	if err := json.Unmarshal(recA.Body.Bytes(), &aaaaResp); err != nil {
+		t.Fatalf("JSON loi: %v", err)
+	}
+	if v6 := localMITMIPv6(); v6 != "" && len(aaaaResp.Answer) < 1 {
+		t.Fatalf("IPv6-only AAAA phai co it nhat 1 answer khi may co GUA, duoc %v", aaaaResp.Answer)
 	}
 }
