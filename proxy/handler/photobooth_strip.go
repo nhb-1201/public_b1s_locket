@@ -315,8 +315,9 @@ func sharpenRGBA(img *image.RGBA, amount float64) {
 		for x := 1; x < w-1; x++ {
 			i := y*stride + x*4
 			for c := 0; c < 3; c++ {
+				// Cộng trong float64 (cộng uint8 trực tiếp sẽ tràn modulo 256).
 				v := float64(src[i+c])*centerMul -
-					amount*float64(src[i-stride+c]+src[i+stride+c]+src[i-4+c]+src[i+4+c])
+					amount*(float64(src[i-stride+c])+float64(src[i+stride+c])+float64(src[i-4+c])+float64(src[i+4+c]))
 				if v < 0 {
 					v = 0
 				} else if v > 255 {
