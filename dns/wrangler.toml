@@ -12,7 +12,7 @@ workers_dev = true
 [vars]
 # IP của Fly.io MITM — KHÔNG commit IP thật vào repo công khai.
 # Đặt giá trị thật bằng: npx wrangler secret put FLY_PROXY_IP
-FLY_PROXY_IP = ""
+# (KHÔNG khai FLY_PROXY_IP trong [vars] — trùng binding secret sẽ lỗi 10053.)
 # Share of the traffic that is served by a per user NextDNS profile.
 ROTATION_RATIO = "0.8"
 # Base URL of the NextDNS resolver.
