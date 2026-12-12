@@ -108,9 +108,12 @@ func TestCompositeStripOrderAndGuides(t *testing.T) {
 	red := solidJPEGBytes(t, color.RGBA{R: 220, G: 30, B: 30, A: 255})
 	blue := solidJPEGBytes(t, color.RGBA{R: 30, G: 80, B: 230, A: 255})
 
-	out, err := compositeStrip([][]byte{red, blue}, frameImg, rects)
+	out, outW, outH, err := compositeStrip([][]byte{red, blue}, frameImg, rects)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if outW != 1024 || outH != 1024 {
+		t.Fatalf("canvas phải theo kích thước tự nhiên của khung (1024), được %dx%d", outW, outH)
 	}
 	img, _, err := image.Decode(bytes.NewReader(out))
 	if err != nil {
@@ -138,5 +141,49 @@ func TestCompositeStripOrderAndGuides(t *testing.T) {
 	r4, g4, b4 := px(768, 768)
 	if r4 == 255 && g4 == 255 && b4 == 255 {
 		t.Fatal("ô4 trống phải hiện ảnh guide, đang trắng trơn")
+	}
+}
+
+func TestDetectTransparentRectsGo(t *testing.T) {
+	// Khung 1000×1000 đặc, khoét 2 cửa sổ trong suốt — phát hiện phải khớp
+	// đúng cửa sổ thật (đã map về hệ 1200), không lệch theo geo gốc.
+	img := image.NewRGBA(image.Rect(0, 0, 1000, 1000))
+	for y := 0; y < 1000; y++ {
+		for x := 0; x < 1000; x++ {
+			img.SetRGBA(x, y, color.RGBA{R: 255, G: 255, B: 255, A: 255})
+		}
+	}
+	clearWin := func(x0, y0, x1, y1 int) {
+		for y := y0; y < y1; y++ {
+			for x := x0; x < x1; x++ {
+				img.SetRGBA(x, y, color.RGBA{A: 0})
+			}
+		}
+	}
+	clearWin(100, 100, 400, 400) // → 1200-space (120,120,360,360)
+	clearWin(600, 500, 900, 800) // → 1200-space (720,600,360,360)
+
+	got := detectTransparentRectsGo(img, 2)
+	if len(got) != 2 {
+		t.Fatalf("phải tìm được 2 cửa sổ, được %d: %+v", len(got), got)
+	}
+	approx := func(name string, a, b, tol int) {
+		d := a - b
+		if d < 0 {
+			d = -d
+		}
+		if d > tol {
+			t.Fatalf("%s lệch: got %d want ~%d (tol %d)", name, a, b, tol)
+		}
+	}
+	approx("win1.X", got[0].X, 120, 14)
+	approx("win1.Y", got[0].Y, 120, 14)
+	approx("win1.W", got[0].W, 360, 14)
+	approx("win1.H", got[0].H, 360, 14)
+	approx("win2.X", got[1].X, 720, 14)
+	approx("win2.Y", got[1].Y, 600, 14)
+	// Số ô kỳ vọng không khớp → nil (giữ geo gốc).
+	if detectTransparentRectsGo(img, 4) != nil {
+		t.Fatal("số vùng lệch kỳ vọng phải trả nil")
 	}
 }

@@ -11,7 +11,9 @@ import (
 	"image"
 	"image/color"
 	"image/jpeg"
+	"image/png"
 	"regexp"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -295,20 +297,210 @@ func downscaleJPEG(img image.Image, maxSide int) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+// resizeTo scale ảnh về đúng w×h (dùng cho khung ở kích thước tự nhiên).
+func resizeTo(img image.Image, w, h int) *image.RGBA {
+	out := image.NewRGBA(image.Rect(0, 0, w, h))
+	draw.ApproxBiLinear.Scale(out, out.Bounds(), img, img.Bounds(), draw.Over, nil)
+	return out
+}
+
+// detectTransparentRectsGo phát hiện cửa sổ ảnh thật từ kênh alpha của khung
+// (giống hệt thuật toán phía web) — geo gốc của dvk có thể lệch vài chục
+// pixel so với cửa sổ thật nên ảnh bị lệch khỏi ô. Trả nil khi số vùng
+// tìm được không khớp số ô kỳ vọng (giữ geo gốc).
+func detectTransparentRectsGo(frameImg image.Image, expected int) []PhotoboothRect {
+	if frameImg == nil || expected <= 0 {
+		return nil
+	}
+	fw, fh := frameImg.Bounds().Dx(), frameImg.Bounds().Dy()
+	if fw <= 0 || fh <= 0 {
+		return nil
+	}
+	const W = 200
+	H := max(1, int(float64(W)*float64(fh)/float64(fw)+0.5))
+	small := resizeTo(frameImg, W, H)
+	transparent := func(x, y int) bool { return small.Pix[(y*small.Stride)+x*4+3] < 12 }
+	visited := make([]bool, W*H)
+	type box struct{ minX, maxX, minY, maxY, area int }
+	var boxes []box
+	minArea := int(float64(W*H) * 0.015)
+	for sy := 0; sy < H; sy++ {
+		for sx := 0; sx < W; sx++ {
+			start := sy*W + sx
+			if visited[start] || !transparent(sx, sy) {
+				continue
+			}
+			b := box{minX: sx, maxX: sx, minY: sy, maxY: sy}
+			stack := []int{start}
+			visited[start] = true
+			for len(stack) > 0 {
+				cur := stack[len(stack)-1]
+				stack = stack[:len(stack)-1]
+				cx, cy := cur%W, cur/W
+				b.area++
+				if cx < b.minX {
+					b.minX = cx
+				}
+				if cx > b.maxX {
+					b.maxX = cx
+				}
+				if cy < b.minY {
+					b.minY = cy
+				}
+				if cy > b.maxY {
+					b.maxY = cy
+				}
+				for _, n := range [4]int{cur - 1, cur + 1, cur - W, cur + W} {
+					if n < 0 || n >= W*H || visited[n] {
+						continue
+					}
+					nx, ny := n%W, n/W
+					if (ny == cy && abs(nx-cx) > 1) || (nx == cx && abs(ny-cy) > 1) {
+						continue
+					}
+					if !transparent(nx, ny) {
+						continue
+					}
+					visited[n] = true
+					stack = append(stack, n)
+				}
+			}
+			if b.area >= minArea {
+				boxes = append(boxes, b)
+			}
+		}
+	}
+	if len(boxes) != expected {
+		return nil
+	}
+	sort.Slice(boxes, func(i, j int) bool {
+		bi, bj := (boxes[i].minY+5)/10, (boxes[j].minY+5)/10
+		if bi != bj {
+			return bi < bj
+		}
+		return boxes[i].minX < boxes[j].minX
+	})
+	out := make([]PhotoboothRect, len(boxes))
+	for i, b := range boxes {
+		out[i] = PhotoboothRect{
+			X: int(float64(b.minX)*1200/float64(W) + 0.5),
+			Y: int(float64(b.minY)*1200/float64(H) + 0.5),
+			W: max(1, int(float64(b.maxX-b.minX+1)*1200/float64(W)+0.5)),
+			H: max(1, int(float64(b.maxY-b.minY+1)*1200/float64(H)+0.5)),
+		}
+	}
+	return out
+}
+
+func abs(v int) int {
+	if v < 0 {
+		return -v
+	}
+	return v
+}
+
+// Cache bytes khung (LRU nhỏ) — tránh tải lại PNG khung từ GitHub mỗi lần chụp.
+const (
+	frameCacheMaxEntries = 48
+	frameCacheMaxBytes   = 64 << 20
+)
+
+type frameCacheEntry struct {
+	data []byte
+	seq  uint64
+}
+
+var (
+	frameCacheMu    sync.Mutex
+	frameCache      = map[string]*frameCacheEntry{}
+	frameCacheSeq   uint64
+	frameCacheBytes int
+)
+
+func fetchFrameBytesCached(ctx context.Context, url string) ([]byte, error) {
+	frameCacheMu.Lock()
+	if e, ok := frameCache[url]; ok {
+		frameCacheSeq++
+		e.seq = frameCacheSeq
+		data := e.data
+		frameCacheMu.Unlock()
+		return data, nil
+	}
+	frameCacheMu.Unlock()
+
+	data, err := fetchBytes(ctx, url)
+	if err != nil {
+		return nil, err
+	}
+	frameCacheMu.Lock()
+	frameCacheSeq++
+	if old, exists := frameCache[url]; exists {
+		frameCacheBytes -= len(old.data)
+	}
+	frameCache[url] = &frameCacheEntry{data: data, seq: frameCacheSeq}
+	frameCacheBytes += len(data)
+	for len(frameCache) > frameCacheMaxEntries || frameCacheBytes > frameCacheMaxBytes {
+		oldestKey, oldestSeq := "", uint64(0)
+		for k, e := range frameCache {
+			if oldestKey == "" || e.seq < oldestSeq {
+				oldestKey, oldestSeq = k, e.seq
+			}
+		}
+		if oldestKey == "" {
+			break
+		}
+		frameCacheBytes -= len(frameCache[oldestKey].data)
+		delete(frameCache, oldestKey)
+	}
+	frameCacheMu.Unlock()
+	return data, nil
+}
+
+// Cache kết quả phát hiện cửa sổ theo URL khung (rects đã map về hệ 1200).
+var detectedCache sync.Map // string -> []PhotoboothRect
+
+func cachedDetectedRects(frameURL string, frameImg image.Image, expected int) []PhotoboothRect {
+	if v, ok := detectedCache.Load(frameURL); ok {
+		if rects, ok2 := v.([]PhotoboothRect); ok2 && len(rects) == expected {
+			return rects
+		}
+		return nil
+	}
+	rects := detectTransparentRectsGo(frameImg, expected)
+	if rects != nil {
+		detectedCache.Store(frameURL, rects)
+	}
+	return rects
+}
+
 // compositeStrip ghép các ảnh đã tích lũy vào ô theo thứ tự (ô trống đầu
 // tiên trước), ô còn trống chèn ảnh guide, cuối cùng vẽ khung lên trên.
-// Trả JPEG bytes của strip 1024×1024.
-func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRect) ([]byte, error) {
-	canvas := image.NewRGBA(image.Rect(0, 0, 1024, 1024))
+// Canvas theo kích thước tự nhiên của khung (giới hạn cạnh dài 1200) —
+// cùng hệ quy đổi với bản xuất phía web nên ảnh khớp đúng cửa sổ, không lệch.
+func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRect) ([]byte, int, int, error) {
+	fw, fh := 1024, 1024
+	if frameImg != nil {
+		fw, fh = frameImg.Bounds().Dx(), frameImg.Bounds().Dy()
+	}
+	if fw <= 0 || fh <= 0 {
+		fw, fh = 1024, 1024
+	}
+	scale := 1.0
+	if long := max(fw, fh); long > 1200 {
+		scale = 1200 / float64(long)
+	}
+	cw := max(1, int(float64(fw)*scale+0.5))
+	ch := max(1, int(float64(fh)*scale+0.5))
+	canvas := image.NewRGBA(image.Rect(0, 0, cw, ch))
 	draw.Draw(canvas, canvas.Bounds(), &image.Uniform{color.White}, image.Point{}, draw.Src)
 	guides := guideImages()
 	total := len(rects)
 	for i, r := range rects {
 		dst := image.Rect(
-			max(0, r.X*1024/1200),
-			max(0, r.Y*1024/1200),
-			min(1024, (r.X+r.W)*1024/1200),
-			min(1024, (r.Y+r.H)*1024/1200),
+			max(0, r.X*cw/1200),
+			max(0, r.Y*ch/1200),
+			min(cw, (r.X+r.W)*cw/1200),
+			min(ch, (r.Y+r.H)*ch/1200),
 		)
 		if dst.Dx() <= 0 || dst.Dy() <= 0 {
 			continue
@@ -324,13 +516,13 @@ func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRec
 		}
 	}
 	if frameImg != nil {
-		draw.Draw(canvas, canvas.Bounds(), resizeTo1024(frameImg), image.Point{}, draw.Over)
+		draw.Draw(canvas, canvas.Bounds(), resizeTo(frameImg, cw, ch), image.Point{}, draw.Over)
 	}
 	var buf bytes.Buffer
 	if err := jpeg.Encode(&buf, canvas, &jpeg.Options{Quality: 90}); err != nil {
-		return nil, err
+		return nil, 0, 0, err
 	}
-	return buf.Bytes(), nil
+	return buf.Bytes(), cw, ch, nil
 }
 
 // BurnPhotoboothStrip xử lý một lần chụp photobooth từ app Locket theo luồng
@@ -375,14 +567,28 @@ func BurnPhotoboothStrip(ctx context.Context, photoURL, filterID, authHeader str
 	}
 	snapshot, _ := addToStripSession(key, photoURL, thumb, len(rects))
 
-	frameImg, err := fetchAndDecode(c, frameURL)
+	frameBytes, err := fetchFrameBytesCached(c, frameURL)
 	if err != nil {
 		return nil, true, err
 	}
-	jpegBytes, err := compositeStrip(snapshot, frameImg, rects)
+	frameImg, _, err := image.Decode(bytes.NewReader(frameBytes))
+	if err != nil {
+		if img2, pngErr := png.Decode(bytes.NewReader(frameBytes)); pngErr == nil {
+			frameImg = img2
+		} else {
+			return nil, true, err
+		}
+	}
+	// Ưu tiên cửa sổ thật phát hiện từ alpha (như web) — geo lệch vài chục
+	// pixel là nguyên nhân ảnh lệch khỏi ô trong app.
+	effRects := rects
+	if det := cachedDetectedRects(frameURL, frameImg, len(rects)); det != nil {
+		effRects = det
+	}
+	jpegBytes, outW, outH, err := compositeStrip(snapshot, frameImg, effRects)
 	if err != nil {
 		return nil, true, err
 	}
-	out, err := locketLikeJSON("data:image/jpeg;base64,"+base64.StdEncoding.EncodeToString(jpegBytes), 1024, 1024)
+	out, err := locketLikeJSON("data:image/jpeg;base64,"+base64.StdEncoding.EncodeToString(jpegBytes), outW, outH)
 	return out, true, err
 }

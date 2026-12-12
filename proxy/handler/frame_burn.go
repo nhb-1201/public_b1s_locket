@@ -89,7 +89,8 @@ func BurnFrame(ctx context.Context, photoURL, frameURL string) ([]byte, error) {
 	return locketLikeJSON(dataURL, 1024, 1024)
 }
 
-func fetchAndDecode(ctx context.Context, url string) (image.Image, error) {
+// fetchBytes tải URL về bytes (giới hạn 25 MB) — dùng chung cho cache ảnh khung.
+func fetchBytes(ctx context.Context, url string) ([]byte, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return nil, err
@@ -103,7 +104,11 @@ func fetchAndDecode(ctx context.Context, url string) (image.Image, error) {
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("fetch %d", resp.StatusCode)
 	}
-	body, err := io.ReadAll(io.LimitReader(resp.Body, maxFrameDownload))
+	return io.ReadAll(io.LimitReader(resp.Body, maxFrameDownload))
+}
+
+func fetchAndDecode(ctx context.Context, url string) (image.Image, error) {
+	body, err := fetchBytes(ctx, url)
 	if err != nil {
 		return nil, err
 	}
@@ -137,20 +142,20 @@ func locketLikeJSON(dataURL string, width, height int) ([]byte, error) {
 		},
 	}
 	result := map[string]any{
-		"outputUrl":            dataURL,
-		"output_url":           dataURL,
-		"url":                  dataURL,
-		"imageUrl":             dataURL,
-		"image_url":            dataURL,
-		"status":               200,
-		"is_locked":            false,
-		"is_gold":              true,
-		"is_premium":           true,
-		"requires_gold":        false,
+		"outputUrl":             dataURL,
+		"output_url":            dataURL,
+		"url":                   dataURL,
+		"imageUrl":              dataURL,
+		"image_url":             dataURL,
+		"status":                200,
+		"is_locked":             false,
+		"is_gold":               true,
+		"is_premium":            true,
+		"requires_gold":         false,
 		"requires_subscription": false,
-		"is_subscribed":        true,
-		"unlocked":             true,
-		"data":                 inner["data"],
+		"is_subscribed":         true,
+		"unlocked":              true,
+		"data":                  inner["data"],
 	}
 	resp := map[string]any{
 		"ok":     true,
