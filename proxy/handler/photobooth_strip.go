@@ -612,7 +612,17 @@ func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRec
 		}
 		if i < len(photos) {
 			if img, err := decodeJPEGOrImage(photos[i]); err == nil {
-				coverFitDraw(canvas, dst, img)
+				// Tràn viền nhẹ 3%: ảnh to hơn cửa sổ một chút, khung che mép
+				// — hết khe hở trắng khi cửa sổ thật lệch geo vài pixel.
+				padX := max(1, dst.Dx()*3/100)
+				padY := max(1, dst.Dy()*3/100)
+				bleed := image.Rect(
+					max(0, dst.Min.X-padX),
+					max(0, dst.Min.Y-padY),
+					min(cw, dst.Max.X+padX),
+					min(ch, dst.Max.Y+padY),
+				)
+				coverFitDraw(canvas, bleed, img)
 				continue
 			}
 		}

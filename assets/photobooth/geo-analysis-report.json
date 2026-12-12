@@ -1,0 +1,6075 @@
+{
+ "total": 262,
+ "classes": {
+  "geo_off": 185,
+  "count_mismatch": 38,
+  "opaque": 20,
+  "aligned": 19
+ },
+ "frames": [
+  {
+   "id": "b1spotobot_ghepdoi_001",
+   "name": "Ghép Đôi Màu Hồng",
+   "slots": 1,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.822,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 84,
+     "y": 329,
+     "w": 472,
+     "h": 614
+    },
+    {
+     "x": 646,
+     "y": 329,
+     "w": 470,
+     "h": 614
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_002",
+   "name": "Ghép Đôi Hoa Hồng Đỏ",
+   "slots": 1,
+   "detectedCount": 3,
+   "geoCount": 2,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 212,
+     "y": 455,
+     "w": 374,
+     "h": 372
+    },
+    {
+     "x": 638,
+     "y": 466,
+     "w": 355,
+     "h": 362
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_003",
+   "name": "Ghép Đôi Tím Mộng Mơ",
+   "slots": 1,
+   "detectedCount": 3,
+   "geoCount": 2,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 188,
+     "y": 415,
+     "w": 398,
+     "h": 484
+    },
+    {
+     "x": 658,
+     "y": 421,
+     "w": 379,
+     "h": 478
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_004",
+   "name": "Ghép Đôi Vũ Trụ Xanh",
+   "slots": 1,
+   "detectedCount": 3,
+   "geoCount": 2,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 192,
+     "y": 388,
+     "w": 376,
+     "h": 521
+    },
+    {
+     "x": 636,
+     "y": 389,
+     "w": 353,
+     "h": 516
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_005",
+   "name": "Ghép Đôi Gấu Mật Ong",
+   "slots": 1,
+   "detectedCount": 3,
+   "geoCount": 2,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 179,
+     "y": 440,
+     "w": 416,
+     "h": 412
+    },
+    {
+     "x": 658,
+     "y": 449,
+     "w": 374,
+     "h": 404
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_ghepdoi_006",
+   "name": "Ghép Đôi Thỏ Hồng",
+   "slots": 1,
+   "detectedCount": 3,
+   "geoCount": 2,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 204,
+     "y": 400,
+     "w": 408,
+     "h": 517
+    },
+    {
+     "x": 679,
+     "y": 403,
+     "w": 380,
+     "h": 516
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_001",
+   "name": "Photobooth 4 Ô (Life 4 Cuts)",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.769,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 136,
+     "y": 221,
+     "w": 438,
+     "h": 353
+    },
+    {
+     "x": 626,
+     "y": 221,
+     "w": 438,
+     "h": 353
+    },
+    {
+     "x": 136,
+     "y": 626,
+     "w": 438,
+     "h": 353
+    },
+    {
+     "x": 626,
+     "y": 626,
+     "w": 438,
+     "h": 353
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_002",
+   "name": "Khung Kỷ Niệm Polaroid Lidi",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.898,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 108,
+     "y": 102,
+     "w": 985,
+     "h": 847
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_003",
+   "name": "Polaroid Cổ Điển Lidi",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.891,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 102,
+     "y": 138,
+     "w": 997,
+     "h": 829
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_004",
+   "name": "Phong Cách Y2K Lidi",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.899,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 84,
+     "y": 114,
+     "w": 1033,
+     "h": 865
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_005",
+   "name": "Dải Phim Đôi Lidi",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.857,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 58,
+     "y": 154,
+     "w": 522,
+     "h": 802
+    },
+    {
+     "x": 622,
+     "y": 154,
+     "w": 522,
+     "h": 802
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_006",
+   "name": "Khung Ngang Đôi Lidi",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.838,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 72,
+     "y": 174,
+     "w": 1057,
+     "h": 397
+    },
+    {
+     "x": 72,
+     "y": 600,
+     "w": 1057,
+     "h": 397
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_007",
+   "name": "Ô Caro Trắng Đen Lidi",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.822,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 72,
+     "y": 72,
+     "w": 515,
+     "h": 436
+    },
+    {
+     "x": 614,
+     "y": 72,
+     "w": 515,
+     "h": 436
+    },
+    {
+     "x": 72,
+     "y": 533,
+     "w": 515,
+     "h": 433
+    },
+    {
+     "x": 614,
+     "y": 533,
+     "w": 515,
+     "h": 433
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_008",
+   "name": "Khung 4 Ô Tối Giản Lidi",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.824,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 67,
+     "y": 65,
+     "w": 520,
+     "h": 443
+    },
+    {
+     "x": 614,
+     "y": 65,
+     "w": 520,
+     "h": 443
+    },
+    {
+     "x": 67,
+     "y": 533,
+     "w": 520,
+     "h": 443
+    },
+    {
+     "x": 614,
+     "y": 533,
+     "w": 520,
+     "h": 443
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_009",
+   "name": "Bảng Màu Locket 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.812,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 62,
+     "y": 110,
+     "w": 524,
+     "h": 481
+    },
+    {
+     "x": 614,
+     "y": 110,
+     "w": 524,
+     "h": 481
+    },
+    {
+     "x": 62,
+     "y": 617,
+     "w": 524,
+     "h": 481
+    },
+    {
+     "x": 614,
+     "y": 617,
+     "w": 524,
+     "h": 481
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_010",
+   "name": "Lưới Ảnh Locket 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.797,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 70,
+     "y": 226,
+     "w": 505,
+     "h": 424
+    },
+    {
+     "x": 626,
+     "y": 226,
+     "w": 505,
+     "h": 424
+    },
+    {
+     "x": 70,
+     "y": 677,
+     "w": 505,
+     "h": 424
+    },
+    {
+     "x": 626,
+     "y": 677,
+     "w": 505,
+     "h": 424
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_011",
+   "name": "Denim Xanh Đại Dương",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 83,
+     "y": 98,
+     "w": 493,
+     "h": 424
+    },
+    {
+     "x": 610,
+     "y": 97,
+     "w": 508,
+     "h": 433
+    },
+    {
+     "x": 80,
+     "y": 586,
+     "w": 497,
+     "h": 414
+    },
+    {
+     "x": 629,
+     "y": 601,
+     "w": 491,
+     "h": 390
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_012",
+   "name": "Hồng Pastel Ngọt Ngào",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 113,
+     "y": 121,
+     "w": 456,
+     "h": 446
+    },
+    {
+     "x": 632,
+     "y": 121,
+     "w": 457,
+     "h": 446
+    },
+    {
+     "x": 113,
+     "y": 618,
+     "w": 456,
+     "h": 457
+    },
+    {
+     "x": 632,
+     "y": 618,
+     "w": 457,
+     "h": 457
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_013",
+   "name": "Dải Phim Đôi 2 Ảnh",
+   "slots": 2,
+   "detectedCount": 3,
+   "geoCount": 2,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 180,
+     "y": 150,
+     "w": 438,
+     "h": 919
+    },
+    {
+     "x": 622,
+     "y": 154,
+     "w": 438,
+     "h": 912
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_014",
+   "name": "Khung Đôi Tinh Tế 2 Ảnh",
+   "slots": 2,
+   "detectedCount": 3,
+   "geoCount": 2,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 204,
+     "y": 140,
+     "w": 348,
+     "h": 851
+    },
+    {
+     "x": 632,
+     "y": 186,
+     "w": 425,
+     "h": 820
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_015",
+   "name": "Ánh Sao Bạc Lấp Lánh",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 629,
+     "y": 168,
+     "w": 409,
+     "h": 408
+    },
+    {
+     "x": 185,
+     "y": 185,
+     "w": 397,
+     "h": 392
+    },
+    {
+     "x": 196,
+     "y": 617,
+     "w": 388,
+     "h": 424
+    },
+    {
+     "x": 631,
+     "y": 619,
+     "w": 407,
+     "h": 382
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_hanquoc_016",
+   "name": "Hiện Đại Tối Giản",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 146,
+     "y": 136,
+     "w": 418,
+     "h": 420
+    },
+    {
+     "x": 637,
+     "y": 139,
+     "w": 419,
+     "h": 412
+    },
+    {
+     "x": 643,
+     "y": 616,
+     "w": 418,
+     "h": 442
+    },
+    {
+     "x": 146,
+     "y": 626,
+     "w": 425,
+     "h": 425
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_001",
+   "name": "Cinnamoroll Trắng Xanh",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.806,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 108,
+     "y": 108,
+     "w": 468,
+     "h": 468
+    },
+    {
+     "x": 625,
+     "y": 108,
+     "w": 468,
+     "h": 468
+    },
+    {
+     "x": 108,
+     "y": 625,
+     "w": 468,
+     "h": 468
+    },
+    {
+     "x": 625,
+     "y": 625,
+     "w": 468,
+     "h": 468
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_002",
+   "name": "My Melody Nơ Hồng",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.803,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 109,
+     "y": 109,
+     "w": 470,
+     "h": 470
+    },
+    {
+     "x": 621,
+     "y": 109,
+     "w": 470,
+     "h": 470
+    },
+    {
+     "x": 109,
+     "y": 621,
+     "w": 470,
+     "h": 470
+    },
+    {
+     "x": 621,
+     "y": 621,
+     "w": 470,
+     "h": 470
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_003",
+   "name": "Sweet Photobooth Nơ Hồng",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.883,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 173,
+     "y": 174,
+     "w": 854,
+     "h": 853
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_004",
+   "name": "Photobooth Trái Tim Y2K",
+   "slots": 1,
+   "detectedCount": 2,
+   "geoCount": 1,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 20,
+     "y": 34,
+     "w": 1158,
+     "h": 1146
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_005",
+   "name": "Khung Bình Luận Locket",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_006",
+   "name": "Trend Bình Luận Minh Tuệ",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_007",
+   "name": "Khung Lốp Xe Tình Yêu",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.696,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 912
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_008",
+   "name": "Hello Kitty Hoài Niệm",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.826,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 66,
+     "y": 36,
+     "w": 501,
+     "h": 474
+    },
+    {
+     "x": 632,
+     "y": 36,
+     "w": 502,
+     "h": 474
+    },
+    {
+     "x": 66,
+     "y": 524,
+     "w": 502,
+     "h": 460
+    },
+    {
+     "x": 632,
+     "y": 524,
+     "w": 502,
+     "h": 460
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_009",
+   "name": "Khủng Long Vàng Dễ Thương",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.82,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 30,
+     "y": 55,
+     "w": 549,
+     "h": 525
+    },
+    {
+     "x": 622,
+     "y": 55,
+     "w": 550,
+     "h": 525
+    },
+    {
+     "x": 30,
+     "y": 619,
+     "w": 549,
+     "h": 535
+    },
+    {
+     "x": 622,
+     "y": 619,
+     "w": 550,
+     "h": 535
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_010",
+   "name": "Gia Đình Nhà Cá",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_011",
+   "name": "Cún Con Tiệm Bánh",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 72,
+     "w": 1200,
+     "h": 1128
+    },
+    {
+     "x": 107,
+     "y": 120,
+     "w": 479,
+     "h": 474
+    },
+    {
+     "x": 614,
+     "y": 120,
+     "w": 480,
+     "h": 474
+    },
+    {
+     "x": 107,
+     "y": 622,
+     "w": 479,
+     "h": 476
+    },
+    {
+     "x": 614,
+     "y": 623,
+     "w": 480,
+     "h": 475
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_012",
+   "name": "Gấu Bông Ngọt Ngào",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 98,
+     "y": 140,
+     "w": 467,
+     "h": 425
+    },
+    {
+     "x": 635,
+     "y": 140,
+     "w": 466,
+     "h": 425
+    },
+    {
+     "x": 98,
+     "y": 641,
+     "w": 467,
+     "h": 423
+    },
+    {
+     "x": 635,
+     "y": 640,
+     "w": 466,
+     "h": 425
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_013",
+   "name": "Locket Tự Hào Việt Nam",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 93,
+     "y": 96,
+     "w": 485,
+     "h": 463
+    },
+    {
+     "x": 625,
+     "y": 96,
+     "w": 484,
+     "h": 463
+    },
+    {
+     "x": 93,
+     "y": 611,
+     "w": 485,
+     "h": 438
+    },
+    {
+     "x": 625,
+     "y": 611,
+     "w": 484,
+     "h": 438
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_014",
+   "name": "Hello Kitty Ngọt Ngào",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.91,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 19,
+     "y": 65,
+     "w": 1177,
+     "h": 1112
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_015",
+   "name": "Khung Hello Kitty Hồng",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.895,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 116,
+     "y": 151,
+     "w": 969,
+     "h": 967
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_016",
+   "name": "Shin Chan Bút Chì",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.903,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 47,
+     "y": 56,
+     "w": 1106,
+     "h": 1089
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_017",
+   "name": "Đỏ Anh Đào Kitty & Sao",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.911,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 62,
+     "y": 61,
+     "w": 1075,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_cute_018",
+   "name": "Sinh Nhật Hello Kitty Hoài Cổ",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_pastel_001",
+   "name": "Chấm Bi Pastel Lidi",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.818,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 67,
+     "y": 65,
+     "w": 517,
+     "h": 440
+    },
+    {
+     "x": 617,
+     "y": 65,
+     "w": 517,
+     "h": 440
+    },
+    {
+     "x": 67,
+     "y": 533,
+     "w": 517,
+     "h": 440
+    },
+    {
+     "x": 617,
+     "y": 533,
+     "w": 517,
+     "h": 440
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_pastel_002",
+   "name": "Hoa Xinh Pastel Viền Xanh",
+   "slots": 1,
+   "detectedCount": 4,
+   "geoCount": 1,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 117,
+     "y": 0,
+     "w": 1083,
+     "h": 82
+    },
+    {
+     "x": 31,
+     "y": 55,
+     "w": 1141,
+     "h": 1114
+    },
+    {
+     "x": 0,
+     "y": 158,
+     "w": 34,
+     "h": 963
+    },
+    {
+     "x": 71,
+     "y": 1169,
+     "w": 1062,
+     "h": 31
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_pastel_003",
+   "name": "Mạng Nhện Đỏ Bạc",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.913,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 13,
+     "y": 21,
+     "w": 1164,
+     "h": 1146
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_pastel_004",
+   "name": "Không Gian Xanh Pastel",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.911,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 40,
+     "y": 37,
+     "w": 1120,
+     "h": 1111
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_pastel_005",
+   "name": "Ngôi Sao Hồng Pastel",
+   "slots": 1,
+   "detectedCount": 2,
+   "geoCount": 1,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 71,
+     "y": 61,
+     "w": 1078,
+     "h": 1054
+    },
+    {
+     "x": 0,
+     "y": 1034,
+     "w": 518,
+     "h": 166
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_pastel_006",
+   "name": "Hải Cẩu Dangiu",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.91,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 33,
+     "y": 27,
+     "w": 1138,
+     "h": 1152
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_pastel_007",
+   "name": "Xanh Vẽ Tay Sao Vàng",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.857,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 15,
+     "y": 13,
+     "w": 1185,
+     "h": 1137
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_pastel_008",
+   "name": "Khung Ảnh Nơ Viền Ren",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.913,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 31,
+     "y": 46,
+     "w": 1139,
+     "h": 1106
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_001",
+   "name": "Ngày Chung Đôi Wedding",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.846,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 87,
+     "y": 176,
+     "w": 497,
+     "h": 754
+    },
+    {
+     "x": 616,
+     "y": 176,
+     "w": 497,
+     "h": 754
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_002",
+   "name": "Nhật Báo Retro Lidi",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.857,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 77,
+     "y": 114,
+     "w": 503,
+     "h": 835
+    },
+    {
+     "x": 622,
+     "y": 114,
+     "w": 503,
+     "h": 835
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_003",
+   "name": "Khung Cổ Điển Viền Đậm Lidi",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.827,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 42,
+     "y": 41,
+     "w": 552,
+     "h": 472
+    },
+    {
+     "x": 606,
+     "y": 41,
+     "w": 552,
+     "h": 472
+    },
+    {
+     "x": 42,
+     "y": 525,
+     "w": 552,
+     "h": 472
+    },
+    {
+     "x": 606,
+     "y": 525,
+     "w": 552,
+     "h": 472
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_004",
+   "name": "Sổ Tay Du Lịch Cổ Điển",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 118,
+     "y": 139,
+     "w": 451,
+     "h": 425
+    },
+    {
+     "x": 630,
+     "y": 139,
+     "w": 454,
+     "h": 425
+    },
+    {
+     "x": 630,
+     "y": 625,
+     "w": 454,
+     "h": 433
+    },
+    {
+     "x": 116,
+     "y": 626,
+     "w": 452,
+     "h": 432
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_005",
+   "name": "Hoàng Kim Sang Trọng",
+   "slots": 4,
+   "detectedCount": 6,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 335,
+     "y": 0,
+     "w": 532,
+     "h": 125
+    },
+    {
+     "x": 133,
+     "y": 143,
+     "w": 409,
+     "h": 398
+    },
+    {
+     "x": 653,
+     "y": 143,
+     "w": 413,
+     "h": 398
+    },
+    {
+     "x": 137,
+     "y": 689,
+     "w": 410,
+     "h": 392
+    },
+    {
+     "x": 652,
+     "y": 689,
+     "w": 412,
+     "h": 391
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_006",
+   "name": "Pha Lê Tím Lung Linh",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 102,
+     "y": 94,
+     "w": 472,
+     "h": 467
+    },
+    {
+     "x": 630,
+     "y": 95,
+     "w": 470,
+     "h": 466
+    },
+    {
+     "x": 102,
+     "y": 624,
+     "w": 472,
+     "h": 468
+    },
+    {
+     "x": 630,
+     "y": 624,
+     "w": 470,
+     "h": 468
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_007",
+   "name": "Du Ngoạn Cổ Điển",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 108,
+     "y": 102,
+     "w": 461,
+     "h": 463
+    },
+    {
+     "x": 634,
+     "y": 102,
+     "w": 461,
+     "h": 463
+    },
+    {
+     "x": 108,
+     "y": 630,
+     "w": 460,
+     "h": 454
+    },
+    {
+     "x": 634,
+     "y": 630,
+     "w": 461,
+     "h": 455
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_008",
+   "name": "Báo Cũ Retro Vintage",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 168,
+     "y": 173,
+     "w": 395,
+     "h": 391
+    },
+    {
+     "x": 640,
+     "y": 170,
+     "w": 397,
+     "h": 392
+    },
+    {
+     "x": 168,
+     "y": 631,
+     "w": 397,
+     "h": 395
+    },
+    {
+     "x": 643,
+     "y": 632,
+     "w": 394,
+     "h": 390
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_009",
+   "name": "Chấm Bi Nâu Vintage",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 642,
+     "y": 125,
+     "w": 413,
+     "h": 425
+    },
+    {
+     "x": 144,
+     "y": 126,
+     "w": 409,
+     "h": 425
+    },
+    {
+     "x": 150,
+     "y": 620,
+     "w": 404,
+     "h": 433
+    },
+    {
+     "x": 647,
+     "y": 616,
+     "w": 415,
+     "h": 437
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_010",
+   "name": "Shinchan Bút Chì 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.805,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 78,
+     "y": 96,
+     "w": 503,
+     "h": 405
+    },
+    {
+     "x": 618,
+     "y": 96,
+     "w": 503,
+     "h": 403
+    },
+    {
+     "x": 78,
+     "y": 631,
+     "w": 503,
+     "h": 405
+    },
+    {
+     "x": 618,
+     "y": 631,
+     "w": 503,
+     "h": 405
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_011",
+   "name": "Hello Kitty Nơ Hồng 4 Ô",
+   "slots": 4,
+   "detectedCount": 7,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 629,
+     "h": 958
+    },
+    {
+     "x": 695,
+     "y": 0,
+     "w": 505,
+     "h": 150
+    },
+    {
+     "x": 119,
+     "y": 224,
+     "w": 452,
+     "h": 362
+    },
+    {
+     "x": 629,
+     "y": 224,
+     "w": 450,
+     "h": 361
+    },
+    {
+     "x": 118,
+     "y": 638,
+     "w": 454,
+     "h": 386
+    },
+    {
+     "x": 628,
+     "y": 637,
+     "w": 451,
+     "h": 386
+    },
+    {
+     "x": 168,
+     "y": 1151,
+     "w": 840,
+     "h": 49
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_012",
+   "name": "Photobooth J97 Đom Đóm",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.746,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 227,
+     "y": 284,
+     "w": 346,
+     "h": 355
+    },
+    {
+     "x": 628,
+     "y": 283,
+     "w": 347,
+     "h": 356
+    },
+    {
+     "x": 227,
+     "y": 676,
+     "w": 346,
+     "h": 391
+    },
+    {
+     "x": 626,
+     "y": 676,
+     "w": 348,
+     "h": 391
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_013",
+   "name": "Giáng Sinh Rực Rỡ 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.799,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 120,
+     "y": 126,
+     "w": 443,
+     "h": 436
+    },
+    {
+     "x": 635,
+     "y": 126,
+     "w": 444,
+     "h": 436
+    },
+    {
+     "x": 120,
+     "y": 634,
+     "w": 443,
+     "h": 445
+    },
+    {
+     "x": 636,
+     "y": 634,
+     "w": 443,
+     "h": 445
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_014",
+   "name": "My Melody & Bạn Bè 4 Ô",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 158,
+     "y": 144,
+     "w": 418,
+     "h": 427
+    },
+    {
+     "x": 620,
+     "y": 144,
+     "w": 418,
+     "h": 427
+    },
+    {
+     "x": 157,
+     "y": 618,
+     "w": 419,
+     "h": 432
+    },
+    {
+     "x": 620,
+     "y": 618,
+     "w": 416,
+     "h": 432
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_015",
+   "name": "Free Fire Huyền Thoại 4 Ô",
+   "slots": 4,
+   "detectedCount": 7,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 382,
+     "h": 770
+    },
+    {
+     "x": 415,
+     "y": 0,
+     "w": 785,
+     "h": 362
+    },
+    {
+     "x": 170,
+     "y": 214,
+     "w": 390,
+     "h": 334
+    },
+    {
+     "x": 636,
+     "y": 214,
+     "w": 391,
+     "h": 334
+    },
+    {
+     "x": 172,
+     "y": 614,
+     "w": 389,
+     "h": 337
+    },
+    {
+     "x": 636,
+     "y": 616,
+     "w": 389,
+     "h": 336
+    },
+    {
+     "x": 0,
+     "y": 775,
+     "w": 977,
+     "h": 425
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_codien_016",
+   "name": "Xuân 2027 Năm Mùi 4 Ô",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 149,
+     "y": 156,
+     "w": 364,
+     "h": 388
+    },
+    {
+     "x": 712,
+     "y": 156,
+     "w": 341,
+     "h": 365
+    },
+    {
+     "x": 118,
+     "y": 724,
+     "w": 414,
+     "h": 404
+    },
+    {
+     "x": 724,
+     "y": 761,
+     "w": 353,
+     "h": 362
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_giangsinh_001",
+   "name": "Giáng Sinh Vòng Nguyệt Quế",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 163,
+     "y": 106,
+     "w": 450,
+     "h": 451
+    },
+    {
+     "x": 642,
+     "y": 106,
+     "w": 427,
+     "h": 448
+    },
+    {
+     "x": 127,
+     "y": 596,
+     "w": 468,
+     "h": 439
+    },
+    {
+     "x": 619,
+     "y": 607,
+     "w": 439,
+     "h": 414
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_giangsinh_002",
+   "name": "Giáng Sinh Merry Christmas",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.887,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 36,
+     "y": 36,
+     "w": 1128,
+     "h": 1128
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_giangsinh_003",
+   "name": "Bánh Gừng & Kẹo Noel",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 238,
+     "y": 361,
+     "w": 320,
+     "h": 289
+    },
+    {
+     "x": 644,
+     "y": 361,
+     "w": 320,
+     "h": 289
+    },
+    {
+     "x": 239,
+     "y": 734,
+     "w": 319,
+     "h": 295
+    },
+    {
+     "x": 644,
+     "y": 734,
+     "w": 319,
+     "h": 295
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_giangsinh_004",
+   "name": "Người Tuyết & Giáng Sinh",
+   "slots": 4,
+   "detectedCount": 6,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1062
+    },
+    {
+     "x": 163,
+     "y": 178,
+     "w": 404,
+     "h": 386
+    },
+    {
+     "x": 637,
+     "y": 178,
+     "w": 404,
+     "h": 386
+    },
+    {
+     "x": 158,
+     "y": 622,
+     "w": 409,
+     "h": 389
+    },
+    {
+     "x": 637,
+     "y": 623,
+     "w": 404,
+     "h": 388
+    },
+    {
+     "x": 0,
+     "y": 1008,
+     "w": 1200,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_giangsinh_005",
+   "name": "Mùa Đông Băng Giá",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 216,
+     "y": 148,
+     "w": 348,
+     "h": 419
+    },
+    {
+     "x": 637,
+     "y": 148,
+     "w": 348,
+     "h": 419
+    },
+    {
+     "x": 216,
+     "y": 624,
+     "w": 348,
+     "h": 440
+    },
+    {
+     "x": 637,
+     "y": 624,
+     "w": 348,
+     "h": 439
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_001",
+   "name": "Bình Luận Ảnh Dìm",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_002",
+   "name": "Bình Luận Minh Tuệ",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_003",
+   "name": "Chỉ Cần Một Vết Xước",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_004",
+   "name": "Chưa Nở",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_005",
+   "name": "Đi Chụp Ảnh",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_006",
+   "name": "Đùa Nữa Mà",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_007",
+   "name": "Bật Flash",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_008",
+   "name": "Phải Luôn Tử Tế",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_009",
+   "name": "Lên Post Ngay",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_010",
+   "name": "SIUUU Ronaldo",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_011",
+   "name": "Bình Luận Sơn Tùng",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_012",
+   "name": "Bình Luận Xinh Quá",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_013",
+   "name": "Poster Chị Chị Em Em 3",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.9,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 136,
+     "y": 74,
+     "w": 929,
+     "h": 923
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_014",
+   "name": "Bảng Tin Khẩn",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_015",
+   "name": "Bình Luận Được Ghim",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_016",
+   "name": "Camera An Ninh",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_017",
+   "name": "Chat Nhóm Leak",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_018",
+   "name": "Giáo Viên Chấm Bài",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_019",
+   "name": "Hóa Đơn Đi Chơi",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_020",
+   "name": "Nhiệm Vụ Hôm Nay",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_021",
+   "name": "Thông Báo Ngân Hàng",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_022",
+   "name": "Vé Giữ Xe",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_trend_023",
+   "name": "Vở Học Sinh",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_mauanh_001",
+   "name": "Hiệu Ứng Ấm Áp",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_002",
+   "name": "Hiệu Ứng Ấm Mật Ong",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_003",
+   "name": "Hiệu Ứng Blue Hour",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_004",
+   "name": "Hiệu Ứng Cổ Điển",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_005",
+   "name": "Hiệu Ứng Đêm Xanh",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_006",
+   "name": "Hiệu Ứng Film",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_007",
+   "name": "Hiệu Ứng Film Nâu",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_008",
+   "name": "Hiệu Ứng Hồng Sữa",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_009",
+   "name": "Hiệu Ứng Lộ Sáng Film",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_010",
+   "name": "Hiệu Ứng Mát Lạnh",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_011",
+   "name": "Hiệu Ứng Matcha",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_012",
+   "name": "Hiệu Ứng Matte",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_013",
+   "name": "Hiệu Ứng Phai Nhạt",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_014",
+   "name": "Hiệu Ứng Pastel",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_015",
+   "name": "Hiệu Ứng Teal & Cam",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_016",
+   "name": "Hiệu Ứng Tím Y2K",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_017",
+   "name": "Hiệu Ứng Trắng Đen",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_018",
+   "name": "Hiệu Ứng Tương Phản",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_mauanh_019",
+   "name": "Hiệu Ứng Xanh Film",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_1o_001",
+   "name": "99% Cơ Thể Là Ngại",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_002",
+   "name": "Hello Kitty & Ngôi Sao",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.907,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 62,
+     "y": 61,
+     "w": 1074,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_003",
+   "name": "Ảnh Thờ Hài Hước",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.989,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_004",
+   "name": "Bạn Là Gì Mà Tôi Bận Tâm",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_005",
+   "name": "Camera iPhone",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.967,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_006",
+   "name": "Máy Ảnh Fuji",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.895,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 37,
+     "y": 182,
+     "w": 1126,
+     "h": 847
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_007",
+   "name": "Thẻ Bo Góc Card",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.987,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_008",
+   "name": "Chưa Sớm Đâu",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_009",
+   "name": "Chương Cuối",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.899,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 47,
+     "y": 126,
+     "w": 1106,
+     "h": 682
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_010",
+   "name": "Khung Sắc Màu",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.897,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 110,
+     "y": 127,
+     "w": 943,
+     "h": 953
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_011",
+   "name": "Khung Cute Pastel",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_012",
+   "name": "Đếch Quan Tâm",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_013",
+   "name": "Denim Xé Viền",
+   "slots": 1,
+   "detectedCount": 3,
+   "geoCount": 1,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 546,
+     "y": 0,
+     "w": 654,
+     "h": 224
+    },
+    {
+     "x": 181,
+     "y": 115,
+     "w": 900,
+     "h": 913
+    },
+    {
+     "x": 174,
+     "y": 1108,
+     "w": 751,
+     "h": 92
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_014",
+   "name": "Đĩa Nhạc Vinyl",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.868,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 246,
+     "y": 255,
+     "w": 746,
+     "h": 741
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_015",
+   "name": "Faker T1 Huyền Thoại",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.97,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_016",
+   "name": "Phim Hoài Niệm",
+   "slots": 1,
+   "detectedCount": 3,
+   "geoCount": 1,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 172,
+     "h": 533
+    },
+    {
+     "x": 757,
+     "y": 0,
+     "w": 443,
+     "h": 348
+    },
+    {
+     "x": 158,
+     "y": 121,
+     "w": 924,
+     "h": 994
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_017",
+   "name": "Khung Cổ Điển PB",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.913,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 2,
+     "y": 17,
+     "w": 1194,
+     "h": 1181
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_018",
+   "name": "Hàn Toàn",
+   "slots": 1,
+   "detectedCount": 3,
+   "geoCount": 2,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 198,
+     "y": 128,
+     "w": 274,
+     "h": 279
+    },
+    {
+     "x": 132,
+     "y": 196,
+     "w": 276,
+     "h": 281
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_019",
+   "name": "Hello Kitty Hồng Pastel",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.895,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 116,
+     "y": 151,
+     "w": 969,
+     "h": 967
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_020",
+   "name": "Hello Kitty Ngọt Ngào",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.912,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 19,
+     "y": 66,
+     "w": 1178,
+     "h": 1112
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_021",
+   "name": "Hoa Pastel Viền Xanh",
+   "slots": 1,
+   "detectedCount": 4,
+   "geoCount": 1,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 117,
+     "y": 0,
+     "w": 1083,
+     "h": 82
+    },
+    {
+     "x": 31,
+     "y": 56,
+     "w": 1141,
+     "h": 1113
+    },
+    {
+     "x": 0,
+     "y": 158,
+     "w": 33,
+     "h": 963
+    },
+    {
+     "x": 71,
+     "y": 1170,
+     "w": 1061,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_022",
+   "name": "Hoàng Tử Ấm Áp",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_023",
+   "name": "Hồi Chiều Trời Mưa",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.888,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 122,
+     "y": 124,
+     "w": 958,
+     "h": 557
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_024",
+   "name": "Khung Instagram",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.898,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 41,
+     "y": 148,
+     "w": 1118,
+     "h": 767
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_025",
+   "name": "Khung Màn Hình iPhone",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.984,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_026",
+   "name": "Khó Dỗ Dành",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_027",
+   "name": "Không Buông",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.974,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_028",
+   "name": "Không Cần Ai Duyệt",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_029",
+   "name": "Không Gian Xanh Pastel",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.911,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 40,
+     "y": 37,
+     "w": 1120,
+     "h": 1111
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_030",
+   "name": "Không Tin Đàn Ông",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_031",
+   "name": "Kỷ Niệm Tươi Đẹp",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.879,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 30,
+     "y": 324,
+     "w": 1140,
+     "h": 668
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_032",
+   "name": "Locket Camera",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.97,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_033",
+   "name": "Lỗi Của Tao À",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_034",
+   "name": "Yêu Em Nhiều",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.87,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 45,
+     "y": 414,
+     "w": 1110,
+     "h": 662
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_035",
+   "name": "Luffy One Piece",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.982,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_036",
+   "name": "Mất Tín Hiệu",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.906,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 62,
+     "y": 48,
+     "w": 1070,
+     "h": 998
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_037",
+   "name": "Mặt Mộc Tự Tin",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.977,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_038",
+   "name": "Màn Hình Máy Tính",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.986,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_039",
+   "name": "Mê Con Điên",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_040",
+   "name": "Meme Mèo Bựa",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.965,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_041",
+   "name": "Menu iOS",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.889,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 179,
+     "y": 79,
+     "w": 842,
+     "h": 827
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_042",
+   "name": "Meow Dễ Thương",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_043",
+   "name": "Messi Huyền Thoại",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.941,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_044",
+   "name": "Mét 5 Mà Cái Tôi 5m1",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_045",
+   "name": "Mở Lòng Lần Nào Đau Lần Đó",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_046",
+   "name": "Tranh Mona Lisa",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.962,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_047",
+   "name": "Nền Mưa Buồn",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_048",
+   "name": "Ngôi Sao Hồng Pastel",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.906,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 71,
+     "y": 60,
+     "w": 1078,
+     "h": 1056
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_049",
+   "name": "Nói Không Buồn Là Nói Dối",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_050",
+   "name": "Ôi Tình Yêu",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.863,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 94,
+     "y": 412,
+     "w": 1011,
+     "h": 690
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_051",
+   "name": "Ông Trời Thật Bất Công",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_052",
+   "name": "Pastel Sợ Hải Cẩu",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.911,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 33,
+     "y": 28,
+     "w": 1138,
+     "h": 1151
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_053",
+   "name": "Pastel Viền Ren",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.914,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 31,
+     "y": 47,
+     "w": 1139,
+     "h": 1106
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_054",
+   "name": "Photobooth Cute 1 Ô",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.883,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 173,
+     "y": 174,
+     "w": 854,
+     "h": 853
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_055",
+   "name": "Khung PTB Tối Giản",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.882,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 122,
+     "y": 176,
+     "w": 958,
+     "h": 825
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_056",
+   "name": "Ronaldo Nâng Cúp",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.974,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_057",
+   "name": "Ngôi Sao Nền Trắng",
+   "slots": 1,
+   "detectedCount": 0,
+   "geoCount": 1,
+   "class": "opaque"
+  },
+  {
+   "id": "b1spotobot_1o_058",
+   "name": "Self Love",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.906,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 41,
+     "y": 98,
+     "w": 1136,
+     "h": 1078
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_059",
+   "name": "Shin Chan Cậu Bé Bút Chì",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.908,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 48,
+     "y": 56,
+     "w": 1106,
+     "h": 1090
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_060",
+   "name": "Sinh Nhật Hello Kitty",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_061",
+   "name": "Sống Basic",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_062",
+   "name": "Mạng Nhện Đỏ",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.913,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 13,
+     "y": 21,
+     "w": 1163,
+     "h": 1146
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_063",
+   "name": "Spotify Hồng",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.975,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_064",
+   "name": "Spotify PC",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.975,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_065",
+   "name": "Tao Sống Sao",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_066",
+   "name": "Thế Giới Của Hai Ta",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.877,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 30,
+     "y": 324,
+     "w": 1140,
+     "h": 729
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_067",
+   "name": "Thể Hình Gym",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.96,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_068",
+   "name": "Thiếu Vắng Ngọt Ngào Của Em",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_069",
+   "name": "Thư Tình 1 Ô",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.99,
+   "class": "aligned"
+  },
+  {
+   "id": "b1spotobot_1o_070",
+   "name": "Màn Hình Tivi",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.907,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 62,
+     "y": 103,
+     "w": 1076,
+     "h": 806
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_071",
+   "name": "Tuyệt Vọng",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_072",
+   "name": "Ước Gì Buồn Cũng Ra Tiền",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_073",
+   "name": "Xanh Vẽ Tay Sao Vàng",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.858,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 14,
+     "y": 13,
+     "w": 1186,
+     "h": 1137
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_074",
+   "name": "Xinh Gái Tinh Quái",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_075",
+   "name": "Y2K Bạc Hologram",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.898,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 122,
+     "y": 104,
+     "w": 983,
+     "h": 992
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_1o_076",
+   "name": "Yêu Giấu Không Đòi Ghen",
+   "slots": 1,
+   "detectedCount": 1,
+   "geoCount": 1,
+   "meanIou": 0.916,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_001",
+   "name": "Khung Đôi Ảnh Cổ",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.839,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 589,
+     "y": 2,
+     "w": 611,
+     "h": 741
+    },
+    {
+     "x": 90,
+     "y": 559,
+     "w": 585,
+     "h": 641
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_002",
+   "name": "Khung Đôi Ảnh Đẹp",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.756,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 362,
+     "y": 210,
+     "w": 495,
+     "h": 311
+    },
+    {
+     "x": 362,
+     "y": 669,
+     "w": 495,
+     "h": 313
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_003",
+   "name": "Camera Pic 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.79,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 541,
+     "y": 65,
+     "w": 489,
+     "h": 510
+    },
+    {
+     "x": 481,
+     "y": 589,
+     "w": 507,
+     "h": 491
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_004",
+   "name": "Cưới Chạy Vespa 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.65,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 391,
+     "y": 306,
+     "w": 178,
+     "h": 250
+    },
+    {
+     "x": 595,
+     "y": 331,
+     "w": 188,
+     "h": 252
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_005",
+   "name": "Đi Chơi Thôi 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.837,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 162,
+     "y": 61,
+     "w": 871,
+     "h": 476
+    },
+    {
+     "x": 162,
+     "y": 599,
+     "w": 872,
+     "h": 433
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_006",
+   "name": "Điều Em Ước Ao 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.826,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 120,
+     "y": 176,
+     "w": 1031,
+     "h": 984
+    },
+    {
+     "x": 120,
+     "y": 756,
+     "w": 456,
+     "h": 405
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_007",
+   "name": "Khi Em Vắng 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.836,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 30,
+     "y": 257,
+     "w": 555,
+     "h": 692
+    },
+    {
+     "x": 613,
+     "y": 257,
+     "w": 557,
+     "h": 692
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_008",
+   "name": "Khi Tình Yêu Đến",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.821,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 598,
+     "h": 478
+    },
+    {
+     "x": 602,
+     "y": 0,
+     "w": 598,
+     "h": 478
+    },
+    {
+     "x": 0,
+     "y": 726,
+     "w": 598,
+     "h": 474
+    },
+    {
+     "x": 602,
+     "y": 726,
+     "w": 598,
+     "h": 474
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_009",
+   "name": "Kỷ Niệm Đôi 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.657,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 39,
+     "y": 506,
+     "w": 938,
+     "h": 645
+    },
+    {
+     "x": 1001,
+     "y": 506,
+     "w": 163,
+     "h": 304
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_010",
+   "name": "Lên Đồ 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.853,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 53,
+     "y": 65,
+     "w": 576,
+     "h": 637
+    },
+    {
+     "x": 460,
+     "y": 412,
+     "w": 677,
+     "h": 661
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_011",
+   "name": "Bưu Thiếp Tình Yêu 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.802,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 280,
+     "y": 194,
+     "w": 621,
+     "h": 396
+    },
+    {
+     "x": 280,
+     "y": 595,
+     "w": 621,
+     "h": 395
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_012",
+   "name": "Máy Ảnh Đôi 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.79,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 135,
+     "y": 240,
+     "w": 429,
+     "h": 360
+    },
+    {
+     "x": 321,
+     "y": 619,
+     "w": 488,
+     "h": 412
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_013",
+   "name": "Giáng Sinh 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.803,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 127,
+     "y": 118,
+     "w": 404,
+     "h": 511
+    },
+    {
+     "x": 607,
+     "y": 454,
+     "w": 395,
+     "h": 516
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_014",
+   "name": "Khỉ Con Đáng Yêu 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.742,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 662,
+     "y": 113,
+     "w": 268,
+     "h": 328
+    },
+    {
+     "x": 360,
+     "y": 140,
+     "w": 247,
+     "h": 317
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_015",
+   "name": "Outfit Check 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.807,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 59,
+     "y": 72,
+     "w": 598,
+     "h": 1052
+    },
+    {
+     "x": 725,
+     "y": 427,
+     "w": 419,
+     "h": 419
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_016",
+   "name": "Polaroid Vintage 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.836,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 114,
+     "y": 168,
+     "w": 490,
+     "h": 661
+    },
+    {
+     "x": 600,
+     "y": 283,
+     "w": 517,
+     "h": 666
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_017",
+   "name": "Soulmate 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.714,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 201,
+     "y": 354,
+     "w": 556,
+     "h": 757
+    },
+    {
+     "x": 412,
+     "y": 854,
+     "w": 334,
+     "h": 210
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_018",
+   "name": "Tháng Ngày Bên Nhau 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.711,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 43,
+     "y": 514,
+     "w": 853,
+     "h": 495
+    },
+    {
+     "x": 921,
+     "y": 516,
+     "w": 229,
+     "h": 493
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_019",
+   "name": "The Love 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.751,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 46,
+     "y": 364,
+     "w": 694,
+     "h": 463
+    },
+    {
+     "x": 775,
+     "y": 707,
+     "w": 380,
+     "h": 364
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_020",
+   "name": "Thư Tình 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.744,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 257,
+     "y": 319,
+     "w": 316,
+     "h": 365
+    },
+    {
+     "x": 486,
+     "y": 630,
+     "w": 425,
+     "h": 322
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_2o_021",
+   "name": "Tin Nóng 2 Ô",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.805,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 18,
+     "y": 160,
+     "w": 1003,
+     "h": 822
+    },
+    {
+     "x": 683,
+     "y": 653,
+     "w": 479,
+     "h": 439
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_001",
+   "name": "Giáng Sinh 3 Ô Mẫu 1",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.775,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 115,
+     "y": 286,
+     "w": 970,
+     "h": 377
+    },
+    {
+     "x": 44,
+     "y": 706,
+     "w": 538,
+     "h": 402
+    },
+    {
+     "x": 614,
+     "y": 706,
+     "w": 541,
+     "h": 402
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_002",
+   "name": "Giáng Sinh 3 Ô Mẫu 2",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.789,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 58,
+     "y": 157,
+     "w": 1084,
+     "h": 419
+    },
+    {
+     "x": 51,
+     "y": 664,
+     "w": 519,
+     "h": 393
+    },
+    {
+     "x": 617,
+     "y": 664,
+     "w": 532,
+     "h": 393
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_003",
+   "name": "Giáng Sinh 3 Ô Mẫu 3",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.735,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 28,
+     "y": 317,
+     "w": 1142,
+     "h": 312
+    },
+    {
+     "x": 28,
+     "y": 654,
+     "w": 558,
+     "h": 455
+    },
+    {
+     "x": 613,
+     "y": 653,
+     "w": 557,
+     "h": 456
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_004",
+   "name": "Da Báo Cá Tính 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.764,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 337,
+     "y": 96,
+     "w": 526,
+     "h": 300
+    },
+    {
+     "x": 337,
+     "y": 416,
+     "w": 526,
+     "h": 296
+    },
+    {
+     "x": 337,
+     "y": 734,
+     "w": 526,
+     "h": 301
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_005",
+   "name": "Trái Cây Cute 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.566,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 479,
+     "y": 316,
+     "w": 173,
+     "h": 162
+    },
+    {
+     "x": 666,
+     "y": 670,
+     "w": 204,
+     "h": 168
+    },
+    {
+     "x": 320,
+     "y": 720,
+     "w": 212,
+     "h": 186
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_006",
+   "name": "Google Search 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.742,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 60,
+     "y": 439,
+     "w": 334,
+     "h": 414
+    },
+    {
+     "x": 433,
+     "y": 439,
+     "w": 334,
+     "h": 414
+    },
+    {
+     "x": 806,
+     "y": 439,
+     "w": 335,
+     "h": 414
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_007",
+   "name": "Hẹn Nha 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.804,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 606,
+     "y": 91,
+     "w": 515,
+     "h": 474
+    },
+    {
+     "x": 47,
+     "y": 275,
+     "w": 546,
+     "h": 607
+    },
+    {
+     "x": 604,
+     "y": 628,
+     "w": 510,
+     "h": 469
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_008",
+   "name": "Hội Bạn Thân 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.805,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 55,
+     "y": 214,
+     "w": 450,
+     "h": 852
+    },
+    {
+     "x": 552,
+     "y": 212,
+     "w": 583,
+     "h": 402
+    },
+    {
+     "x": 547,
+     "y": 656,
+     "w": 598,
+     "h": 406
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_009",
+   "name": "Love So Much 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.705,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 164,
+     "y": 382,
+     "w": 576,
+     "h": 436
+    },
+    {
+     "x": 509,
+     "y": 653,
+     "w": 336,
+     "h": 338
+    },
+    {
+     "x": 834,
+     "y": 656,
+     "w": 308,
+     "h": 331
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_010",
+   "name": "Memory 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.715,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 81,
+     "y": 412,
+     "w": 298,
+     "h": 304
+    },
+    {
+     "x": 452,
+     "y": 412,
+     "w": 298,
+     "h": 306
+    },
+    {
+     "x": 821,
+     "y": 412,
+     "w": 300,
+     "h": 304
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_011",
+   "name": "Một Hai Ba Chụp 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.788,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 144,
+     "y": 155,
+     "w": 912,
+     "h": 300
+    },
+    {
+     "x": 144,
+     "y": 468,
+     "w": 912,
+     "h": 300
+    },
+    {
+     "x": 144,
+     "y": 780,
+     "w": 912,
+     "h": 300
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_012",
+   "name": "Ngày Mai Tươi Sáng 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.792,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 62,
+     "y": 229,
+     "w": 345,
+     "h": 664
+    },
+    {
+     "x": 428,
+     "y": 229,
+     "w": 345,
+     "h": 664
+    },
+    {
+     "x": 795,
+     "y": 229,
+     "w": 345,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_013",
+   "name": "iPhone Photo 3 Ô",
+   "slots": 3,
+   "detectedCount": 4,
+   "geoCount": 3,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 386,
+     "y": 175,
+     "w": 419,
+     "h": 292
+    },
+    {
+     "x": 386,
+     "y": 483,
+     "w": 419,
+     "h": 288
+    },
+    {
+     "x": 386,
+     "y": 787,
+     "w": 409,
+     "h": 264
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_014",
+   "name": "Photo Dump 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.766,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 764,
+     "y": 108,
+     "w": 371,
+     "h": 390
+    },
+    {
+     "x": 65,
+     "y": 158,
+     "w": 629,
+     "h": 802
+    },
+    {
+     "x": 762,
+     "y": 647,
+     "w": 368,
+     "h": 382
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_015",
+   "name": "Polaroid 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.63,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 521,
+     "y": 306,
+     "w": 250,
+     "h": 251
+    },
+    {
+     "x": 535,
+     "y": 564,
+     "w": 252,
+     "h": 252
+    },
+    {
+     "x": 552,
+     "y": 823,
+     "w": 252,
+     "h": 252
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_016",
+   "name": "Polaroid Cổ Điển 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.628,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 356,
+     "y": 428,
+     "w": 239,
+     "h": 204
+    },
+    {
+     "x": 626,
+     "y": 461,
+     "w": 238,
+     "h": 238
+    },
+    {
+     "x": 446,
+     "y": 685,
+     "w": 259,
+     "h": 246
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_017",
+   "name": "Taste of Love 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.812,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 162,
+     "y": 41,
+     "w": 830,
+     "h": 533
+    },
+    {
+     "x": 14,
+     "y": 575,
+     "w": 565,
+     "h": 454
+    },
+    {
+     "x": 599,
+     "y": 575,
+     "w": 576,
+     "h": 458
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_018",
+   "name": "Đĩa Vinyl 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.75,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 542,
+     "y": 44,
+     "w": 416,
+     "h": 412
+    },
+    {
+     "x": 743,
+     "y": 516,
+     "w": 413,
+     "h": 410
+    },
+    {
+     "x": 277,
+     "y": 692,
+     "w": 414,
+     "h": 412
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_3o_019",
+   "name": "We Are Friends 3 Ô",
+   "slots": 3,
+   "detectedCount": 3,
+   "geoCount": 3,
+   "meanIou": 0.806,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 245,
+     "y": 61,
+     "w": 689,
+     "h": 480
+    },
+    {
+     "x": 58,
+     "y": 523,
+     "w": 528,
+     "h": 419
+    },
+    {
+     "x": 607,
+     "y": 523,
+     "w": 530,
+     "h": 420
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_001",
+   "name": "Life 4Cut Cổ Điển",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.769,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 136,
+     "y": 221,
+     "w": 438,
+     "h": 353
+    },
+    {
+     "x": 626,
+     "y": 221,
+     "w": 438,
+     "h": 353
+    },
+    {
+     "x": 136,
+     "y": 626,
+     "w": 438,
+     "h": 353
+    },
+    {
+     "x": 626,
+     "y": 626,
+     "w": 438,
+     "h": 353
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_002",
+   "name": "Berry Days 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.8,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 89,
+     "y": 97,
+     "w": 479,
+     "h": 469
+    },
+    {
+     "x": 634,
+     "y": 97,
+     "w": 479,
+     "h": 469
+    },
+    {
+     "x": 89,
+     "y": 619,
+     "w": 479,
+     "h": 478
+    },
+    {
+     "x": 634,
+     "y": 619,
+     "w": 479,
+     "h": 478
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_003",
+   "name": "Chấm Bi 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.803,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 65,
+     "y": 93,
+     "w": 499,
+     "h": 461
+    },
+    {
+     "x": 636,
+     "y": 92,
+     "w": 500,
+     "h": 461
+    },
+    {
+     "x": 65,
+     "y": 637,
+     "w": 499,
+     "h": 461
+    },
+    {
+     "x": 636,
+     "y": 637,
+     "w": 501,
+     "h": 461
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_004",
+   "name": "Chấm Bi Đen 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.814,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 47,
+     "y": 58,
+     "w": 531,
+     "h": 498
+    },
+    {
+     "x": 622,
+     "y": 58,
+     "w": 531,
+     "h": 498
+    },
+    {
+     "x": 47,
+     "y": 579,
+     "w": 531,
+     "h": 499
+    },
+    {
+     "x": 622,
+     "y": 579,
+     "w": 531,
+     "h": 499
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_005",
+   "name": "Bảng Màu Noel 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.805,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 66,
+     "y": 94,
+     "w": 515,
+     "h": 436
+    },
+    {
+     "x": 620,
+     "y": 91,
+     "w": 522,
+     "h": 438
+    },
+    {
+     "x": 46,
+     "y": 572,
+     "w": 532,
+     "h": 431
+    },
+    {
+     "x": 616,
+     "y": 572,
+     "w": 529,
+     "h": 430
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_006",
+   "name": "Denim Xé 2x2",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.799,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 83,
+     "y": 71,
+     "w": 475,
+     "h": 478
+    },
+    {
+     "x": 641,
+     "y": 74,
+     "w": 478,
+     "h": 469
+    },
+    {
+     "x": 649,
+     "y": 618,
+     "w": 475,
+     "h": 503
+    },
+    {
+     "x": 82,
+     "y": 629,
+     "w": 485,
+     "h": 484
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_007",
+   "name": "Dream Cream 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.747,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 319,
+     "y": 158,
+     "w": 328,
+     "h": 449
+    },
+    {
+     "x": 676,
+     "y": 158,
+     "w": 331,
+     "h": 449
+    },
+    {
+     "x": 319,
+     "y": 634,
+     "w": 328,
+     "h": 447
+    },
+    {
+     "x": 676,
+     "y": 634,
+     "w": 331,
+     "h": 447
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_008",
+   "name": "Equinox 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.806,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 40,
+     "y": 114,
+     "w": 541,
+     "h": 401
+    },
+    {
+     "x": 618,
+     "y": 114,
+     "w": 541,
+     "h": 401
+    },
+    {
+     "x": 38,
+     "y": 553,
+     "w": 542,
+     "h": 472
+    },
+    {
+     "x": 613,
+     "y": 551,
+     "w": 552,
+     "h": 403
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_009",
+   "name": "Fairy Film 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.787,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 146,
+     "y": 133,
+     "w": 439,
+     "h": 410
+    },
+    {
+     "x": 614,
+     "y": 133,
+     "w": 438,
+     "h": 410
+    },
+    {
+     "x": 146,
+     "y": 569,
+     "w": 439,
+     "h": 418
+    },
+    {
+     "x": 614,
+     "y": 569,
+     "w": 438,
+     "h": 418
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_010",
+   "name": "Cuộn Phim 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.811,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 63,
+     "y": 63,
+     "w": 522,
+     "h": 522
+    },
+    {
+     "x": 614,
+     "y": 63,
+     "w": 523,
+     "h": 522
+    },
+    {
+     "x": 63,
+     "y": 621,
+     "w": 522,
+     "h": 520
+    },
+    {
+     "x": 614,
+     "y": 621,
+     "w": 523,
+     "h": 520
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_011",
+   "name": "Foto Lush 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.805,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 50,
+     "y": 106,
+     "w": 534,
+     "h": 475
+    },
+    {
+     "x": 616,
+     "y": 106,
+     "w": 534,
+     "h": 475
+    },
+    {
+     "x": 50,
+     "y": 619,
+     "w": 534,
+     "h": 475
+    },
+    {
+     "x": 616,
+     "y": 619,
+     "w": 534,
+     "h": 475
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_012",
+   "name": "Happy Birthday 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.792,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 63,
+     "y": 156,
+     "w": 508,
+     "h": 455
+    },
+    {
+     "x": 631,
+     "y": 155,
+     "w": 506,
+     "h": 454
+    },
+    {
+     "x": 63,
+     "y": 672,
+     "w": 508,
+     "h": 448
+    },
+    {
+     "x": 630,
+     "y": 672,
+     "w": 508,
+     "h": 448
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_013",
+   "name": "Happy Snap 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.801,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 78,
+     "y": 70,
+     "w": 493,
+     "h": 487
+    },
+    {
+     "x": 631,
+     "y": 71,
+     "w": 492,
+     "h": 486
+    },
+    {
+     "x": 78,
+     "y": 625,
+     "w": 494,
+     "h": 490
+    },
+    {
+     "x": 631,
+     "y": 625,
+     "w": 492,
+     "h": 490
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_014",
+   "name": "Hologram 4Cut",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.802,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 626,
+     "y": 56,
+     "w": 517,
+     "h": 512
+    },
+    {
+     "x": 67,
+     "y": 77,
+     "w": 500,
+     "h": 494
+    },
+    {
+     "x": 80,
+     "y": 620,
+     "w": 488,
+     "h": 533
+    },
+    {
+     "x": 630,
+     "y": 624,
+     "w": 512,
+     "h": 479
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_015",
+   "name": "I Love You 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.761,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 124,
+     "y": 161,
+     "w": 552,
+     "h": 344
+    },
+    {
+     "x": 703,
+     "y": 294,
+     "w": 395,
+     "h": 268
+    },
+    {
+     "x": 162,
+     "y": 598,
+     "w": 341,
+     "h": 346
+    },
+    {
+     "x": 536,
+     "y": 606,
+     "w": 548,
+     "h": 343
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_016",
+   "name": "Inspire Arena 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.815,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 50,
+     "y": 37,
+     "w": 536,
+     "h": 468
+    },
+    {
+     "x": 611,
+     "y": 44,
+     "w": 538,
+     "h": 460
+    },
+    {
+     "x": 53,
+     "y": 528,
+     "w": 534,
+     "h": 422
+    },
+    {
+     "x": 608,
+     "y": 526,
+     "w": 540,
+     "h": 520
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_017",
+   "name": "Likeble 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.808,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 49,
+     "y": 77,
+     "w": 527,
+     "h": 435
+    },
+    {
+     "x": 624,
+     "y": 77,
+     "w": 527,
+     "h": 435
+    },
+    {
+     "x": 49,
+     "y": 561,
+     "w": 527,
+     "h": 435
+    },
+    {
+     "x": 624,
+     "y": 561,
+     "w": 526,
+     "h": 435
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_018",
+   "name": "Merry Christmas 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.776,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 119,
+     "y": 170,
+     "w": 410,
+     "h": 416
+    },
+    {
+     "x": 586,
+     "y": 181,
+     "w": 380,
+     "h": 390
+    },
+    {
+     "x": 572,
+     "y": 630,
+     "w": 407,
+     "h": 416
+    },
+    {
+     "x": 130,
+     "y": 641,
+     "w": 384,
+     "h": 389
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_019",
+   "name": "Mimi Cute 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.789,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 70,
+     "y": 160,
+     "w": 511,
+     "h": 427
+    },
+    {
+     "x": 619,
+     "y": 160,
+     "w": 511,
+     "h": 427
+    },
+    {
+     "x": 70,
+     "y": 624,
+     "w": 511,
+     "h": 386
+    },
+    {
+     "x": 619,
+     "y": 624,
+     "w": 511,
+     "h": 386
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_020",
+   "name": "My Vault 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.778,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 132,
+     "y": 205,
+     "w": 453,
+     "h": 390
+    },
+    {
+     "x": 616,
+     "y": 205,
+     "w": 452,
+     "h": 389
+    },
+    {
+     "x": 133,
+     "y": 621,
+     "w": 452,
+     "h": 417
+    },
+    {
+     "x": 616,
+     "y": 621,
+     "w": 452,
+     "h": 417
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_021",
+   "name": "Razzle 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.809,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 37,
+     "y": 76,
+     "w": 547,
+     "h": 398
+    },
+    {
+     "x": 617,
+     "y": 76,
+     "w": 546,
+     "h": 398
+    },
+    {
+     "x": 37,
+     "y": 510,
+     "w": 547,
+     "h": 469
+    },
+    {
+     "x": 624,
+     "y": 512,
+     "w": 534,
+     "h": 392
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_022",
+   "name": "Giấy Xé 4Cut",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.799,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 78,
+     "y": 61,
+     "w": 468,
+     "h": 484
+    },
+    {
+     "x": 648,
+     "y": 59,
+     "w": 473,
+     "h": 485
+    },
+    {
+     "x": 85,
+     "y": 625,
+     "w": 463,
+     "h": 492
+    },
+    {
+     "x": 653,
+     "y": 618,
+     "w": 475,
+     "h": 499
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_023",
+   "name": "Scrapbook 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.76,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 115,
+     "y": 88,
+     "w": 413,
+     "h": 370
+    },
+    {
+     "x": 664,
+     "y": 131,
+     "w": 406,
+     "h": 360
+    },
+    {
+     "x": 131,
+     "y": 664,
+     "w": 404,
+     "h": 360
+    },
+    {
+     "x": 650,
+     "y": 664,
+     "w": 418,
+     "h": 371
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_024",
+   "name": "Scrapbook Đỏ 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.733,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 281,
+     "y": 173,
+     "w": 302,
+     "h": 386
+    },
+    {
+     "x": 634,
+     "y": 174,
+     "w": 302,
+     "h": 385
+    },
+    {
+     "x": 282,
+     "y": 600,
+     "w": 301,
+     "h": 384
+    },
+    {
+     "x": 634,
+     "y": 600,
+     "w": 302,
+     "h": 384
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_025",
+   "name": "Scrapbook Giấy Xé 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.789,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 98,
+     "y": 109,
+     "w": 457,
+     "h": 455
+    },
+    {
+     "x": 646,
+     "y": 107,
+     "w": 461,
+     "h": 456
+    },
+    {
+     "x": 98,
+     "y": 642,
+     "w": 460,
+     "h": 458
+    },
+    {
+     "x": 649,
+     "y": 643,
+     "w": 457,
+     "h": 454
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_026",
+   "name": "Shin Chan 4 Ô Mẫu 1",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.798,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 73,
+     "y": 124,
+     "w": 503,
+     "h": 472
+    },
+    {
+     "x": 625,
+     "y": 124,
+     "w": 500,
+     "h": 470
+    },
+    {
+     "x": 73,
+     "y": 643,
+     "w": 502,
+     "h": 468
+    },
+    {
+     "x": 625,
+     "y": 644,
+     "w": 500,
+     "h": 467
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_027",
+   "name": "Shin Chan 4 Ô Mẫu 2",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.797,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 68,
+     "y": 116,
+     "w": 505,
+     "h": 454
+    },
+    {
+     "x": 625,
+     "y": 118,
+     "w": 505,
+     "h": 454
+    },
+    {
+     "x": 68,
+     "y": 625,
+     "w": 505,
+     "h": 451
+    },
+    {
+     "x": 626,
+     "y": 625,
+     "w": 504,
+     "h": 451
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_028",
+   "name": "Shin Chan 4 Ô Mẫu 3",
+   "slots": 4,
+   "detectedCount": 5,
+   "geoCount": 4,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "x": 76,
+     "y": 132,
+     "w": 484,
+     "h": 436
+    },
+    {
+     "x": 613,
+     "y": 132,
+     "w": 509,
+     "h": 434
+    },
+    {
+     "x": 76,
+     "y": 640,
+     "w": 482,
+     "h": 421
+    },
+    {
+     "x": 613,
+     "y": 638,
+     "w": 509,
+     "h": 422
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_029",
+   "name": "Sky Diary 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.798,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 84,
+     "y": 78,
+     "w": 482,
+     "h": 485
+    },
+    {
+     "x": 635,
+     "y": 78,
+     "w": 482,
+     "h": 486
+    },
+    {
+     "x": 84,
+     "y": 630,
+     "w": 482,
+     "h": 476
+    },
+    {
+     "x": 635,
+     "y": 630,
+     "w": 482,
+     "h": 476
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_030",
+   "name": "Smile 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.808,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 59,
+     "y": 103,
+     "w": 524,
+     "h": 473
+    },
+    {
+     "x": 616,
+     "y": 104,
+     "w": 523,
+     "h": 475
+    },
+    {
+     "x": 54,
+     "y": 612,
+     "w": 529,
+     "h": 475
+    },
+    {
+     "x": 613,
+     "y": 612,
+     "w": 534,
+     "h": 476
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_031",
+   "name": "So Cool 4 Ô",
+   "slots": 5,
+   "detectedCount": 4,
+   "geoCount": 5,
+   "class": "count_mismatch",
+   "detected": [
+    {
+     "x": 84,
+     "y": 77,
+     "w": 464,
+     "h": 472
+    },
+    {
+     "x": 653,
+     "y": 77,
+     "w": 462,
+     "h": 472
+    },
+    {
+     "x": 84,
+     "y": 652,
+     "w": 464,
+     "h": 471
+    },
+    {
+     "x": 653,
+     "y": 652,
+     "w": 462,
+     "h": 471
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_032",
+   "name": "Soulmate Film 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.783,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 62,
+     "y": 188,
+     "w": 508,
+     "h": 400
+    },
+    {
+     "x": 630,
+     "y": 188,
+     "w": 508,
+     "h": 400
+    },
+    {
+     "x": 65,
+     "y": 665,
+     "w": 502,
+     "h": 400
+    },
+    {
+     "x": 630,
+     "y": 667,
+     "w": 481,
+     "h": 396
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_033",
+   "name": "Twinkle Booth 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.809,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 72,
+     "y": 62,
+     "w": 501,
+     "h": 458
+    },
+    {
+     "x": 627,
+     "y": 62,
+     "w": 501,
+     "h": 457
+    },
+    {
+     "x": 72,
+     "y": 566,
+     "w": 501,
+     "h": 462
+    },
+    {
+     "x": 628,
+     "y": 566,
+     "w": 500,
+     "h": 462
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_4o_034",
+   "name": "Your Title 4 Ô",
+   "slots": 4,
+   "detectedCount": 4,
+   "geoCount": 4,
+   "meanIou": 0.795,
+   "class": "geo_off",
+   "detected": [
+    {
+     "x": 114,
+     "y": 156,
+     "w": 470,
+     "h": 432
+    },
+    {
+     "x": 616,
+     "y": 156,
+     "w": 470,
+     "h": 432
+    },
+    {
+     "x": 115,
+     "y": 612,
+     "w": 470,
+     "h": 446
+    },
+    {
+     "x": 616,
+     "y": 613,
+     "w": 470,
+     "h": 445
+    }
+   ]
+  },
+  {
+   "id": "b1spotobot_khac_001",
+   "name": "Trước Và Sau",
+   "slots": 2,
+   "detectedCount": 2,
+   "geoCount": 2,
+   "meanIou": 0.987,
+   "class": "aligned"
+  }
+ ]
+}
