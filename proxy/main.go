@@ -600,6 +600,13 @@ func (s *proxyServer) writeVersion(w http.ResponseWriter) {
 		"frame_workers": s.cfg.FrameWorkers,
 		"frames":        frames,
 		"cert_cache":    s.cache.Len(),
+		// Phân bổ đường truyền (để trang Trạng thái máy chủ hiển thị đúng mode).
+		"local_mitm_ipv6_enabled": strings.TrimSpace(os.Getenv("LOCAL_MITM_IPV6")) == "1",
+		"local_ipv4_enabled":      strings.TrimSpace(os.Getenv("LOCAL_IPV4")) == "1",
+		"local_only":              localOnlyMode(),
+		"local_auto_alloc":        localAutoAllocMode(),
+		"local_ipv6_count":        len(localMITMIPv6Addrs()),
+		"local_ipv4_active":       localPublicIPv4() != "",
 	}
 	writeJSON(w, payload)
 }

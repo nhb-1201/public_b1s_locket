@@ -26,6 +26,7 @@ import (
 	"net/http"
 	"net/netip"
 	"os"
+	"os/exec"
 	"strings"
 	"sync"
 	"time"
@@ -66,12 +67,14 @@ func dohFlyIPString() string {
 // Chế độ MITM local qua IPv6 (chỉ bật trên máy nhà bằng LOCAL_MITM_IPV6=1):
 // DoH trả thêm bản ghi AAAA = IPv6 toàn cầu hiện tại của chính máy này cho host
 // allow-list. iPhone có IPv6 sẽ nối thẳng tới MITM local trên cổng 443; chưa có
-// IPv6 hoặc máy nhà chết → bản ghi A trỏ Fly vẫn là fallback (Happy Eyeballs).
+// IPv6 hoặc máy nhà chết → bản ghi A (IPv4 local hoặc Fly) vẫn là fallback.
 // Địa chỉ đọc từ hệ điều hành theo thời gian thực (cache 15s) nên prefix có đổi
 // theo phiên PPPoE cũng tự cập nhật — không cần IP tĩnh hay port-forward IPv4.
+// Tự động xoay: thứ tự trả lời là [địa chỉ preferred MỚI NHẤT của Windows,
+// địa chỉ ổn định theo MAC] — địa chỉ đầu đổi thì iPhone vẫn còn bản dự phòng.
 var (
 	localV6Mu     sync.Mutex
-	localV6Cache  string
+	localV6Cache  []string
 	localV6Cached time.Time
 )
 
@@ -83,18 +86,95 @@ func localOnlyMode() bool {
 	return strings.TrimSpace(os.Getenv("LOCAL_ONLY")) == "1"
 }
 
-func localMITMIPv6() string {
+// localAutoAllocMode: phân bổ tự động (chỉ máy nhà đặt LOCAL_AUTO_ALLOC=1).
+// Khi bật kèm LOCAL_ONLY: Fly chỉ xuất hiện trong đáp án A lúc máy nhà mất cả
+// IPv6 lẫn IPv4 local (tự cứu, tránh sập); local khỏe thì Fly vẫn ẩn như cũ.
+func localAutoAllocMode() bool {
+	return strings.TrimSpace(os.Getenv("LOCAL_AUTO_ALLOC")) == "1"
+}
+
+// flyAIncluded quyết định có đưa IPv4 của FLY vào đáp án A hay không (khi máy
+// nhà không có IPv4 local — IPv4 local luôn được trả khi bật LOCAL_IPV4).
+// Hàm thuần để khóa ma trận bằng unit test. hasV6 = máy nhà còn IPv6 usable.
+func flyAIncluded(localOnly, autoAlloc, hasV6 bool) bool {
+	if !localOnly {
+		return true
+	}
+	return autoAlloc && !hasV6
+}
+
+func localMITMIPv6Addrs() []string {
 	if strings.TrimSpace(os.Getenv("LOCAL_MITM_IPV6")) != "1" {
-		return ""
+		return nil
 	}
 	localV6Mu.Lock()
 	defer localV6Mu.Unlock()
 	if !localV6Cached.IsZero() && time.Since(localV6Cached) < 15*time.Second {
-		return localV6Cache
+		return append([]string(nil), localV6Cache...)
 	}
-	localV6Cache = pickLocalGUA()
+	if picked := pickLocalGUAs(); len(picked) > 0 {
+		localV6Cache = picked
+		localV6Cached = time.Now()
+		return append([]string(nil), picked...)
+	}
+	// Tránh sập đáp án: giữ địa chỉ cũ tối đa 5 phút khi mạng chập chờn.
+	if len(localV6Cache) > 0 && time.Since(localV6Cached) < 5*time.Minute {
+		return append([]string(nil), localV6Cache...)
+	}
+	localV6Cache = nil
 	localV6Cached = time.Now()
-	return localV6Cache
+	return nil
+}
+
+// localMITMIPv6 giữ hợp đồng cũ: địa chỉ đầu tiên (mới nhất) hoặc "".
+func localMITMIPv6() string {
+	addrs := localMITMIPv6Addrs()
+	if len(addrs) == 0 {
+		return ""
+	}
+	return addrs[0]
+}
+
+func parseLocalIPv6Addrs() []netip.Addr {
+	var out []netip.Addr
+	for _, s := range localMITMIPv6Addrs() {
+		if addr, err := netip.ParseAddr(s); err == nil && addr.Is6() && !addr.Is4In6() {
+			out = append(out, addr)
+		}
+	}
+	return out
+}
+
+// pickLocalGUAs: [preferred mới nhất, ổn định theo MAC]. Ưu tiên hỏi Windows
+// (Get-NetIPAddress có PreferredLifetime) để luôn lấy địa chỉ mới nhất; lỗi
+// (không phải Windows / lệnh hỏng) thì fallback quét interface như cũ.
+func pickLocalGUAs() []string {
+	if list := pickViaPowerShell(); len(list) > 0 {
+		return list
+	}
+	if one := pickLocalGUA(); one != "" {
+		return []string{one}
+	}
+	return nil
+}
+
+func pickViaPowerShell() []string {
+	ctx, cancel := context.WithTimeout(context.Background(), 6*time.Second)
+	defer cancel()
+	script := `$a = Get-NetIPAddress -AddressFamily IPv6 -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -like '*:*' -and $_.IPAddress -ne '::1' -and $_.PrefixOrigin -ne 'WellKnown' -and $_.IPAddress -notlike 'fe80:*' -and $_.IPAddress -notlike 'fd*:' -and $_.IPAddress -notlike 'fc*:' }; $new = $a | Where-Object { $_.PreferredLifetime.TotalSeconds -gt 0 } | Sort-Object PreferredLifetime -Descending | Select-Object -First 1 -ExpandProperty IPAddress; $stable = $a | Where-Object { $_.SuffixOrigin -eq 'Link' } | Select-Object -First 1 -ExpandProperty IPAddress; @($new, $stable) | Where-Object { $_ } | Select-Object -Unique`
+	out, err := exec.CommandContext(ctx, "powershell", "-NoProfile", "-NonInteractive", "-Command", script).Output()
+	if err != nil {
+		return nil
+	}
+	var list []string
+	for _, f := range strings.Fields(string(out)) {
+		addr, err := netip.ParseAddr(f)
+		if err != nil || !addr.Is6() || addr.Is4In6() || addr.IsLoopback() || addr.IsLinkLocalUnicast() || addr.IsPrivate() || !addr.IsGlobalUnicast() {
+			continue
+		}
+		list = append(list, addr.String())
+	}
+	return list
 }
 
 func pickLocalGUA() string {
@@ -116,6 +196,117 @@ func pickLocalGUA() string {
 		}
 	}
 	return ""
+}
+
+// ---- IPv4 công cộng của máy nhà (đường A song song với AAAA) ----
+// Chỉ bật khi LOCAL_IPV4=1 VÀ modem đã forward cổng 443 tới máy này — đặt trước
+// lúc forward xong sẽ làm client IPv4 nối vào cổng chưa mở và treo tới timeout.
+// Ưu tiên env tĩnh LOCAL_IPV4_ADDR; không đặt thì tự detect qua dịch vụ echo IP
+// (cache 5 phút, giữ giá trị cũ tối đa 30 phút khi detect lỗi để tránh sập đáp án).
+var (
+	localV4Mu     sync.Mutex
+	localV4Cache  string
+	localV4Cached time.Time
+)
+
+func localPublicIPv4() string {
+	if strings.TrimSpace(os.Getenv("LOCAL_IPV4")) != "1" {
+		return ""
+	}
+	localV4Mu.Lock()
+	defer localV4Mu.Unlock()
+	if localV4Cache != "" && time.Since(localV4Cached) < 5*time.Minute {
+		return localV4Cache
+	}
+	if st := strings.TrimSpace(os.Getenv("LOCAL_IPV4_ADDR")); st != "" {
+		if addr, err := netip.ParseAddr(st); err == nil && addr.Is4() && addr.IsGlobalUnicast() {
+			localV4Cache = addr.String()
+			localV4Cached = time.Now()
+			return localV4Cache
+		}
+	}
+	if detected := detectPublicIPv4(); detected != "" {
+		localV4Cache = detected
+		localV4Cached = time.Now()
+		return detected
+	}
+	if localV4Cache != "" && time.Since(localV4Cached) < 30*time.Minute {
+		return localV4Cache
+	}
+	localV4Cached = time.Now()
+	return localV4Cache
+}
+
+func detectPublicIPv4() string {
+	for _, u := range []string{"https://api.ipify.org", "https://www.cloudflare.com/cdn-cgi/trace"} {
+		if v := fetchPublicIP(u); v != "" {
+			return v
+		}
+	}
+	return ""
+}
+
+func fetchPublicIP(u string) string {
+	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
+	if err != nil {
+		return ""
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return ""
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return ""
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 4096))
+	if err != nil {
+		return ""
+	}
+	s := string(body)
+	if strings.Contains(s, "ip=") { // cloudflare trace: nhiều dòng key=value
+		for _, line := range strings.Split(s, "\n") {
+			if strings.HasPrefix(line, "ip=") {
+				s = strings.TrimSpace(strings.TrimPrefix(line, "ip="))
+				break
+			}
+		}
+	}
+	addr, err := netip.ParseAddr(strings.TrimSpace(s))
+	if err != nil || !addr.Is4() || !addr.IsGlobalUnicast() {
+		return ""
+	}
+	return addr.String()
+}
+
+// dohAAnswer chọn giá trị cho bản ghi A: IPv4 local (khi bật LOCAL_IPV4 và lấy
+// được địa chỉ) luôn được trả và thắng Fly — LOCAL_ONLY chỉ ẩn Fly chứ không ẩn
+// local. Không có IPv4 local thì Fly xuất hiện theo quy tắc flyAIncluded (song
+// song mặc định, hoặc tự cứu khi LOCAL_ONLY nhưng mất IPv6 local).
+func dohAAnswer() (string, bool) {
+	if v4 := localPublicIPv4(); v4 != "" {
+		return v4, true
+	}
+	hasV6 := len(localMITMIPv6Addrs()) > 0
+	if !flyAIncluded(localOnlyMode(), localAutoAllocMode(), hasV6) {
+		return "", false
+	}
+	return dohFlyIPString(), true
+}
+
+func dohAAnswerBytes() ([4]byte, bool) {
+	var out [4]byte
+	s, ok := dohAAnswer()
+	if !ok {
+		return out, false
+	}
+	addr, err := netip.ParseAddr(s)
+	if err != nil || !addr.Is4() {
+		return out, false
+	}
+	return addr.As4(), true
 }
 
 func dohFlyIPBytes() [4]byte {
@@ -323,6 +514,36 @@ func buildDoHWireResponseAAAA(query []byte, q *dohQuestion, ip [16]byte) []byte 
 	return out
 }
 
+// buildDoHWireResponseAAAAList dựng response wire với 1..n bản ghi AAAA
+// (thứ tự = mức ưu tiên: phần tử đầu là địa chỉ mới nhất nên iOS thử trước).
+func buildDoHWireResponseAAAAList(query []byte, q *dohQuestion, ips []netip.Addr) []byte {
+	questionBytes := query[12:q.end]
+	out := make([]byte, 12+len(questionBytes)+28*len(ips))
+	copy(out[0:2], query[0:2])
+	flags := uint16(0x8000) // QR
+	if len(query) >= 3 && query[2]&0x01 != 0 {
+		flags |= 0x0100 // RD copy
+	}
+	flags |= 0x0080 // RA
+	binary.BigEndian.PutUint16(out[2:], flags)
+	binary.BigEndian.PutUint16(out[4:], 1)                // QDCOUNT
+	binary.BigEndian.PutUint16(out[6:], uint16(len(ips))) // ANCOUNT
+	copy(out[12:], questionBytes)
+	off := 12 + len(questionBytes)
+	for _, addr := range ips {
+		out[off] = 0xc0
+		out[off+1] = 0x0c
+		binary.BigEndian.PutUint16(out[off+2:], 28) // TYPE AAAA
+		binary.BigEndian.PutUint16(out[off+4:], 1)  // CLASS IN
+		binary.BigEndian.PutUint32(out[off+6:], dohTTL)
+		binary.BigEndian.PutUint16(out[off+10:], 16)
+		b := addr.As16()
+		copy(out[off+12:], b[:])
+		off += 28
+	}
+	return out
+}
+
 func dohForwardWire(ctx context.Context, query []byte) ([]byte, error) {
 	var lastErr error
 	for _, ep := range dohUpstreams {
@@ -478,15 +699,16 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "public, max-age=60, s-maxage=60")
 		if dohWhitelisted(q.name) {
 			if q.qtype == 28 && q.class == 1 {
-				if v6 := localMITMIPv6(); v6 != "" {
-					if addr, err := netip.ParseAddr(v6); err == nil && addr.Is6() && !addr.Is4In6() {
-						_, _ = w.Write(buildDoHWireResponseAAAA(query, q, addr.As16()))
-						return
-					}
+				if ips := parseLocalIPv6Addrs(); len(ips) > 0 {
+					_, _ = w.Write(buildDoHWireResponseAAAAList(query, q, ips))
+					return
 				}
 			}
-			hasIP := q.qtype == 1 && q.class == 1 && !localOnlyMode()
-			_, _ = w.Write(buildDoHWireResponse(query, q, dohFlyIPBytes(), hasIP))
+			ipBytes, hasIP := dohAAnswerBytes()
+			if q.qtype != 1 || q.class != 1 {
+				hasIP = false
+			}
+			_, _ = w.Write(buildDoHWireResponse(query, q, ipBytes, hasIP))
 			return
 		}
 		// Ngoài allow-list: REFUSED — resolver này chỉ phục vụ host Locket
@@ -517,14 +739,18 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 			"Answer":   []any{},
 			"Comment":  "B1sTeam LocketGold - allow-list host",
 		}
-		if (qtype == "A" || qtype == "ANY") && !localOnlyMode() {
-			answer["Answer"] = []any{map[string]any{"name": name, "type": "A", "TTL": dohTTL, "data": dohFlyIPString()}}
-		}
-		if qtype == "AAAA" || (qtype == "ANY" && localOnlyMode()) {
-			if v6 := localMITMIPv6(); v6 != "" {
-				answer["Answer"] = []any{map[string]any{"name": name, "type": "AAAA", "TTL": dohTTL, "data": v6}}
+		ans := []any{}
+		if qtype == "A" || qtype == "ANY" {
+			if data, ok := dohAAnswer(); ok {
+				ans = append(ans, map[string]any{"name": name, "type": "A", "TTL": dohTTL, "data": data})
 			}
 		}
+		if qtype == "AAAA" || (qtype == "ANY" && localOnlyMode()) {
+			for _, s := range localMITMIPv6Addrs() {
+				ans = append(ans, map[string]any{"name": name, "type": "AAAA", "TTL": dohTTL, "data": s})
+			}
+		}
+		answer["Answer"] = ans
 		_ = json.NewEncoder(w).Encode(answer)
 		return
 	}

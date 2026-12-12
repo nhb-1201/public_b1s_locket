@@ -336,8 +336,8 @@ func TestDoHAAAAAnswers(t *testing.T) {
 		t.Fatalf("JSON loi: %v", err)
 	}
 	if v6 := localMITMIPv6(); v6 != "" {
-		if len(onResp.Answer) != 1 {
-			t.Fatalf("AAAA bat local phai co 1 answer khi may co GUA %s, duoc %v", v6, onResp.Answer)
+		if len(onResp.Answer) < 1 {
+			t.Fatalf("AAAA bat local phai co it nhat 1 answer khi may co GUA %s, duoc %v", v6, onResp.Answer)
 		}
 		if onResp.Answer[0]["type"] != "AAAA" || onResp.Answer[0]["data"] != v6 {
 			t.Fatalf("AAAA answer sai: %v (mong doi data=%s)", onResp.Answer[0], v6)
@@ -357,8 +357,8 @@ func TestDoHAAAAAnswers(t *testing.T) {
 		t.Fatalf("wire AAAA phai 200, duoc %d", wrec.Code)
 	}
 	ancount := int(binary.BigEndian.Uint16(wrec.Body.Bytes()[6:]))
-	if localMITMIPv6() != "" && ancount != 1 {
-		t.Fatalf("wire AAAA phai co ANCOUNT=1 khi may co GUA, duoc %d", ancount)
+	if localMITMIPv6() != "" && ancount < 1 {
+		t.Fatalf("wire AAAA phai co ANCOUNT>=1 khi may co GUA, duoc %d", ancount)
 	}
 }
 
@@ -416,8 +416,8 @@ func TestDoHLocalOnlyHidesFlyA(t *testing.T) {
 	wrecAAAA := httptest.NewRecorder()
 	handleFlyDNS(wrecAAAA, withDoHToken(wreqAAAA))
 	if localMITMIPv6() != "" {
-		if got := int(binary.BigEndian.Uint16(wrecAAAA.Body.Bytes()[6:])); got != 1 {
-			t.Fatalf("wire AAAA LOCAL_ONLY phai ANCOUNT=1, duoc %d", got)
+		if got := int(binary.BigEndian.Uint16(wrecAAAA.Body.Bytes()[6:])); got < 1 {
+			t.Fatalf("wire AAAA LOCAL_ONLY phai ANCOUNT>=1, duoc %d", got)
 		}
 	}
 
@@ -434,5 +434,69 @@ func TestDoHLocalOnlyHidesFlyA(t *testing.T) {
 	}
 	if len(backResp.Answer) != 1 || backResp.Answer[0]["data"] != "203.0.113.9" {
 		t.Fatalf("tat LOCAL_ONLY phai tra lai Fly A, duoc %v", backResp.Answer)
+	}
+}
+
+func TestFlyAIncludedMatrix(t *testing.T) {
+	// Ma tran phan bo: Fly A xuat hien khi khong LOCAL_ONLY, hoac khi LOCAL_ONLY
+	// kem AUTO_ALLOC va may nha da mat IPv6 (tu cuu tranh sap).
+	cases := []struct {
+		localOnly, autoAlloc, hasV6, want bool
+	}{
+		{false, false, false, true},
+		{false, false, true, true},
+		{false, true, false, true},
+		{false, true, true, true},
+		{true, false, false, false},
+		{true, false, true, false},
+		{true, true, false, true},
+		{true, true, true, false},
+	}
+	for _, c := range cases {
+		if got := flyAIncluded(c.localOnly, c.autoAlloc, c.hasV6); got != c.want {
+			t.Fatalf("flyAIncluded(localOnly=%v, autoAlloc=%v, hasV6=%v)=%v, mong doi %v",
+				c.localOnly, c.autoAlloc, c.hasV6, got, c.want)
+		}
+	}
+}
+
+func TestDoHLocalIPv4WinsOverFly(t *testing.T) {
+	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
+	t.Setenv("LOCAL_MITM_IPV6", "1")
+	t.Setenv("LOCAL_IPV4", "1")
+	t.Setenv("LOCAL_IPV4_ADDR", "203.0.113.77")
+	t.Setenv("LOCAL_ONLY", "1")
+	t.Setenv("LOCAL_AUTO_ALLOC", "1")
+
+	// JSON A: IPv4 local thang du LOCAL_ONLY=1 (LOCAL_ONLY chi an Fly).
+	req := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	rec := httptest.NewRecorder()
+	handleFlyDNS(rec, withDoHToken(req))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("JSON A local IPv4 phai 200, duoc %d", rec.Code)
+	}
+	var aResp struct {
+		Answer []map[string]any `json:"Answer"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &aResp); err != nil {
+		t.Fatalf("JSON loi: %v", err)
+	}
+	if len(aResp.Answer) != 1 || aResp.Answer[0]["data"] != "203.0.113.77" {
+		t.Fatalf("A phai la IPv4 local 203.0.113.77, duoc %v", aResp.Answer)
+	}
+
+	// Wire A: RDATA la IPv4 local, ANCOUNT=1.
+	q := buildWireQueryForTest(0x5555, "api.revenuecat.com", 1)
+	wreq := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
+	wreq.Header.Set("Content-Type", "application/dns-message")
+	wrec := httptest.NewRecorder()
+	handleFlyDNS(wrec, withDoHToken(wreq))
+	ip, n := parseAnswerIPForTest(t, wrec.Body.Bytes())
+	if n != 1 {
+		t.Fatalf("wire A local IPv4 ANCOUNT phai la 1, duoc %d", n)
+	}
+	if ip != [4]byte{203, 0, 113, 77} {
+		t.Fatalf("wire A RDATA phai la 203.0.113.77, duoc %v", ip)
 	}
 }

@@ -28,11 +28,14 @@ function Test-PortListen([int]$Port) {
 }
 
 # Local proxy: static server :18080 (DoH qua tunnel) + MITM TLS tren :443.
-# iPhone noi thang toi MITM qua IPv6 chinh cua may nay: DoH (LOCAL_MITM_IPV6=1)
-# tra them ban ghi AAAA = IPv6 toan cau cua may cho host allow-list.
-# TAM THOI AN FLY: LOCAL_ONLY=1 lam DoH khong tra ban ghi A tro Fly nua.
-# Bo LOCAL_ONLY + restart local la Fly xuat hien lai (TTL 60s). iPhone chi co
-# IPv4 trong thoi gian nay se fallback DNS nha mang (khong qua MITM).
+# Phan bo duong song song theo co che tu dong (LOCAL_AUTO_ALLOC=1):
+#   AAAA = IPv6 toan cau cua may nay (moi nhat + on dinh du phong, tu xoay).
+#   A    = Fly IPv4 (mac dinh) HOAC IPv4 local cua may khi LOCAL_IPV4=1.
+# BAT IPv4 LOCAL: sau khi forward tren modem (WAN TCP 443 -> LAN 192.168.1.212:443)
+# doi LOCAL_IPV4 thanh "1" roi restart local. Chua forward ma bat se lam client
+# IPv4 treo toi timeout nen mac dinh de "0".
+# LOCAL_ONLY=1 (neu dat them) se an Fly khoi dap an A tru khi ca hai duong local
+# deu mat — luc do AUTO_ALLOC tu dua Fly vao lai de tranh sap.
 # Path token: sinh 1 lan tu dong, luu o file local (khong commit repo).
 # Ho so iOS moi se dung ServerURL https://locket-doh.b1s.id.vn/<token>/fly/dns-query
 $tokenFile = Join-Path $LocalDir "doh-token.txt"
@@ -65,7 +68,8 @@ foreach ($logName in @("proxy-out.log", "proxy-err.log", "tunnel-out.log", "tunn
 if (-not (Test-PortListen 18080)) {
   $env:FLY_PROXY_IP = "50.31.246.73"
   $env:LOCAL_MITM_IPV6 = "1"
-  $env:LOCAL_ONLY = "1"
+  $env:LOCAL_IPV4 = "0"
+  $env:LOCAL_AUTO_ALLOC = "1"
   $env:ROOT_CA_FILE = Join-Path $RepoRoot "ca\root-ca.crt"
   $env:ROOT_CA_KEY_FILE = "D:\gcmo-project\b1steam-dns-separate\certs\b1steam-root-ca.key"
   $env:STATIC_PORT = "18080"
