@@ -45,6 +45,13 @@ for (const frame of pbManifest.frames || []) {
     entry.icon.iconUrl = frame.url;
     entry.icon.remoteImage = frame.url;
   }
+  // Photobooth chụp ảnh tĩnh — tắt mic trong giao diện chụp của app.
+  entry.microphoneEnabled = false;
+  entry.microphone_enabled = false;
+  entry.hideMicrophone = true;
+  entry.hide_microphone = true;
+  entry.allowsMicrophone = false;
+  entry.allows_microphone = false;
   cfg.remoteFilters.push(entry);
   existingIds.add(id);
   added += 1;
