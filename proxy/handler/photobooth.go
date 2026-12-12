@@ -110,6 +110,14 @@ func IsOverlayOrPhotoboothFilter(filterID string) bool {
 	return false
 }
 
+// IsUpgradeResponse kiểm tra response có phải HTTP upgrade (websocket 101) không.
+// ModifyResponse TUYỆT ĐỐI không được đụng body của upgrade response: đọc/thay
+// body sẽ phá vỡ protocol switch ("101 switching protocols response with
+// non-writable body") và tính năng realtime của app (VD /wss_v2/groups) chết.
+func IsUpgradeResponse(status int, upgrade string) bool {
+	return status == 101 || strings.Contains(strings.ToLower(upgrade), "websocket")
+}
+
 // BuildMockFilterResponse tạo response 200 giả với URL ảnh gốc.
 //
 // App Locket sẽ tự vẽ khung overlay lên ảnh gốc nên không cần server render.
@@ -131,19 +139,19 @@ func BuildMockFilterResponse(photoURL string) []byte {
 	}
 
 	result := map[string]any{
-		"outputUrl":  photoURL,
-		"output_url": photoURL,
-		"url":        photoURL,
-		"imageUrl":   photoURL,
-		"image_url":  photoURL,
-		"status":     200,
-		"is_locked":  false,
-		"requires_gold":  false,
+		"outputUrl":             photoURL,
+		"output_url":            photoURL,
+		"url":                   photoURL,
+		"imageUrl":              photoURL,
+		"image_url":             photoURL,
+		"status":                200,
+		"is_locked":             false,
+		"requires_gold":         false,
 		"requires_subscription": false,
-		"unlocked":   true,
-		"is_gold":    true,
-		"is_premium": true,
-		"data":       inner["data"],
+		"unlocked":              true,
+		"is_gold":               true,
+		"is_premium":            true,
+		"data":                  inner["data"],
 	}
 
 	resp := map[string]any{
@@ -188,11 +196,11 @@ func CleanFilterResponse(body []byte) []byte {
 		res["is_gold"] = true
 	} else {
 		root["result"] = map[string]any{
-			"status":               200,
-			"is_gold":              true,
-			"unlocked":             true,
-			"is_locked":            false,
-			"requires_gold":        false,
+			"status":                200,
+			"is_gold":               true,
+			"unlocked":              true,
+			"is_locked":             false,
+			"requires_gold":         false,
 			"requires_subscription": false,
 		}
 	}

@@ -324,6 +324,11 @@ func (s *proxyServer) modify(resp *http.Response) error {
 	if req == nil {
 		return nil
 	}
+	// Websocket/upgrade: bỏ qua hoàn toàn — ReverseProxy tự chuyển giao kết nối
+	// (đụng vào body của 101 sẽ phá vỡ upgrade, xem IsUpgradeResponse).
+	if handler.IsUpgradeResponse(resp.StatusCode, resp.Header.Get("Upgrade")) {
+		return nil
+	}
 	host := config.NormalizeHost(req.URL.Hostname())
 	path := req.URL.Path
 

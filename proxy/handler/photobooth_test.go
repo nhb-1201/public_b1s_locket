@@ -36,3 +36,22 @@ func TestIsOverlayOrPhotoboothFilter(t *testing.T) {
 		}
 	}
 }
+
+func TestIsUpgradeResponse(t *testing.T) {
+	cases := []struct {
+		status  int
+		upgrade string
+		want    bool
+	}{
+		{101, "", true},
+		{200, "websocket", true},
+		{200, "WebSocket", true},
+		{200, "", false},
+		{404, "", false},
+	}
+	for _, c := range cases {
+		if got := IsUpgradeResponse(c.status, c.upgrade); got != c.want {
+			t.Errorf("IsUpgradeResponse(%d,%q)=%v want %v", c.status, c.upgrade, got, c.want)
+		}
+	}
+}
