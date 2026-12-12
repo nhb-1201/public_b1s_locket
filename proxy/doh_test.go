@@ -4,10 +4,8 @@ import (
 	"bytes"
 	"encoding/binary"
 	"encoding/json"
-	"io"
 	"net/http"
 	"net/http/httptest"
-	"sync/atomic"
 	"testing"
 )
 
@@ -96,46 +94,56 @@ func TestDoHWhitelistedAAAANodata(t *testing.T) {
 	}
 }
 
-func TestDoHNonWhitelistedWireCache(t *testing.T) {
-	var hits atomic.Int32
-	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		hits.Add(1)
-		body, _ := io.ReadAll(r.Body)
-		q, err := parseDoHQuestion(body)
-		if err != nil {
-			w.WriteHeader(400)
-			return
-		}
-		resp := buildDoHWireResponse(body, q, [4]byte{198, 51, 100, 23}, true)
-		w.Header().Set("Content-Type", "application/dns-message")
-		_, _ = w.Write(resp)
-	}))
-	defer upstream.Close()
-
-	oldUpstreams := dohUpstreams
-	dohUpstreams = []string{upstream.URL}
-	defer func() { dohUpstreams = oldUpstreams }()
-
-	for _, id := range []uint16{0x1111, 0x2222} {
-		q := buildWireQueryForTest(id, "cache-test.example.com", 1)
-		req := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
-		req.Header.Set("Content-Type", "application/dns-message")
-		rec := httptest.NewRecorder()
-		handleFlyDNS(rec, req)
-		if rec.Code != http.StatusOK {
-			t.Fatalf("id %x: status %d", id, rec.Code)
-		}
-		body := rec.Body.Bytes()
-		if binary.BigEndian.Uint16(body[0:]) != id {
-			t.Fatalf("ID response phải là %x, được %x", id, binary.BigEndian.Uint16(body[0:]))
-		}
-		ip, an := parseAnswerIPForTest(t, body)
-		if an != 1 || ip != [4]byte{198, 51, 100, 23} {
-			t.Fatalf("answer sai: ancount=%d ip=%v", an, ip)
-		}
+func TestDoHNonWhitelistedRefused(t *testing.T) {
+	// Ngoài allow-list: REFUSED (RCODE 5), không có answer, ID khớp request.
+	q := buildWireQueryForTest(0x3333, "example.com", 1)
+	req := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
+	req.Header.Set("Content-Type", "application/dns-message")
+	rec := httptest.NewRecorder()
+	handleFlyDNS(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d", rec.Code)
 	}
-	if got := hits.Load(); got != 1 {
-		t.Fatalf("upstream chỉ phải bị gọi 1 lần nhờ cache, được %d", got)
+	body := rec.Body.Bytes()
+	if binary.BigEndian.Uint16(body[0:]) != 0x3333 {
+		t.Fatalf("ID response phải khớp request, được %x", binary.BigEndian.Uint16(body[0:]))
+	}
+	if rcode := body[3] & 0x0f; rcode != 5 {
+		t.Fatalf("RCODE phải là 5 (REFUSED), được %d", rcode)
+	}
+	if an := int(binary.BigEndian.Uint16(body[6:])); an != 0 {
+		t.Fatalf("REFUSED phải không có answer, ANCOUNT=%d", an)
+	}
+
+	// JSON: Status 5.
+	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=example.com&type=A", nil)
+	rec2 := httptest.NewRecorder()
+	handleFlyDNS(rec2, req2)
+	var parsed struct {
+		Status int `json:"Status"`
+	}
+	if err := json.Unmarshal(rec2.Body.Bytes(), &parsed); err != nil || parsed.Status != 5 {
+		t.Fatalf("JSON phải Status 5, được err=%v body=%s", err, rec2.Body.String())
+	}
+}
+
+func TestDoHBlocksDesktopUA(t *testing.T) {
+	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	// Trình duyệt desktop -> 403 ngay (không tốn xử lý DNS).
+	req := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36")
+	rec := httptest.NewRecorder()
+	handleFlyDNS(rec, req)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("desktop UA phải bị 403, được %d", rec.Code)
+	}
+	// Client Apple (CFNetwork) -> qua bình thường.
+	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	req2.Header.Set("User-Agent", "CFNetwork/1410.0.3 Darwin/22.3.0")
+	rec2 := httptest.NewRecorder()
+	handleFlyDNS(rec2, req2)
+	if rec2.Code != http.StatusOK {
+		t.Fatalf("CFNetwork UA phải được qua, được %d", rec2.Code)
 	}
 }
 

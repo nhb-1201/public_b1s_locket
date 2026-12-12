@@ -216,10 +216,10 @@ export function ipv4ToBytes(ip) {
  * @returns {Uint8Array}
  */
 export function buildWireResponse(options = {}) {
-  const { request, ip = '0.0.0.0', ttl = DEFAULT_TTL_SECONDS } = options || {};
+  const { request, ip = '0.0.0.0', ttl = DEFAULT_TTL_SECONDS, rcode = 0 } = options || {};
   const query = request instanceof Uint8Array ? request : new Uint8Array(request || 0);
   const question = parseWireQuestion(query);
-  const hasAnswer = Boolean(ip);
+  const hasAnswer = Boolean(ip) && !rcode;
 
   const header = new Uint8Array(12);
   const id = question ? question.id : 0;
@@ -232,6 +232,7 @@ export function buildWireResponse(options = {}) {
   flags |= (opcode & 0x0f) << 11;
   if (rd) flags |= 0x0100;
   flags |= 0x0080; // RA
+  flags |= rcode & 0x0f;
   header[2] = (flags >> 8) & 0xff;
   header[3] = flags & 0xff;
   header[4] = 0;

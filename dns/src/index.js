@@ -146,7 +146,27 @@ export function rotationRatio(env = {}) {
  * @param {object} env
  * @returns {Promise<Response>}
  */
+/**
+ * Chặn client desktop/tool: hồ sơ iOS (Apple CFNetwork / Mobile Safari)
+ * và probe hệ thống (UA rỗng) đi qua; trình duyệt desktop, curl, script
+ *lander đều bị chặn — DoH này chỉ phục vụ thiết bị đã cài hồ sơ Locket.
+ */
+function isBlockedUA(ua) {
+  const u = String(ua || '').toLowerCase();
+  if (!u) return false;
+  if (u.includes('mozilla/') && !(u.includes('iphone') || u.includes('ipad') || u.includes('ipod'))) return true;
+  const bad = [
+    'windows nt', 'macintosh', 'x11;', 'cros ', 'android',
+    'curl/', 'wget', 'python-', 'go-http-client', 'powershell',
+    'postman', 'insomnia', 'deno/', 'node-fetch', 'java/', 'okhttp', 'libwww-perl',
+  ];
+  return bad.some((s) => u.includes(s));
+}
+
 async function handleFly(request, url, env) {
+  if (isBlockedUA(request.headers.get('user-agent'))) {
+    return jsonResponse({ error: 'blocked', Status: 5 }, 403);
+  }
   const format = detectFormat(request, url);
   const ip = flyProxyIp(env);
   const pool = parsePool(env.NEXTDNS_POOL);
@@ -174,39 +194,11 @@ async function handleFly(request, url, env) {
       });
     }
 
-    if (pool.length) {
-      const choice = pickProfile(pool, { profileId: rotationKey, ratio });
-      if (choice.route === 'nextdns') {
-        const target = `${choice.profile.dns_url}/dns-query`;
-        const forwarded = await forwardWire(bytes, { endpoints: [target] });
-        if (forwarded) {
-          return new Response(forwarded, {
-            status: 200,
-            headers: baseHeaders({ 'Content-Type': 'application/dns-message' }),
-          });
-        }
-      }
-    }
-
-    // Cache wire theo name|type|class (60s): hàng nghìn máy cùng truy vấn
-    // một tên trong cùng isolate chỉ tốn 1 subrequest upstream. ID của
-    // response được vá lại theo ID của request hiện tại trước khi trả.
-    const wKey = wireCacheKey(question.name, question.type, question.classCode);
-    const cachedWire = wireCacheGet(wKey);
-    if (cachedWire) {
-      cachedWire[0] = bytes[0];
-      cachedWire[1] = bytes[1];
-      return new Response(cachedWire, {
-        status: 200,
-        headers: baseHeaders({ 'Content-Type': 'application/dns-message' }),
-      });
-    }
-    const upstream = await forwardWire(bytes);
-    if (!upstream) {
-      return jsonResponse({ error: 'Không phân giải được tên miền', Status: 2 }, 502);
-    }
-    wireCacheSet(wKey, upstream);
-    return new Response(upstream, {
+    // Ngoài allow-list: REFUSED — resolver này CHỈ phục vụ host Locket
+    // trong hồ sơ iOS; mọi tên khác đi DNS nhà mạng (client tự fallback
+    // khi nhận REFUSED). Không còn tốn subrequest upstream cho query rác.
+    const refused = buildWireResponse({ request: bytes, ip: '', rcode: 5 });
+    return new Response(refused, {
       status: 200,
       headers: baseHeaders({ 'Content-Type': 'application/dns-message' }),
     });
@@ -222,19 +214,18 @@ async function handleFly(request, url, env) {
     return jsonResponse(buildFlyJsonAnswer(name, type, ip, FLY_TTL));
   }
 
-  if (pool.length) {
-    const choice = pickProfile(pool, { profileId: rotationKey, ratio });
-    if (choice.route === 'nextdns') {
-      const answer = await resolveJsonVia(choice.profile.dns_url, name, type);
-      if (answer) return jsonResponse(answer);
-    }
-  }
-
-  const answer = await resolveJson(name, type);
-  if (!answer) {
-    return jsonResponse({ error: 'Không phân giải được tên miền', Status: 2 }, 502);
-  }
-  return jsonResponse(answer);
+  // Ngoài allow-list: REFUSED (Status 5) — không còn là open resolver.
+  return jsonResponse({
+    Status: 5,
+    TC: false,
+    RD: true,
+    RA: true,
+    AD: false,
+    CD: false,
+    Question: [{ name, type }],
+    Answer: [],
+    Comment: 'B1sTeam LocketGold - allow-list only',
+  });
 }
 
 /**

@@ -271,7 +271,32 @@ func dohJSONHeaders(w http.ResponseWriter) {
 	w.Header().Set("Cache-Control", "public, max-age=60, s-maxage=60")
 }
 
+// dohBlockedUA chặn client desktop/tool (trình duyệt máy tính, curl,
+// script...) — chỉ thiết bị đã cài hồ sơ iOS (Apple CFNetwork/Mobile)
+// và probe hệ thống (UA rỗng) mới qua được.
+func dohBlockedUA(ua string) bool {
+	u := strings.ToLower(ua)
+	if u == "" {
+		return false
+	}
+	if strings.Contains(u, "mozilla/") && !strings.Contains(u, "iphone") && !strings.Contains(u, "ipad") && !strings.Contains(u, "ipod") {
+		return true
+	}
+	for _, bad := range []string{"windows nt", "macintosh", "x11;", "cros ", "android", "curl/", "wget", "python-", "go-http-client", "powershell", "postman", "insomnia", "deno/", "node-fetch", "java/", "okhttp", "libwww-perl"} {
+		if strings.Contains(u, bad) {
+			return true
+		}
+	}
+	return false
+}
+
 func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
+	if dohBlockedUA(r.UserAgent()) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusForbidden)
+		_, _ = w.Write([]byte(`{"error":"blocked","Status":5}`))
+		return
+	}
 	if !dohRateAllow(r.RemoteAddr) {
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Retry-After", "60")
@@ -313,22 +338,11 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 			_, _ = w.Write(buildDoHWireResponse(query, q, dohFlyIPBytes(), hasIP))
 			return
 		}
-		key := fmt.Sprintf("wire:%d:%d:%s", q.qtype, q.class, q.name)
-		if cached := dohCacheGet(key); cached != nil {
-			cached[0] = query[0]
-			cached[1] = query[1]
-			_, _ = w.Write(cached)
-			return
-		}
-		upstream, err := dohForwardWire(r.Context(), query)
-		if err != nil {
-			w.Header().Set("Content-Type", "application/json")
-			w.WriteHeader(http.StatusBadGateway)
-			_, _ = w.Write([]byte(`{"error":"upstream failed","Status":2}`))
-			return
-		}
-		dohCacheSet(key, upstream)
-		_, _ = w.Write(upstream)
+		// Ngoài allow-list: REFUSED — resolver này chỉ phục vụ host Locket
+		// trong hồ sơ iOS; tên khác đi DNS nhà mạng (client tự fallback).
+		refused := buildDoHWireResponse(query, q, [4]byte{}, false)
+		refused[3] |= 0x05 // RCODE REFUSED
+		_, _ = w.Write(refused)
 		return
 	}
 
@@ -358,40 +372,13 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(answer)
 		return
 	}
-	key := fmt.Sprintf("json:%s:%s", qtype, name)
-	if cached := dohCacheGet(key); cached != nil {
-		_, _ = w.Write(cached)
-		return
-	}
-	var body []byte
-	var lastErr error
-	for _, ep := range dohUpstreams {
-		c, cancel := context.WithTimeout(r.Context(), 4*time.Second)
-		req, _ := http.NewRequestWithContext(c, http.MethodGet, ep+"?name="+encodeQuery(name)+"&type="+encodeQuery(qtype), nil)
-		req.Header.Set("Accept", "application/dns-json")
-		resp, err := http.DefaultClient.Do(req)
-		if err == nil && resp.StatusCode == http.StatusOK {
-			body, err = io.ReadAll(io.LimitReader(resp.Body, 64<<10))
-			resp.Body.Close()
-			cancel()
-			if err == nil && len(body) > 0 {
-				break
-			}
-		}
-		if resp != nil {
-			resp.Body.Close()
-		}
-		lastErr = err
-		cancel()
-	}
-	if len(body) == 0 {
-		w.WriteHeader(http.StatusBadGateway)
-		_, _ = w.Write([]byte(`{"error":"Không phân giải được tên miền","Status":2}`))
-		_ = lastErr
-		return
-	}
-	dohCacheSet(key, body)
-	_, _ = w.Write(body)
+	// Ngoài allow-list: REFUSED (Status 5) — không còn là open resolver.
+	_ = json.NewEncoder(w).Encode(map[string]any{
+		"Status": 5, "TC": false, "RD": true, "RA": true, "AD": false, "CD": false,
+		"Question": []any{map[string]any{"name": name, "type": qtype}},
+		"Answer":   []any{},
+		"Comment":  "B1sTeam LocketGold - allow-list only",
+	})
 }
 
 func encodeQuery(v string) string {
