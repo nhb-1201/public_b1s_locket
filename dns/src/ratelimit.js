@@ -2,14 +2,15 @@
  * B1sTeam — LocketGold (Free)
  * Per IP token bucket rate limiter.
  *
- * 60 queries / 10 minutes per IP. The bucket lives in a module scope Map
- * (one Map per Cloudflare isolate) and evicts stale entries lazily.
+ * 240 queries / 10 minutes per IP (burst đủ cho app khởi động + tra cứu
+ * lặp lại, refill ~24/phút vẫn chặn lạm dụng). Bucket nằm trong module
+ * scope Map (mỗi isolate một Map) và evict lười khi hết hạn.
  *
  * @module ratelimit
  */
 
 /** Number of queries allowed inside the window. */
-export const DEFAULT_LIMIT = 60;
+export const DEFAULT_LIMIT = 240;
 
 /** Length of the window (ms). */
 export const DEFAULT_WINDOW_MS = 10 * 60 * 1000;

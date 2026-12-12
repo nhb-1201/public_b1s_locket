@@ -88,6 +88,54 @@ export function cacheStats() {
 /** Drop every cached answer. */
 export function clearCache() {
   cache.clear();
+  wireCache.clear();
+}
+
+/** In-memory cache for raw wire responses (per isolate, TTL 60s). */
+const wireCache = new Map();
+
+/** Cache key for a wire question. */
+export function wireCacheKey(name, type, classCode) {
+  return `wire:${type}:${classCode}:${String(name).toLowerCase()}`;
+}
+
+/**
+ * Read a cached wire response (returns a copy — caller patches the DNS ID).
+ *
+ * @param {string} key
+ * @param {number} [now]
+ * @returns {Uint8Array|null}
+ */
+export function wireCacheGet(key, now = Date.now()) {
+  const hit = wireCache.get(key);
+  if (!hit) return null;
+  if (hit.expires <= now) {
+    wireCache.delete(key);
+    return null;
+  }
+  return new Uint8Array(hit.value);
+}
+
+/**
+ * Store a wire response.
+ *
+ * @param {string} key
+ * @param {Uint8Array} bytes
+ * @param {number} [ttlMs]
+ * @param {number} [now]
+ */
+export function wireCacheSet(key, bytes, ttlMs = CACHE_TTL_MS, now = Date.now()) {
+  if (wireCache.size >= 1024) {
+    for (const [entryKey, entry] of wireCache) {
+      if (entry.expires <= now) wireCache.delete(entryKey);
+    }
+    while (wireCache.size >= 1024) {
+      const oldest = wireCache.keys().next();
+      if (oldest.done) break;
+      wireCache.delete(oldest.value);
+    }
+  }
+  wireCache.set(key, { value: new Uint8Array(bytes), expires: now + ttlMs });
 }
 
 /**

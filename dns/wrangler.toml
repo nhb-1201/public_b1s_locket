@@ -21,5 +21,7 @@ NEXTDNS_BASE = "https://dns.nextdns.io"
 # Example: NEXTDNS_POOL = "abc123,def456"
 NEXTDNS_POOL = ""
 
-[observability]
+[observability.logs]
 enabled = true
+# DoH trap hang nghin query/ngay: chi lay mau 10% log de giam observability events.
+head_sampling_rate = 0.1

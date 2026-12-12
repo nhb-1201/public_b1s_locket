@@ -221,7 +221,7 @@ test('the worker rejects unknown routes', async () => {
   assert.equal(response.status, 404);
 });
 
-test('the worker rate limits after 60 queries', async () => {
+test('the worker rate limits after the burst limit (240 queries)', async () => {
   const ip = '203.0.113.7';
   const makeRequest = () =>
     new Request('https://dns.b1s.id.vn/fly/dns-query?name=api.revenuecat.com&type=A', {
@@ -229,7 +229,7 @@ test('the worker rate limits after 60 queries', async () => {
     });
 
   let limited = null;
-  for (let i = 0; i < 70; i += 1) {
+  for (let i = 0; i < 300; i += 1) {
     const response = await worker.fetch(makeRequest(), { FLY_PROXY_IP: '192.0.2.7' });
     if (response.status === 429) {
       limited = response;
@@ -239,7 +239,7 @@ test('the worker rate limits after 60 queries', async () => {
   assert.ok(limited, 'phải trả về 429 sau khi vượt giới hạn');
   assert.equal(limited.headers.get('Retry-After'), '600');
   const body = await limited.json();
-  assert.equal(body.limit, 60);
+  assert.equal(body.limit, 240);
 });
 
 test('helper: detectFormat, flyProxyIp, rotationRatio and clientIp', () => {

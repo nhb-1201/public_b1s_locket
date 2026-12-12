@@ -23,6 +23,9 @@ import {
   resolveJson,
   resolveJsonVia,
   forwardWire,
+  wireCacheGet,
+  wireCacheKey,
+  wireCacheSet,
 } from './resolve.js';
 import { rateLimiter } from './ratelimit.js';
 import { pickProfile, parsePool, DEFAULT_RATIO } from './rotator.js';
@@ -185,10 +188,24 @@ async function handleFly(request, url, env) {
       }
     }
 
+    // Cache wire theo name|type|class (60s): hàng nghìn máy cùng truy vấn
+    // một tên trong cùng isolate chỉ tốn 1 subrequest upstream. ID của
+    // response được vá lại theo ID của request hiện tại trước khi trả.
+    const wKey = wireCacheKey(question.name, question.type, question.classCode);
+    const cachedWire = wireCacheGet(wKey);
+    if (cachedWire) {
+      cachedWire[0] = bytes[0];
+      cachedWire[1] = bytes[1];
+      return new Response(cachedWire, {
+        status: 200,
+        headers: baseHeaders({ 'Content-Type': 'application/dns-message' }),
+      });
+    }
     const upstream = await forwardWire(bytes);
     if (!upstream) {
       return jsonResponse({ error: 'Không phân giải được tên miền', Status: 2 }, 502);
     }
+    wireCacheSet(wKey, upstream);
     return new Response(upstream, {
       status: 200,
       headers: baseHeaders({ 'Content-Type': 'application/dns-message' }),
