@@ -559,7 +559,7 @@ func compositeStrip(photos [][]byte, frameImg image.Image, rects []PhotoboothRec
 		draw.Draw(canvas, canvas.Bounds(), resizeTo(frameImg, cw, ch), image.Point{}, draw.Over)
 	}
 	var buf bytes.Buffer
-	if err := jpeg.Encode(&buf, canvas, &jpeg.Options{Quality: 92}); err != nil {
+	if err := jpeg.Encode(&buf, canvas, &jpeg.Options{Quality: 95}); err != nil {
 		return nil, 0, 0, err
 	}
 	return buf.Bytes(), cw, ch, nil

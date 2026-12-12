@@ -21,13 +21,17 @@ import (
 // maxFrameDownload giới hạn kích thước ảnh tải về (25 MB).
 const maxFrameDownload = 25 << 20
 
+// burnSize la canh cua anh vuong khi burn khung 1 anh — 1600px giu net
+// cho man hinh dien thoai hien dai (1024 truoc day lam mo khi phong to).
+const burnSize = 1600
+
 // BurnFrame tải photoURL (ảnh chụp Locket) + frameURL (khung từ RC config) →
 // compose khung lên ảnh → trả về body JSON chuẩn Locket (result.outputUrl =
 // data:image/jpeg;base64). Đây là đường compositing SERVER-SIDE — bản Locket
 // trên App Store không tự vẽ overlay tại thời điểm chụp.
 //
-// Frame được vẽ đè lên ảnh vuông 1024×1024 (cover-crop). Nếu frame không khớp
-// 1024×1024 thì được scale về đúng 1024×1024.
+// Frame được vẽ đè lên ảnh vuông burnSize×burnSize (cover-crop). Nếu frame
+// không khớp kích thước đó thì được scale về đúng burnSize.
 func BurnFrame(ctx context.Context, photoURL, frameURL string) ([]byte, error) {
 	if !strings.HasPrefix(strings.ToLower(strings.TrimSpace(photoURL)), "http") {
 		return nil, fmt.Errorf("photoURL không hợp lệ")
@@ -48,14 +52,14 @@ func BurnFrame(ctx context.Context, photoURL, frameURL string) ([]byte, error) {
 		return nil, err
 	}
 
-	// cover-crop ảnh chụp về vuông rồi resize 1024×1024 (ApproxBiLinear — nhẹ RAM hơn CatmullRom trên VM 256-512MB)
+	// cover-crop ảnh chụp về vuông rồi resize về burnSize bằng CatmullRom (giữ nét).
 	pw, ph := photo.Bounds().Dx(), photo.Bounds().Dy()
 	var photoSquare *image.RGBA
-	if pw == 1024 && ph == 1024 {
+	if pw == burnSize && ph == burnSize {
 		// fast path: không cần crop/scale
 		rgba, ok := photo.(*image.RGBA)
 		if !ok {
-			rgba = image.NewRGBA(image.Rect(0, 0, 1024, 1024))
+			rgba = image.NewRGBA(image.Rect(0, 0, burnSize, burnSize))
 			draw.Draw(rgba, rgba.Bounds(), photo, image.Point{}, draw.Over)
 		}
 		photoSquare = rgba
@@ -66,15 +70,14 @@ func BurnFrame(ctx context.Context, photoURL, frameURL string) ([]byte, error) {
 		}
 		x0 := (pw - side) / 2
 		y0 := (ph - side) / 2
-		photoSquare = image.NewRGBA(image.Rect(0, 0, 1024, 1024))
-		// CatmullRom giữ nét khi thu nhỏ ảnh chụp lớn về 1024.
+		photoSquare = image.NewRGBA(image.Rect(0, 0, burnSize, burnSize))
 		draw.CatmullRom.Scale(photoSquare, photoSquare.Bounds(), photo, image.Rect(x0, y0, x0+side, y0+side), draw.Over, nil)
 	}
 
-	// frame → 1024×1024 nếu khác size
+	// frame → burnSize×burnSize nếu khác size
 	fw, fh := frame.Bounds().Dx(), frame.Bounds().Dy()
-	if fw != 1024 || fh != 1024 {
-		fresized := image.NewRGBA(image.Rect(0, 0, 1024, 1024))
+	if fw != burnSize || fh != burnSize {
+		fresized := image.NewRGBA(image.Rect(0, 0, burnSize, burnSize))
 		draw.ApproxBiLinear.Scale(fresized, fresized.Bounds(), frame, frame.Bounds(), draw.Over, nil)
 		frame = fresized
 	}
@@ -87,7 +90,7 @@ func BurnFrame(ctx context.Context, photoURL, frameURL string) ([]byte, error) {
 		return nil, err
 	}
 	dataURL := "data:image/jpeg;base64," + base64.StdEncoding.EncodeToString(buf.Bytes())
-	return locketLikeJSON(dataURL, 1024, 1024)
+	return locketLikeJSON(dataURL, burnSize, burnSize)
 }
 
 // fetchBytes tải URL về bytes (giới hạn 25 MB) — dùng chung cho cache ảnh khung.
