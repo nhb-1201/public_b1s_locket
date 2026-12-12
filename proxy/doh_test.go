@@ -361,3 +361,78 @@ func TestDoHAAAAAnswers(t *testing.T) {
 		t.Fatalf("wire AAAA phai co ANCOUNT=1 khi may co GUA, duoc %d", ancount)
 	}
 }
+
+func TestDoHLocalOnlyHidesFlyA(t *testing.T) {
+	t.Setenv("FLY_PROXY_IP", "203.0.113.9")
+	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
+	t.Setenv("LOCAL_MITM_IPV6", "1")
+	t.Setenv("LOCAL_ONLY", "1")
+
+	// JSON A: Fly bi an -> Answer rong.
+	req := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	rec := httptest.NewRecorder()
+	handleFlyDNS(rec, withDoHToken(req))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("JSON A LOCAL_ONLY phai 200, duoc %d", rec.Code)
+	}
+	var aResp struct {
+		Answer []map[string]any `json:"Answer"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &aResp); err != nil {
+		t.Fatalf("JSON loi: %v", err)
+	}
+	if len(aResp.Answer) != 0 {
+		t.Fatalf("LOCAL_ONLY phai an ban ghi Fly A, duoc %v", aResp.Answer)
+	}
+
+	// JSON AAAA: van co IPv6 local khi may co GUA.
+	reqA := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=AAAA", nil)
+	recA := httptest.NewRecorder()
+	handleFlyDNS(recA, withDoHToken(reqA))
+	var aaaaResp struct {
+		Answer []map[string]any `json:"Answer"`
+	}
+	if err := json.Unmarshal(recA.Body.Bytes(), &aaaaResp); err != nil {
+		t.Fatalf("JSON loi: %v", err)
+	}
+	if v6 := localMITMIPv6(); v6 != "" {
+		if len(aaaaResp.Answer) != 1 || aaaaResp.Answer[0]["data"] != v6 {
+			t.Fatalf("LOCAL_ONLY AAAA phai tro IPv6 local %s, duoc %v", v6, aaaaResp.Answer)
+		}
+	}
+
+	// Wire A: ANCOUNT=0; wire AAAA: ANCOUNT=1 khi co GUA.
+	qA := buildWireQueryForTest(0x4444, "api.revenuecat.com", 1)
+	wreqA := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(qA))
+	wreqA.Header.Set("Content-Type", "application/dns-message")
+	wrecA := httptest.NewRecorder()
+	handleFlyDNS(wrecA, withDoHToken(wreqA))
+	if got := int(binary.BigEndian.Uint16(wrecA.Body.Bytes()[6:])); got != 0 {
+		t.Fatalf("wire A LOCAL_ONLY phai ANCOUNT=0, duoc %d", got)
+	}
+	qAAAA := buildWireQueryForTest(0x4545, "api.revenuecat.com", 28)
+	wreqAAAA := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(qAAAA))
+	wreqAAAA.Header.Set("Content-Type", "application/dns-message")
+	wrecAAAA := httptest.NewRecorder()
+	handleFlyDNS(wrecAAAA, withDoHToken(wreqAAAA))
+	if localMITMIPv6() != "" {
+		if got := int(binary.BigEndian.Uint16(wrecAAAA.Body.Bytes()[6:])); got != 1 {
+			t.Fatalf("wire AAAA LOCAL_ONLY phai ANCOUNT=1, duoc %d", got)
+		}
+	}
+
+	// Tat LOCAL_ONLY -> ban ghi Fly A xuat hien lai.
+	t.Setenv("LOCAL_ONLY", "0")
+	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=api.revenuecat.com&type=A", nil)
+	rec2 := httptest.NewRecorder()
+	handleFlyDNS(rec2, withDoHToken(req2))
+	var backResp struct {
+		Answer []map[string]any `json:"Answer"`
+	}
+	if err := json.Unmarshal(rec2.Body.Bytes(), &backResp); err != nil {
+		t.Fatalf("JSON loi: %v", err)
+	}
+	if len(backResp.Answer) != 1 || backResp.Answer[0]["data"] != "203.0.113.9" {
+		t.Fatalf("tat LOCAL_ONLY phai tra lai Fly A, duoc %v", backResp.Answer)
+	}
+}

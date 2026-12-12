@@ -75,6 +75,14 @@ var (
 	localV6Cached time.Time
 )
 
+// localOnlyMode: khi LOCAL_ONLY=1 (chi dat tren may nha), DoH TAM AN duong Fly:
+// khong tra ban ghi A tro Fly nua — chi con AAAA tro MITM local. Dung de thu
+// nghiem/chuyen doi tam thoi; bo env + restart local la Fly xuat hien lai ngay
+// (TTL 60s). Luu y: iPhone chi co IPv4 se fallback DNS nha mang (khong qua MITM).
+func localOnlyMode() bool {
+	return strings.TrimSpace(os.Getenv("LOCAL_ONLY")) == "1"
+}
+
 func localMITMIPv6() string {
 	if strings.TrimSpace(os.Getenv("LOCAL_MITM_IPV6")) != "1" {
 		return ""
@@ -477,7 +485,7 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 					}
 				}
 			}
-			hasIP := q.qtype == 1 && q.class == 1
+			hasIP := q.qtype == 1 && q.class == 1 && !localOnlyMode()
 			_, _ = w.Write(buildDoHWireResponse(query, q, dohFlyIPBytes(), hasIP))
 			return
 		}
@@ -509,10 +517,10 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 			"Answer":   []any{},
 			"Comment":  "B1sTeam LocketGold - allow-list host",
 		}
-		if qtype == "A" || qtype == "ANY" {
+		if (qtype == "A" || qtype == "ANY") && !localOnlyMode() {
 			answer["Answer"] = []any{map[string]any{"name": name, "type": "A", "TTL": dohTTL, "data": dohFlyIPString()}}
 		}
-		if qtype == "AAAA" {
+		if qtype == "AAAA" || (qtype == "ANY" && localOnlyMode()) {
 			if v6 := localMITMIPv6(); v6 != "" {
 				answer["Answer"] = []any{map[string]any{"name": name, "type": "AAAA", "TTL": dohTTL, "data": v6}}
 			}
