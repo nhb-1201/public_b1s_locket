@@ -28,15 +28,15 @@ function Test-PortListen([int]$Port) {
 }
 
 # Local proxy: static server :18080 (DoH qua tunnel) + MITM TLS tren :443.
-# CHI DUNG IPv6 (LOCAL_IPV6_ONLY=1): DoH khong tra ban ghi A nao ca — khong Fly,
-# khong IPv4 local. Moi duong truyen di qua MITM local bang IPv6; mang khong co
-# IPv6 se fallback DNS nha mang (khong qua MITM) chu khong treo cho ket noi.
-# AAAA = IPv6 toan cau cua may nay: dia chi preferred MOI NHAT cua Windows dung
-# truoc, dia chi on dinh theo MAC lam du phong — tu xoay khi prefix doi, cache
-# lam tuoi nen o goroutine rieng (khong chan truy van), giu dia chi cu toi da
-# 5 phut khi mang chap chon de tranh sap dap an.
-# FLY_PROXY_IP giu nguyen chi de probe /health/fly cua watchdog chap nhan
-# (answerMatches) — khong con nam trong dap an DNS nao nua.
+# SONG SONG IPv4 + IPv6 cua chinh may nay (LOCAL_IPV4=1, LOCAL_MITM_IPV6=1):
+#   A    = IPv4 cong cong cua may (tu detect, cache 5 phut) — can modem forward
+#          WAN 443 -> LAN 192.168.1.212:443 thi client IPv4 moi toi duoc.
+#   AAAA = IPv6 toan cau cua may: preferred MOI NHAT dung truoc, dia chi on dinh
+#          theo MAC lam du phong — tu xoay khi prefix doi, cache lam tuoi nen o
+#          goroutine rieng (khong chan truy van), giu dia chi cu toi da 5 phut
+#          khi mang chap chon de tranh sap dap an.
+# Fly chi con la lop cuu: khi khong lay duoc IPv4 local, A tro Fly (va probe
+# /health/fly cua watchdog van dung FLY_PROXY_IP de chap nhan).
 # Path token: sinh 1 lan tu dong, luu o file local (khong commit repo).
 # Ho so iOS moi se dung ServerURL https://locket-doh.b1s.id.vn/<token>/fly/dns-query
 $tokenFile = Join-Path $LocalDir "doh-token.txt"
@@ -69,7 +69,8 @@ foreach ($logName in @("proxy-out.log", "proxy-err.log", "tunnel-out.log", "tunn
 if (-not (Test-PortListen 18080)) {
   $env:FLY_PROXY_IP = "50.31.246.73"
   $env:LOCAL_MITM_IPV6 = "1"
-  $env:LOCAL_IPV6_ONLY = "1"
+  $env:LOCAL_IPV4 = "1"
+  $env:LOCAL_AUTO_ALLOC = "1"
   $env:ROOT_CA_FILE = Join-Path $RepoRoot "ca\root-ca.crt"
   $env:ROOT_CA_KEY_FILE = "D:\gcmo-project\b1steam-dns-separate\certs\b1steam-root-ca.key"
   $env:STATIC_PORT = "18080"
