@@ -265,34 +265,56 @@ func decodeJPEGOrImage(raw []byte) (image.Image, error) {
 	return img, err
 }
 
-// coverFitDraw vẽ img phủ kín rect đích (center-crop theo tỉ lệ rect).
+// coverFocusY: điểm neo dọc khi phải cắt ảnh DỌC vào khung. 0.35 giữ vùng
+// đầu/khuôn mặt (chân dung chụp từ trên xuống) thay vì cắt đôi mất đầu.
+const coverFocusY = 0.35
+
+// coverCropRect tính vùng nguồn để phủ kín đích mà không méo tỷ lệ.
+//   - Ảnh rộng hơn khung: cắt hai bên, giữ nguyên chiều cao, canh giữa.
+//   - Ảnh dọc hơn khung: cắt trên/dưới theo focusY (mặc định ưu tiên phần đầu).
+//
+// Luôn nằm trong biên ảnh nguồn; ảnh đúng tỷ lệ trả nguyên vùng.
+func coverCropRect(src image.Rectangle, dstW, dstH int, focusY float64) image.Rectangle {
+	iw, ih := src.Dx(), src.Dy()
+	if dstW <= 0 || dstH <= 0 || iw <= 0 || ih <= 0 {
+		return src
+	}
+	if focusY < 0 {
+		focusY = 0
+	} else if focusY > 1 {
+		focusY = 1
+	}
+	tr := float64(dstW) / float64(dstH)
+	ir := float64(iw) / float64(ih)
+	if ir > tr {
+		sw := int(float64(ih)*tr + 0.5)
+		if sw < 1 {
+			sw = 1
+		}
+		if sw > iw {
+			sw = iw
+		}
+		x0 := (iw - sw) / 2
+		return image.Rect(src.Min.X+x0, src.Min.Y, src.Min.X+x0+sw, src.Max.Y)
+	}
+	sh := int(float64(iw)/tr + 0.5)
+	if sh < 1 {
+		sh = 1
+	}
+	if sh > ih {
+		sh = ih
+	}
+	y0 := int(float64(ih-sh)*focusY + 0.5)
+	return image.Rect(src.Min.X, src.Min.Y+y0, src.Max.X, src.Min.Y+y0+sh)
+}
+
+// coverFitDraw vẽ img phủ kín rect đích (giữ tỷ lệ, ưu tiên đầu cho ảnh dọc).
 func coverFitDraw(dst *image.RGBA, rect image.Rectangle, img image.Image) {
 	dw, dh := rect.Dx(), rect.Dy()
 	if dw <= 0 || dh <= 0 || img == nil {
 		return
 	}
-	iw, ih := img.Bounds().Dx(), img.Bounds().Dy()
-	if iw <= 0 || ih <= 0 {
-		return
-	}
-	tr := float64(dw) / float64(dh)
-	ir := float64(iw) / float64(ih)
-	var src image.Rectangle
-	if ir > tr {
-		sw := int(float64(ih) * tr)
-		if sw < 1 {
-			sw = 1
-		}
-		x0 := (iw - sw) / 2
-		src = image.Rect(img.Bounds().Min.X+x0, img.Bounds().Min.Y, img.Bounds().Min.X+x0+sw, img.Bounds().Min.Y+ih)
-	} else {
-		sh := int(float64(iw) / tr)
-		if sh < 1 {
-			sh = 1
-		}
-		y0 := (ih - sh) / 2
-		src = image.Rect(img.Bounds().Min.X, img.Bounds().Min.Y+y0, img.Bounds().Min.X+iw, img.Bounds().Min.Y+y0+sh)
-	}
+	src := coverCropRect(img.Bounds(), dw, dh, coverFocusY)
 	tmp := image.NewRGBA(image.Rect(0, 0, dw, dh))
 	// CatmullRom sắc nét hơn Bilinear khi thu nhỏ ảnh chụp vào ô.
 	draw.CatmullRom.Scale(tmp, tmp.Bounds(), img, src, draw.Over, nil)
