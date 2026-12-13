@@ -15,7 +15,6 @@ import (
 	"log"
 	"math"
 	"regexp"
-	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -544,121 +543,6 @@ func resizeTo(img image.Image, w, h int) *image.RGBA {
 	return out
 }
 
-// detectTransparentRectsGo phát hiện cửa sổ ảnh thật từ kênh alpha của khung
-// ở ĐỘ PHÂN GIẢI ĐẦY ĐỦ (chính xác tới từng pixel) — geo gốc của dvk có thể
-// lệch vài chục pixel so với cửa sổ thật nên ảnh bị lệch khỏi ô. Khung quá
-// lớn (>4MP) mới thu nhỏ về 800px trước khi quét. Trả nil khi số vùng tìm
-// được không khớp số ô kỳ vọng (giữ geo gốc). Kết quả được cache theo URL.
-func detectTransparentRectsGo(frameImg image.Image, expected int) []PhotoboothRect {
-	if frameImg == nil || expected <= 0 {
-		return nil
-	}
-	fw, fh := frameImg.Bounds().Dx(), frameImg.Bounds().Dy()
-	if fw <= 0 || fh <= 0 {
-		return nil
-	}
-	work := frameImg
-	if fw*fh > 4_000_000 {
-		scale := 800.0 / float64(max(fw, fh))
-		work = resizeTo(frameImg, max(1, int(float64(fw)*scale+0.5)), max(1, int(float64(fh)*scale+0.5)))
-	}
-	rgba, ok := work.(*image.RGBA)
-	if !ok || rgba.Bounds().Min != (image.Point{}) {
-		cp := image.NewRGBA(image.Rect(0, 0, work.Bounds().Dx(), work.Bounds().Dy()))
-		draw.Draw(cp, cp.Bounds(), work, work.Bounds().Min, draw.Src)
-		rgba = cp
-	}
-	W, H := rgba.Bounds().Dx(), rgba.Bounds().Dy()
-	transparent := func(x, y int) bool { return rgba.Pix[y*rgba.Stride+x*4+3] < 12 }
-	visited := make([]bool, W*H)
-	type box struct{ minX, maxX, minY, maxY, area int }
-	var boxes []box
-	minArea := int(float64(W*H) * 0.015)
-	for sy := 0; sy < H; sy++ {
-		for sx := 0; sx < W; sx++ {
-			start := sy*W + sx
-			if visited[start] || !transparent(sx, sy) {
-				continue
-			}
-			b := box{minX: sx, maxX: sx, minY: sy, maxY: sy}
-			stack := []int{start}
-			visited[start] = true
-			for len(stack) > 0 {
-				cur := stack[len(stack)-1]
-				stack = stack[:len(stack)-1]
-				cx, cy := cur%W, cur/W
-				b.area++
-				if cx < b.minX {
-					b.minX = cx
-				}
-				if cx > b.maxX {
-					b.maxX = cx
-				}
-				if cy < b.minY {
-					b.minY = cy
-				}
-				if cy > b.maxY {
-					b.maxY = cy
-				}
-				if cx > 0 {
-					if n := cur - 1; !visited[n] && transparent(cx-1, cy) {
-						visited[n] = true
-						stack = append(stack, n)
-					}
-				}
-				if cx < W-1 {
-					if n := cur + 1; !visited[n] && transparent(cx+1, cy) {
-						visited[n] = true
-						stack = append(stack, n)
-					}
-				}
-				if cy > 0 {
-					if n := cur - W; !visited[n] && transparent(cx, cy-1) {
-						visited[n] = true
-						stack = append(stack, n)
-					}
-				}
-				if cy < H-1 {
-					if n := cur + W; !visited[n] && transparent(cx, cy+1) {
-						visited[n] = true
-						stack = append(stack, n)
-					}
-				}
-			}
-			if b.area >= minArea {
-				boxes = append(boxes, b)
-			}
-		}
-	}
-	if len(boxes) != expected {
-		return nil
-	}
-	sort.Slice(boxes, func(i, j int) bool {
-		bi, bj := (boxes[i].minY+5)/10, (boxes[j].minY+5)/10
-		if bi != bj {
-			return bi < bj
-		}
-		return boxes[i].minX < boxes[j].minX
-	})
-	out := make([]PhotoboothRect, len(boxes))
-	for i, b := range boxes {
-		out[i] = clampRect(PhotoboothRect{
-			X: int(float64(b.minX)*1200/float64(W) + 0.5),
-			Y: int(float64(b.minY)*1200/float64(H) + 0.5),
-			W: max(1, int(float64(b.maxX-b.minX+1)*1200/float64(W)+0.5)),
-			H: max(1, int(float64(b.maxY-b.minY+1)*1200/float64(H)+0.5)),
-		})
-	}
-	return out
-}
-
-func abs(v int) int {
-	if v < 0 {
-		return -v
-	}
-	return v
-}
-
 // Cache bytes khung (LRU nhỏ) — tránh tải lại PNG khung từ GitHub mỗi lần chụp.
 const (
 	frameCacheMaxEntries = 48
@@ -744,11 +628,15 @@ func cachedDetectedRects(frameURL string, frameImg image.Image, expected int) []
 		}
 		return nil
 	}
-	rects := detectTransparentRectsGo(frameImg, expected)
-	if rects != nil {
+	// Dùng CHUNG thuật toán DetectSlots với bộ kiểm chứng framescheck (đã đối
+	// chiếu 262 khung thật, 212/212 khớp manifest) thay vì bản dò alpha cũ
+	// kém chính xác hơn: đây là gốc lỗi lệch ảnh ở app.
+	rects, ok := DetectSlots(frameImg, expected)
+	if ok {
 		detectedCache.Store(frameURL, rects)
+		return rects
 	}
-	return rects
+	return nil
 }
 
 // compositeStrip ghép các ảnh đã tích lũy vào ô theo thứ tự (ô trống đầu

@@ -239,9 +239,9 @@ func TestCompositeStripOrderAndGuides(t *testing.T) {
 	}
 }
 
-func TestDetectTransparentRectsGo(t *testing.T) {
-	// Khung 1000×1000 đặc, khoét 2 cửa sổ trong suốt — phát hiện phải khớp
-	// đúng cửa sổ thật (đã map về hệ 1200), không lệch theo geo gốc.
+func TestDetectSlotsAppPath(t *testing.T) {
+	// Khung 1000×1000 đặc, khoét 2 cửa sổ trong suốt — DetectSlots (đường app
+	// dùng chung với framescheck) phải khớp cửa sổ thật ở hệ 1200.
 	img := image.NewRGBA(image.Rect(0, 0, 1000, 1000))
 	for y := 0; y < 1000; y++ {
 		for x := 0; x < 1000; x++ {
@@ -258,9 +258,9 @@ func TestDetectTransparentRectsGo(t *testing.T) {
 	clearWin(100, 100, 400, 400) // → 1200-space (120,120,360,360)
 	clearWin(600, 500, 900, 800) // → 1200-space (720,600,360,360)
 
-	got := detectTransparentRectsGo(img, 2)
-	if len(got) != 2 {
-		t.Fatalf("phải tìm được 2 cửa sổ, được %d: %+v", len(got), got)
+	got, ok := DetectSlots(img, 2)
+	if !ok || len(got) != 2 {
+		t.Fatalf("phải tìm được 2 cửa sổ, được %d (ok=%v): %+v", len(got), ok, got)
 	}
 	approx := func(name string, a, b, tol int) {
 		d := a - b
@@ -277,9 +277,9 @@ func TestDetectTransparentRectsGo(t *testing.T) {
 	approx("win1.H", got[0].H, 360, 3)
 	approx("win2.X", got[1].X, 720, 3)
 	approx("win2.Y", got[1].Y, 600, 3)
-	// Số ô kỳ vọng không khớp → nil (giữ geo gốc).
-	if detectTransparentRectsGo(img, 4) != nil {
-		t.Fatal("số vùng lệch kỳ vọng phải trả nil")
+	// Số ô kỳ vọng không khớp → false (giữ geo gốc).
+	if _, ok := DetectSlots(img, 4); ok {
+		t.Fatal("số vùng lệch kỳ vọng phải trả false")
 	}
 }
 
