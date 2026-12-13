@@ -137,11 +137,11 @@ func buildUpsellFeatures() string {
 // buildStreakConfig — streak_config JSON string (recovery vô hạn).
 func buildStreakConfig() string {
 	so := map[string]any{
-		"minimum_recovery_count":     0,
-		"minimum_display_count":      0,
-		"streak_visualization":       true,
-		"streak_visualization_style": "gradient",
-		"streak_header_minimum_count": 0,
+		"minimum_recovery_count":             0,
+		"minimum_display_count":              0,
+		"streak_visualization":               true,
+		"streak_visualization_style":         "gradient",
+		"streak_header_minimum_count":        0,
 		"streak_visualization_minimum_count": 2,
 	}
 	b, err := json.Marshal(so)
@@ -192,12 +192,12 @@ func buildOverlaysV2Config() string {
 // buildPaywallPresentationConfig — paywall_presentation_config JSON string (tắt mọi paywall).
 func buildPaywallPresentationConfig() string {
 	b, _ := json.Marshal(map[string]any{
-		"uid":                 "paywall_disabled",
-		"onboarding":          false,
-		"after_sent_moment":   false,
-		"on_foreground":       false,
-		"interval":            999999999,
-		"profile_banner":      false,
+		"uid":               "paywall_disabled",
+		"onboarding":        false,
+		"after_sent_moment": false,
+		"on_foreground":     false,
+		"interval":          999999999,
+		"profile_banner":    false,
 	})
 	return string(b)
 }
@@ -211,8 +211,8 @@ func buildPopupWelcome(now int64) string {
 		"title":        "B1sTeam Gold 💛",
 		"feature_set": []map[string]any{
 			{
-				"title": "Locket Gold — B1sTeam",
-				"body":  "Chúc mừng! Bạn đã nâng cấp Locket Gold thành công bởi B1sTeam — Nguyễn Hoàng Bách · b1s.id.vn · @b1steam.",
+				"title":    "Locket Gold — B1sTeam",
+				"body":     "Chúc mừng! Bạn đã nâng cấp Locket Gold thành công bởi B1sTeam — Nguyễn Hoàng Bách · b1s.id.vn · @b1steam.",
 				"imageURL": "https://raw.githubusercontent.com/nhb-1201/public_b1s_locket/main/assets/welcome_banner_wide.jpg",
 			},
 		},
@@ -307,13 +307,13 @@ func mergeFrameEntry(existing string, frames []Frame) string {
 // ({entries:{flag:value}}) copied verbatim; these
 // include camera//mic//captions/filters/frames keys and the B1sTeam branding.
 // On top of that, we:
-//   1. Set cache_ttl_seconds=0 to force the app to refetch after install
-//   2. Set state=UPDATE + templateVersion=<now()> to mark config as fresh
-//   3. Inject feature_gates (all premium gates → "enabled")
-//   4. Inject upsell_features (all gates → false)
-//   5. Merge the B1sTeam Kawaii frame catalog
-//   6. feature_discovery_popup_config → B1sTeam Gold popup
-//   7. Legacy: forceGoldParam for parameterGroups/parameters keys that look gold
+//  1. Set cache_ttl_seconds=0 to force the app to refetch after install
+//  2. Set state=UPDATE + templateVersion=<now()> to mark config as fresh
+//  3. Inject feature_gates (all premium gates → "enabled")
+//  4. Inject upsell_features (all gates → false)
+//  5. Merge the B1sTeam Kawaii frame catalog
+//  6. feature_discovery_popup_config → B1sTeam Gold popup
+//  7. Legacy: forceGoldParam for parameterGroups/parameters keys that look gold
 func InjectFirebase(body []byte, catalog *FrameCatalog, workers []string) ([]byte, error) {
 	root, err := decodeObject(body)
 	if err != nil {

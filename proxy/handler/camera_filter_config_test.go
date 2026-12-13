@@ -10,11 +10,11 @@ import (
 )
 
 type rcConfig struct {
-	RemoteFilters  []map[string]any `json:"remoteFilters"`
-	PickerFilters  []string         `json:"pickerFilters"`
-	PickerF        []string         `json:"picker_filters"`
-	FilterGroups   []map[string]any `json:"filterGroups"`
-	SheetFilters   []map[string]any `json:"sheetFilters"`
+	RemoteFilters []map[string]any `json:"remoteFilters"`
+	PickerFilters []string         `json:"pickerFilters"`
+	PickerF       []string         `json:"picker_filters"`
+	FilterGroups  []map[string]any `json:"filterGroups"`
+	SheetFilters  []map[string]any `json:"sheetFilters"`
 }
 
 func groupIDList(groups []map[string]any) []string {

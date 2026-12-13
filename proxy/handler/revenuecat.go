@@ -54,12 +54,12 @@ func InjectRevenueCat(body []byte) ([]byte, error) {
 	for _, productID := range GoldProductIDs {
 		non_subscriptions[productID] = []map[string]any{
 			{
-				"purchase_date":           GoldPurchaseDate,
-				"original_purchase_date":  GoldPurchaseDate,
-				"expires_date":            GoldExpiresDate,
-				"ownership_type":          "PURCHASED",
-				"store":                   "app_store",
-				"is_sandbox":              false,
+				"purchase_date":          GoldPurchaseDate,
+				"original_purchase_date": GoldPurchaseDate,
+				"expires_date":           GoldExpiresDate,
+				"ownership_type":         "PURCHASED",
+				"store":                  "app_store",
+				"is_sandbox":             false,
 			},
 		}
 	}
@@ -99,8 +99,8 @@ func goldSubscription(productID string) map[string]any {
 		"expires_date":               GoldExpiresDate,
 		"grace_period_expires_date":  nil,
 		"is_sandbox":                 false,
-		"management_url":              "https://apps.apple.com/account/subscriptions",
-		"original_purchase_date":      GoldPurchaseDate,
+		"management_url":             "https://apps.apple.com/account/subscriptions",
+		"original_purchase_date":     GoldPurchaseDate,
 		"ownership_type":             "PURCHASED",
 		"period_type":                "normal",
 		"price": map[string]any{
@@ -121,16 +121,16 @@ func goldEntitlement(key string) map[string]any {
 	products = append(products, GoldProductIDs...)
 
 	return map[string]any{
-		"entitlement_id":           key,
-		"expires_date":             GoldExpiresDate,
+		"entitlement_id":            key,
+		"expires_date":              GoldExpiresDate,
 		"grace_period_expires_date": nil,
-		"is_sandbox":               false,
-		"ownership_type":           "PURCHASED",
-		"period_type":              "normal",
-		"product_identifier":       GoldProductIDs[0],
-		"product_identifiers":      products,
-		"purchase_date":            GoldPurchaseDate,
-		"store":                    "app_store",
+		"is_sandbox":                false,
+		"ownership_type":            "PURCHASED",
+		"period_type":               "normal",
+		"product_identifier":        GoldProductIDs[0],
+		"product_identifiers":       products,
+		"purchase_date":             GoldPurchaseDate,
+		"store":                     "app_store",
 	}
 }
 

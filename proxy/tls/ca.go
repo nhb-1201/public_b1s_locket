@@ -52,6 +52,7 @@ type CA struct {
 //   - PEM certificate truc tiep ("-----BEGIN CERTIFICATE-----")
 //   - base64 cua PEM certificate
 //   - DER certificate (raw binary)
+//
 // Private key: "EC PRIVATE KEY" (SEC1) hoac "PRIVATE KEY" (PKCS#8).
 func LoadCA(certInput, keyInput []byte) (*CA, error) {
 	if len(bytes.TrimSpace(certInput)) == 0 {
@@ -133,8 +134,8 @@ func (ca *CA) ForgeLeaf(host string) (*tls.Certificate, error) {
 	template := &x509.Certificate{
 		SerialNumber: serial,
 		Subject: pkix.Name{
-			CommonName:   leafCommonNamePrefix + " (" + name + ")",
-			Organization: []string{leafOrganization},
+			CommonName:         leafCommonNamePrefix + " (" + name + ")",
+			Organization:       []string{leafOrganization},
 			OrganizationalUnit: []string{leafOrgUnit},
 		},
 		DNSNames:              ca.leafSANs(name),

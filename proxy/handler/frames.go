@@ -42,9 +42,9 @@ type FrameCatalog struct {
 }
 
 var (
-	manifestOnce   sync.Once
-	manifestCache  *FrameCatalog
-	manifestErr    error
+	manifestOnce  sync.Once
+	manifestCache *FrameCatalog
+	manifestErr   error
 )
 
 // ManifestJSON tra ve noi dung file frames_manifest.json (embed trong binary).
