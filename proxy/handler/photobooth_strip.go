@@ -125,31 +125,110 @@ func rectOverlapRatio(a, b PhotoboothRect) float64 {
 	return float64(ix*iy) / float64(minArea)
 }
 
-// stripRects là geo hiệu lực cho luồng ghép strip phía app: khung khai báo
-// 1 ô nhưng geo gồm 2 vùng chồng lấp >50% (geo lệch) thì gộp về 1 ô duy nhất.
-func stripRects(f PhotoboothFrame) []PhotoboothRect {
-	geo := f.Geo
-	if len(geo) <= 1 {
-		return geo
+// rectIoU giống bản web: chỉ coi là "ô trùng hệt" khi IoU >= 0.9 (ô nhỏ nằm
+// trong ô lớn kiểu ảnh-chèn PiP là thiết kế cố ý, không thuộc nhóm này).
+func rectIoU(a, b PhotoboothRect) float64 {
+	ix := max(0, min(a.X+a.W, b.X+b.W)-max(a.X, b.X))
+	iy := max(0, min(a.Y+a.H, b.Y+b.H)-max(a.Y, b.Y))
+	inter := ix * iy
+	union := a.W*a.H + b.W*b.H - inter
+	if union <= 0 {
+		return 0
 	}
-	if f.Slots == 1 {
-		for i := range geo {
-			for j := i + 1; j < len(geo); j++ {
-				if rectOverlapRatio(geo[i], geo[j]) > 0.5 {
-					x0, y0 := geo[0].X, geo[0].Y
-					x1, y1 := geo[0].X+geo[0].W, geo[0].Y+geo[0].H
-					for _, r := range geo {
-						x0 = min(x0, r.X)
-						y0 = min(y0, r.Y)
-						x1 = max(x1, r.X+r.W)
-						y1 = max(y1, r.Y+r.H)
-					}
-					return []PhotoboothRect{{X: x0, Y: y0, W: x1 - x0, H: y1 - y0}}
-				}
+	return float64(inter) / float64(union)
+}
+
+// clampRect kẹp một ô vào hệ tọa độ [0,1200]: đảm bảo ảnh/khung không bao giờ
+// vượt ra ngoài vùng khung dù geo nguồn lệch hay vùng alpha phát hiện sát mép.
+func clampRect(r PhotoboothRect) PhotoboothRect {
+	r.X = max(0, min(1200-1, r.X))
+	r.Y = max(0, min(1200-1, r.Y))
+	r.W = max(1, min(1200-r.X, r.W))
+	r.H = max(1, min(1200-r.Y, r.H))
+	return r
+}
+
+func clampRects(rects []PhotoboothRect) []PhotoboothRect {
+	out := make([]PhotoboothRect, len(rects))
+	for i, r := range rects {
+		out[i] = clampRect(r)
+	}
+	return out
+}
+
+// sanitizeRectsGo: bản Go của sanitizeRects bên web (hai bên PHẢI cùng kết quả
+// thì preview và ảnh ghép trong app mới giống nhau):
+//   - 2 ô trùng hệt (IoU >= 0.9) → cắt thành lát dọc riêng, mỗi ô một ảnh.
+//   - khung 1 ô mà geo gồm nhiều vùng chồng lấp > 50% (geo lệch) → gộp khung bao.
+//   - ô nhỏ nằm trong ô lớn (PiP) giữ nguyên.
+//   - cuối cùng kẹp mọi ô vào [0,1200] (không tràn).
+func sanitizeRectsGo(rects []PhotoboothRect, slots int) []PhotoboothRect {
+	if len(rects) <= 1 {
+		return clampRects(rects)
+	}
+	hasIdentical := false
+	for i := range rects {
+		for j := i + 1; j < len(rects); j++ {
+			if rectIoU(rects[i], rects[j]) >= 0.9 {
+				hasIdentical = true
 			}
 		}
 	}
-	return geo
+	out := rects
+	if hasIdentical {
+		used := make([]bool, len(rects))
+		res := make([]PhotoboothRect, 0, len(rects))
+		for i, r := range rects {
+			if used[i] {
+				continue
+			}
+			group := []int{i}
+			for j := i + 1; j < len(rects); j++ {
+				if !used[j] && rectIoU(r, rects[j]) >= 0.9 {
+					group = append(group, j)
+				}
+			}
+			for _, g := range group {
+				used[g] = true
+			}
+			if len(group) == 1 {
+				res = append(res, r)
+			} else {
+				w := r.W / len(group)
+				for k := range group {
+					res = append(res, PhotoboothRect{X: r.X + k*w, Y: r.Y, W: w, H: r.H})
+				}
+			}
+		}
+		out = res
+	}
+	if slots == 1 && len(out) > 1 {
+		anyOverlap := false
+		for i := range out {
+			for j := i + 1; j < len(out); j++ {
+				if rectOverlapRatio(out[i], out[j]) > 0.5 {
+					anyOverlap = true
+				}
+			}
+		}
+		if anyOverlap {
+			x0, y0 := out[0].X, out[0].Y
+			x1, y1 := out[0].X+out[0].W, out[0].Y+out[0].H
+			for _, r := range out {
+				x0 = min(x0, r.X)
+				y0 = min(y0, r.Y)
+				x1 = max(x1, r.X+r.W)
+				y1 = max(y1, r.Y+r.H)
+			}
+			return clampRects([]PhotoboothRect{{X: x0, Y: y0, W: x1 - x0, H: y1 - y0}})
+		}
+	}
+	return clampRects(out)
+}
+
+// stripRects là geo hiệu lực cho luồng ghép strip phía app.
+func stripRects(f PhotoboothFrame) []PhotoboothRect {
+	return sanitizeRectsGo(f.Geo, f.Slots)
 }
 
 // ── Phiên tích lũy ảnh photobooth theo người dùng ──────────────────────────
@@ -521,12 +600,12 @@ func detectTransparentRectsGo(frameImg image.Image, expected int) []PhotoboothRe
 	})
 	out := make([]PhotoboothRect, len(boxes))
 	for i, b := range boxes {
-		out[i] = PhotoboothRect{
+		out[i] = clampRect(PhotoboothRect{
 			X: int(float64(b.minX)*1200/float64(W) + 0.5),
 			Y: int(float64(b.minY)*1200/float64(H) + 0.5),
 			W: max(1, int(float64(b.maxX-b.minX+1)*1200/float64(W)+0.5)),
 			H: max(1, int(float64(b.maxY-b.minY+1)*1200/float64(H)+0.5)),
-		}
+		})
 	}
 	return out
 }
@@ -757,7 +836,7 @@ func BurnPhotoboothStrip(ctx context.Context, photoURL, filterID, authHeader, ui
 	// pixel là nguyên nhân ảnh lệch khỏi ô trong app.
 	effRects := rects
 	if det := cachedDetectedRects(frameURL, frameImg, len(rects)); det != nil {
-		effRects = det
+		effRects = sanitizeRectsGo(det, frame.Slots)
 	}
 	jpegBytes, outW, outH, err := compositeStrip(snapshot, frameImg, effRects)
 	if err != nil {

@@ -44,6 +44,48 @@ func TestStripSessionKey(t *testing.T) {
 	}
 }
 
+func TestSanitizeRectsGoMatchesWebRules(t *testing.T) {
+	// Trùng hệt (IoU >= 0.9) → cắt thành lát dọc, số ô giữ nguyên.
+	dup := sanitizeRectsGo([]PhotoboothRect{
+		{X: 100, Y: 100, W: 400, H: 300},
+		{X: 102, Y: 101, W: 400, H: 300},
+	}, 2)
+	if len(dup) != 2 || dup[0].W != 200 || dup[1].X != 300 {
+		t.Fatalf("phải cắt 2 ô trùng thành lát dọc: %+v", dup)
+	}
+	// Khung 1 ô, geo 2 vùng chồng lấp > 50% → gộp khung bao.
+	merged := sanitizeRectsGo([]PhotoboothRect{
+		{X: 100, Y: 100, W: 300, H: 300},
+		{X: 200, Y: 150, W: 300, H: 300},
+	}, 1)
+	if len(merged) != 1 || merged[0].X != 100 || merged[0].Y != 100 || merged[0].W != 400 || merged[0].H != 350 {
+		t.Fatalf("phải gộp khung bao: %+v", merged)
+	}
+	// PiP (ô nhỏ nằm trong ô lớn, IoU thấp) giữ nguyên.
+	pip := sanitizeRectsGo([]PhotoboothRect{
+		{X: 0, Y: 0, W: 1000, H: 1000},
+		{X: 700, Y: 700, W: 200, H: 200},
+	}, 2)
+	if len(pip) != 2 {
+		t.Fatalf("PiP phải giữ nguyên: %+v", pip)
+	}
+}
+
+func TestClampRectNeverOverflows(t *testing.T) {
+	bad := PhotoboothRect{X: -50, Y: 1100, W: 500, H: 500}
+	c := clampRect(bad)
+	if c.X < 0 || c.Y+c.H > 1200 || c.X+c.W > 1200 {
+		t.Fatalf("kẹp thất bại: %+v", c)
+	}
+	if c.W < 1 || c.H < 1 {
+		t.Fatalf("kích thước tối thiểu: %+v", c)
+	}
+	ok := clampRect(PhotoboothRect{X: 100, Y: 200, W: 300, H: 400})
+	if ok != (PhotoboothRect{X: 100, Y: 200, W: 300, H: 400}) {
+		t.Fatalf("ô hợp lệ không được đổi: %+v", ok)
+	}
+}
+
 func TestGuideFracLabelMapping(t *testing.T) {
 	cases := []struct {
 		index, total int
