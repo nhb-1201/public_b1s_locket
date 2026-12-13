@@ -276,6 +276,21 @@ async function handleNextDns(request, url, env, profileId) {
  */
 export default {
   async fetch(request, env = {}, ctx = {}) {
+    // Bọc toàn bộ: một ngoại lệ bất ngờ (mạng ngoài/4G, upstream lỗi, dữ liệu
+    // dị dạng) KHÔNG được để handler trả null → Workers báo
+    // "fetchEvent.respondWith received an error: returned response is null".
+    try {
+      return await handleRequest(request, env, ctx);
+    } catch (err) {
+      return jsonResponse(
+        { error: `Lỗi máy chủ DoH: ${(err && err.message) || err}`, Status: 2, service: SERVICE_NAME },
+        500,
+      );
+    }
+  },
+};
+
+async function handleRequest(request, env = {}, ctx = {}) {
     const url = new URL(request.url);
     const pathname = url.pathname.replace(/\/+$/, '') || '/';
 
@@ -335,7 +350,6 @@ export default {
     }
 
     return jsonResponse({ error: 'Not found', service: SERVICE_NAME }, 404);
-  },
-};
+}
 
 export { isWhitelisted, whitelistReason, normalizeHost, pickProfile };
