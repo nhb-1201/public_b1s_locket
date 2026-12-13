@@ -61,13 +61,30 @@ type proxyServer struct {
 	frames  *handler.FramePool
 	catalog *handler.FrameCatalog
 	ward    *handler.WardChecker
-	proxy   *httputil.ReverseProxy
+	// usernameDir: uid Firebase → username đã duyệt (học từ phản hồi hồ sơ).
+	usernameDir *handler.UsernameDirectory
+	// customCat: catalog mục tùy chỉnh cá nhân từ backend B1sTeam.
+	customCat *handler.CustomCatalog
+	proxy     *httputil.ReverseProxy
 
 	mitmLimiter   *handler.Limiter
 	staticLimiter *handler.Limiter
 	upstream      *upstreamLimiter
 
 	startedAt time.Time
+}
+
+// customCatalogURL suy ra endpoint catalog cá nhân từ URL Ward đã cấu hình
+// (…/api/v2/locket/approved → …/api/v2/locket/custom-catalog).
+func customCatalogURL(wardURL string) string {
+	u := strings.TrimSpace(wardURL)
+	if u == "" {
+		return ""
+	}
+	if strings.Contains(u, "/approved") {
+		return strings.Replace(u, "/approved", "/custom-catalog", 1)
+	}
+	return strings.TrimSuffix(u, "/") + "/custom-catalog"
 }
 
 // upstreamLimiter gioi han so request upstream chay song song.
@@ -136,6 +153,8 @@ func main() {
 		frames:        handler.NewFramePool(cfg.FrameWorkers, cfg.FrameHealthTTL),
 		catalog:       catalog,
 		ward:          handler.NewWardChecker(cfg.WardMode, cfg.WardBackendURL, cfg.WardSecret),
+		usernameDir:   handler.NewUsernameDirectory(),
+		customCat:     handler.NewCustomCatalog(customCatalogURL(cfg.WardBackendURL), cfg.WardSecret),
 		mitmLimiter:   handler.NewLimiter(cfg.MITMBurst, cfg.MITMRefillPerMin),
 		staticLimiter: handler.NewLimiter(cfg.StaticBurst, cfg.StaticRefillPerMin),
 		upstream:      newUpstreamLimiter(cfg.UpstreamWorkers),
@@ -380,7 +399,28 @@ func (s *proxyServer) modify(resp *http.Response) error {
 		if err != nil {
 			return err
 		}
-		out, err := handler.InjectFirebase(body, s.catalog, s.cfg.FrameWorkers)
+		// Cá nhân hoá: uid Firebase (từ JWT) → username đã học → catalog mục
+		// tùy chỉnh của chính user đó chèn vào camera_filter_config dưới nhóm
+		// @username_custom_. Mọi bước lỗi đều giữ nguyên cấu hình gốc.
+		camCfg := ""
+		if s.usernameDir != nil && s.customCat != nil {
+			if uid := handler.FirebaseUIDFromAuth(req.Header.Get("Authorization")); uid != "" {
+				if uname := s.usernameDir.Lookup(uid); uname != "" {
+					if items := s.customCat.For(req.Context(), uname); len(items) > 0 {
+						if merged := handler.MergeCustomFilters(handler.CameraFilterConfigJSON(), items); merged != handler.CameraFilterConfigJSON() {
+							camCfg = merged
+							s.log.Info("custom catalog da chen vao camera_filter_config", "username", uname, "items", len(items))
+						}
+					}
+				}
+			}
+		}
+		var out []byte
+		if camCfg != "" {
+			out, err = handler.InjectFirebaseCustom(body, s.catalog, s.cfg.FrameWorkers, camCfg)
+		} else {
+			out, err = handler.InjectFirebase(body, s.catalog, s.cfg.FrameWorkers)
+		}
 		if err != nil {
 			replaceBody(resp, body)
 			return nil
@@ -411,6 +451,16 @@ func (s *proxyServer) modify(resp *http.Response) error {
 			// để app không bị vỡ decode (mất danh sách bạn bè).
 			replaceBody(resp, body)
 			return nil
+		}
+		// Học uid Firebase → username từ phản hồi hồ sơ: đây là nơi duy nhất
+		// proxy thấy cả token (uid) lẫn username, dùng để cá nhân hoá catalog
+		// ở request Remote Config sau đó.
+		if handler.IsOwnProfilePath(path) {
+			if names := handler.ExtractUsernamesJSON(body); len(names) > 0 {
+				if uid := handler.FirebaseUIDFromAuth(req.Header.Get("Authorization")); uid != "" {
+					s.usernameDir.Learn(uid, names[0])
+				}
+			}
 		}
 		// Ward: endpoint ho so cua chinh user — trich username roi doi chieu
 		// danh sach da duyet. Chua dang ky → khoa Gold (+ popup dang ky) hoac

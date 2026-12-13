@@ -315,6 +315,19 @@ func mergeFrameEntry(existing string, frames []Frame) string {
 //  6. feature_discovery_popup_config → B1sTeam Gold popup
 //  7. Legacy: forceGoldParam for parameterGroups/parameters keys that look gold
 func InjectFirebase(body []byte, catalog *FrameCatalog, workers []string) ([]byte, error) {
+	return InjectFirebaseCustom(body, catalog, workers, cameraFilterConfigJSON)
+}
+
+// CameraFilterConfigJSON trả snapshot camera_filter_config gốc (để tầng trên
+// chèn mục cá nhân rồi truyền lại qua InjectFirebaseCustom).
+func CameraFilterConfigJSON() string { return cameraFilterConfigJSON }
+
+// InjectFirebaseCustom như InjectFirebase nhưng dùng camera_filter_config đã
+// tuỳ biến (catalog cá nhân của user) thay cho bản gốc.
+func InjectFirebaseCustom(body []byte, catalog *FrameCatalog, workers []string, cameraConfig string) ([]byte, error) {
+	if cameraConfig == "" {
+		cameraConfig = cameraFilterConfigJSON
+	}
 	root, err := decodeObject(body)
 	if err != nil {
 		return nil, err
@@ -336,8 +349,8 @@ func InjectFirebase(body []byte, catalog *FrameCatalog, workers []string) ([]byt
 	entries["client_cache_ttl_sec"] = "0"
 
 	// 2b) camera_filter_config ĐẦY ĐỦ (633KB — bundled). Thiếu nó thì app chỉ hiện Gold badge.
-	entries["camera_filter_config"] = cameraFilterConfigJSON
-	entries["celebrity_filter_config"] = celebrityFilterConfigJSON
+	entries["camera_filter_config"] = cameraConfig
+	entries["celebrity_filter_config"] = fmt.Sprintf(`{"celebrityUid":"locket_admin_custom","cameraFilterConfig":%s}`, cameraConfig)
 	entries["camera_filter_sheet_enabled"] = "true"
 	entries["camera_filter_picker_enabled"] = "true"
 	entries["camera_filter_sheet_selection_enabled"] = "true"
