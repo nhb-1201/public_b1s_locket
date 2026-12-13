@@ -71,6 +71,28 @@ func TestSanitizeRectsGoMatchesWebRules(t *testing.T) {
 	}
 }
 
+func TestAlignDetectedOrderKeepsGeoOrder(t *testing.T) {
+	// geo xếp theo CỘT dọc (thứ tự người dùng chụp trong app), bộ dò trả theo
+	// HÀNG ngang → phải sắp lại đúng thứ tự geo, nếu không ảnh 2,3,4 lệch ô.
+	geo := []PhotoboothRect{
+		{X: 100, Y: 100, W: 200, H: 200},
+		{X: 100, Y: 400, W: 200, H: 200},
+	}
+	detected := []PhotoboothRect{
+		{X: 102, Y: 402, W: 196, H: 198}, // ô thứ 2 phát hiện trước
+		{X: 101, Y: 99, W: 198, H: 201},
+	}
+	got := alignDetectedOrder(geo, detected)
+	if got[0].Y != 99 || got[1].Y != 402 {
+		t.Fatalf("phải theo thứ tự geo: %+v", got)
+	}
+	// Ô thừa (dò nhiều hơn geo) được giữ ở cuối, không mất.
+	extra := alignDetectedOrder(geo[:1], detected)
+	if len(extra) != 2 {
+		t.Fatalf("không được làm mất ô dò thừa: %+v", extra)
+	}
+}
+
 func TestClampRectNeverOverflows(t *testing.T) {
 	bad := PhotoboothRect{X: -50, Y: 1100, W: 500, H: 500}
 	c := clampRect(bad)

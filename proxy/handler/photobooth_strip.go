@@ -13,6 +13,7 @@ import (
 	"image/jpeg"
 	"image/png"
 	"log"
+	"math"
 	"regexp"
 	"sort"
 	"strings"
@@ -229,6 +230,47 @@ func sanitizeRectsGo(rects []PhotoboothRect, slots int) []PhotoboothRect {
 // stripRects là geo hiệu lực cho luồng ghép strip phía app.
 func stripRects(f PhotoboothFrame) []PhotoboothRect {
 	return sanitizeRectsGo(f.Geo, f.Slots)
+}
+
+// alignDetectedOrder sắp lại các ô DO BỘ DÒ ALPHA tìm được theo đúng thứ tự
+// của geo gốc. Bộ dò sắp theo hàng/cột nên với khung bố trí khác (cột dọc,
+// so le…) thứ tự có thể khác geo mà người dùng thấy trong app khi chụp →
+// ảnh 2,3,4 bị ghép lệch ô dù ô 1 đúng. Ghép mỗi ô geo với ô dò chồng lấn
+// nhiều nhất (không chồng thì gần tâm nhất), mỗi ô dò dùng đúng một lần.
+func alignDetectedOrder(geo, detected []PhotoboothRect) []PhotoboothRect {
+	if len(geo) == 0 || len(detected) == 0 {
+		return detected
+	}
+	used := make([]bool, len(detected))
+	out := make([]PhotoboothRect, 0, len(detected))
+	for _, g := range geo {
+		best, bestScore := -1, 0.0
+		for i, d := range detected {
+			if used[i] {
+				continue
+			}
+			score := rectOverlapRatio(g, d)
+			if score == 0 {
+				cx := float64((g.X + g.W/2) - (d.X + d.W/2))
+				cy := float64((g.Y + g.H/2) - (d.Y + d.H/2))
+				dist := math.Sqrt(cx*cx + cy*cy)
+				score = -dist // gần hơn = điểm cao hơn
+			}
+			if best < 0 || score > bestScore {
+				best, bestScore = i, score
+			}
+		}
+		if best >= 0 {
+			used[best] = true
+			out = append(out, detected[best])
+		}
+	}
+	for i, d := range detected {
+		if !used[i] {
+			out = append(out, d)
+		}
+	}
+	return out
 }
 
 // ── Phiên tích lũy ảnh photobooth theo người dùng ──────────────────────────
@@ -836,7 +878,13 @@ func BurnPhotoboothStrip(ctx context.Context, photoURL, filterID, authHeader, ui
 	// pixel là nguyên nhân ảnh lệch khỏi ô trong app.
 	effRects := rects
 	if det := cachedDetectedRects(frameURL, frameImg, len(rects)); det != nil {
-		effRects = sanitizeRectsGo(det, frame.Slots)
+		// Giữ thứ tự geo (thứ tự người dùng chụp trong app) sau khi dò alpha.
+		effRects = alignDetectedOrder(rects, sanitizeRectsGo(det, frame.Slots))
+	} else if frame.Slots != len(rects) {
+		// Số ô khai báo khác số ô geo đã dọn: thử dò theo slots khai báo.
+		if det := cachedDetectedRects(frameURL, frameImg, frame.Slots); det != nil {
+			effRects = alignDetectedOrder(rects, sanitizeRectsGo(det, frame.Slots))
+		}
 	}
 	jpegBytes, outW, outH, err := compositeStrip(snapshot, frameImg, effRects)
 	if err != nil {
