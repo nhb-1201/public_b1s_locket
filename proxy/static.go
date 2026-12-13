@@ -107,10 +107,11 @@ func setSecurityHeaders(w http.ResponseWriter) {
 	h.Set("X-Robots-Tag", "noindex, nofollow")
 }
 
-// writeJSON ghi JSON ra response.
+// writeJSON ghi JSON ra response. Không tự gọi WriteHeader(200): vài nơi đã
+// ghi status (vd 4xx) trước khi gọi hàm này, gọi thêm gây cảnh báo
+// "superfluous response.WriteHeader" trong log. Encode tự ghi 200 khi chưa có.
 func writeJSON(w http.ResponseWriter, payload map[string]any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.WriteHeader(http.StatusOK)
 	_ = json.NewEncoder(w).Encode(payload)
 }
 
