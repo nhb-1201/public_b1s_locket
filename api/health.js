@@ -8,7 +8,7 @@
  */
 
 const { getQuery, sendJson, withErrorHandling } = require('./lib/http');
-const { getStoreBackend } = require('./lib/nextdns-store');
+const { getStoreBackend } = require('./lib/store');
 
 /** Version of the B1sTeam LocketGold backend. */
 const VERSION = '8.0.0';

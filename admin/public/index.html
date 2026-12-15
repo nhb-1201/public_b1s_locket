@@ -270,44 +270,11 @@
 
     <div class="stats">
       <div class="stat">
-        <div class="k">Tài khoản NextDNS</div>
-        <div class="v" id="stat-accounts">—</div>
-        <div class="d" id="stat-accounts-sub">đang tải…</div>
-      </div>
-      <div class="stat">
-        <div class="k">Tổng truy vấn</div>
-        <div class="v" id="stat-queries">—</div>
-        <div class="d" id="stat-queries-sub">từ bộ nhớ tạm</div>
-      </div>
-      <div class="stat">
-        <div class="k">Tỉ lệ xoay vòng</div>
-        <div class="v" id="stat-ratio">80%</div>
-        <div class="d">NextDNS / trực tiếp</div>
-      </div>
-      <div class="stat">
         <div class="k">Trạng thái API</div>
         <div class="v" id="stat-api">—</div>
         <div class="d" id="stat-api-sub">b1steam-api</div>
       </div>
     </div>
-
-    <section class="panel">
-      <h2>🧭 Chính sách xoay vòng 80%</h2>
-      <p class="hint">Bật/tắt việc dùng profile NextDNS riêng cho 80% lượt truy vấn (phần còn lại đi thẳng về máy chủ Fly.io).</p>
-      <label class="toggle">
-        <input type="checkbox" id="ratio-toggle" checked />
-        <span class="track"></span>
-        <span id="ratio-label">Đang bật — 80% NextDNS / 20% trực tiếp</span>
-      </label>
-    </section>
-
-    <section class="panel">
-      <h2>📦 Tài khoản NextDNS</h2>
-      <p class="hint">Mỗi thẻ hiển thị profile id, email, DNS URL và số truy vấn đã dùng.</p>
-      <div class="cards" id="accounts-list">
-        <div class="empty">Đang tải danh sách…</div>
-      </div>
-    </section>
 
     <section class="panel">
       <h2>🔗 Liên kết tải cho người dùng</h2>
@@ -449,139 +416,8 @@
   function showDashboard() {
     byId('login-view').style.display = 'none';
     byId('dash-view').classList.add('active');
-    loadAccounts();
-    loadRatio();
     refreshHealth();
   }
-
-  /* ------------------------------------------------------------------ */
-  /* Danh sách tài khoản                                                 */
-  /* ------------------------------------------------------------------ */
-  var accountsList = byId('accounts-list');
-
-  function loadAccounts() {
-    fetchJson('/api/accounts').then(function (data) {
-      renderAccounts((data && data.accounts) || []);
-    }).catch(function (err) {
-      accountsList.textContent = '';
-      accountsList.appendChild(el('div', 'empty', 'Không tải được danh sách: ' + err.message));
-    });
-  }
-
-  function renderAccounts(accounts) {
-    accountsList.textContent = '';
-    byId('stat-accounts').textContent = accounts.length;
-    byId('stat-accounts-sub').textContent = accounts.length
-      ? accounts.filter(function (a) { return a.is_active; }).length + ' đang hoạt động'
-      : 'chưa có tài khoản';
-
-    var total = 0;
-    accounts.forEach(function (account) { total += Number(account.query_count) || 0; });
-    byId('stat-queries').textContent = total.toLocaleString('vi-VN');
-
-    if (!accounts.length) {
-      accountsList.appendChild(el('div', 'empty', 'Chưa có tài khoản NextDNS nào.'));
-      return;
-    }
-
-    accounts.forEach(function (account) {
-      var card = el('div', 'account');
-
-      var head = el('div', 'head');
-      var left = el('div');
-      left.appendChild(el('div', 'pid', account.profile_id || '—'));
-      left.appendChild(el('div', 'name', account.profile_name || 'Không tên'));
-      head.appendChild(left);
-      head.appendChild(el('span', 'pill' + (account.is_active ? ' active' : ''),
-        account.is_active ? 'Hoạt động' : 'Ngủ'));
-      card.appendChild(head);
-
-      var kv = el('div', 'kv');
-      var rows = [
-        ['Email', account.email || '—'],
-        ['DNS URL', account.dns_url || '—'],
-        ['Fly IP', account.fly_ip || '—'],
-        ['Truy vấn', String(account.query_count || 0)],
-        ['Rewrite', String(account.rewrites || 0)]
-      ];
-      rows.forEach(function (row) {
-        kv.appendChild(el('span', null, row[0]));
-        kv.appendChild(el('span', null, row[1]));
-      });
-      card.appendChild(kv);
-
-      var actions = el('div', 'actions');
-
-      var rotateBtn = el('button', 'ghost small', 'Xoay');
-      rotateBtn.addEventListener('click', function () {
-        rotateBtn.disabled = true;
-        fetchJson('/api/rotate', { method: 'POST', body: { profile_id: account.profile_id } })
-          .then(function (data) {
-            toast('Đã xoay profile: ' + ((data && data.rewrites) || []).length + ' rewrite', 'ok');
-            loadAccounts();
-          })
-          .catch(function (err) { toast(err.message, 'err'); })
-          .finally(function () { rotateBtn.disabled = false; });
-      });
-      actions.appendChild(rotateBtn);
-
-      var usageBtn = el('button', 'ghost small', 'Usage');
-      usageBtn.addEventListener('click', function () {
-        usageBtn.disabled = true;
-        fetchJson('/api/usage?profile_id=' + encodeURIComponent(account.profile_id))
-          .then(function (data) {
-            toast('Đã dùng ' + (data.queries || 0) + '/' + (data.limit || 0) + ' truy vấn', 'ok');
-            loadAccounts();
-          })
-          .catch(function (err) { toast(err.message, 'err'); })
-          .finally(function () { usageBtn.disabled = false; });
-      });
-      actions.appendChild(usageBtn);
-
-      var delBtn = el('button', 'danger small', 'Xoá');
-      delBtn.addEventListener('click', function () {
-        if (!window.confirm('Xoá profile ' + account.profile_id + '?')) return;
-        delBtn.disabled = true;
-        fetchJson('/api/accounts?profile_id=' + encodeURIComponent(account.profile_id), { method: 'DELETE' })
-          .then(function () { toast('Đã xoá tài khoản', 'ok'); loadAccounts(); })
-          .catch(function (err) { toast(err.message, 'err'); })
-          .finally(function () { delBtn.disabled = false; });
-      });
-      actions.appendChild(delBtn);
-
-      card.appendChild(actions);
-      accountsList.appendChild(card);
-    });
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Tỉ lệ xoay vòng                                                     */
-  /* ------------------------------------------------------------------ */
-  var ratioToggle = byId('ratio-toggle');
-
-  function loadRatio() {
-    fetchJson('/api/rotate').then(function (data) {
-      var ratio = data && typeof data.ratio === 'number' ? data.ratio : 0.8;
-      ratioToggle.checked = ratio > 0;
-      applyRatio(ratio);
-    }).catch(function () { /* giữ nguyên */ });
-  }
-
-  function applyRatio(ratio) {
-    var percent = Math.round(ratio * 100);
-    byId('stat-ratio').textContent = percent + '%';
-    byId('ratio-label').textContent = ratio > 0
-      ? 'Đang bật — ' + percent + '% NextDNS / ' + (100 - percent) + '% trực tiếp'
-      : 'Đang tắt — 100% trực tiếp';
-  }
-
-  ratioToggle.addEventListener('change', function () {
-    var ratio = ratioToggle.checked ? 0.8 : 0;
-    applyRatio(ratio);
-    fetchJson('/api/rotate', { method: 'POST', body: { ratio: ratio } })
-      .then(function () { toast('Đã cập nhật tỉ lệ xoay vòng', 'ok'); })
-      .catch(function (err) { toast(err.message, 'err'); });
-  });
 
   /* ------------------------------------------------------------------ */
   /* Liên kết tải                                                        */
@@ -642,8 +478,6 @@
   }
 
   byId('refresh-btn').addEventListener('click', function () {
-    loadAccounts();
-    loadRatio();
     refreshHealth();
     toast('Đã làm mới');
   });

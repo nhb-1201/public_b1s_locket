@@ -1,13 +1,14 @@
 /**
  * B1sTeam — LocketGold (Free)
- * Cloudflare Worker — DoH endpoint with NextDNS rotation.
+ * Cloudflare Worker — DoH endpoint phan bo upstream theo tai khoan.
  *
  * Routes:
  *   GET  /health                 -> {"ok":true,"service":"b1steam-dns"}
- *   GET  /<profileId>/dns-query  -> forwarded to https://dns.nextdns.io/<profileId>
- *   GET  /fly/dns-query          -> allow-list hosts answered with the Fly.io
- *                                   MITM proxy IP, everything else is resolved
- *                                   through 1.1.1.1 / 1.0.0.1
+ *   GET  /<segment>/dns-query    -> token route: allow-list → Fly MITM IP,
+ *                                   con lai forward sang ho upstream duoc phan bo
+ *                                   co dinh (Google DNS hoac Cloudflare 1.1.1.2,
+ *                                   IPv4+IPv6, tu fallback khi loi)
+ *   GET  /fly/dns-query          -> public: allow-list → Fly MITM IP, con lai REFUSED
  *
  * Both RFC 8484 wire format (`application/dns-message`) and the JSON API
  * (`application/dns-json`) are supported.
@@ -21,14 +22,12 @@ import {
   buildWireResponse,
   buildFlyJsonAnswer,
   resolveJson,
-  resolveJsonVia,
   forwardWire,
-  wireCacheGet,
-  wireCacheKey,
-  wireCacheSet,
+  familyForKey,
+  wireEndpointsFor,
+  jsonEndpointsFor,
 } from './resolve.js';
 import { rateLimiter } from './ratelimit.js';
-import { pickProfile, parsePool, DEFAULT_RATIO } from './rotator.js';
 
 /** Service name reported by /health. */
 export const SERVICE_NAME = 'b1steam-dns';
@@ -39,9 +38,6 @@ export const SERVICE_NAME = 'b1steam-dns';
  * Nếu thiếu: mọi câu trả lời /fly/* trỏ về 0.0.0.0 (vô hiệu hoá MITM, không lộ gì).
  */
 export const DEFAULT_FLY_IP = '0.0.0.0';
-
-/** Default rotation ratio (80% NextDNS / 20% direct). */
-export const DEFAULT_ROTATION_RATIO = DEFAULT_RATIO;
 
 /** TTL (seconds) of the allow-list answers. */
 const FLY_TTL = 60;
@@ -127,18 +123,6 @@ export function flyProxyIp(env = {}) {
 }
 
 /**
- * Rotation ratio configured for the worker.
- *
- * @param {object} env
- * @returns {number}
- */
-export function rotationRatio(env = {}) {
-  const raw = Number(env.ROTATION_RATIO);
-  if (!Number.isFinite(raw)) return DEFAULT_ROTATION_RATIO;
-  return Math.min(1, Math.max(0, raw));
-}
-
-/**
  * Handle the public "fly" route.
  *
  * @param {Request} request
@@ -169,9 +153,6 @@ async function handleFly(request, url, env) {
   }
   const format = detectFormat(request, url);
   const ip = flyProxyIp(env);
-  const pool = parsePool(env.NEXTDNS_POOL);
-  const ratio = rotationRatio(env);
-  const rotationKey = url.searchParams.get('profile') || clientIp(request);
 
   if (format === 'wire') {
     const bytes = new Uint8Array(await request.arrayBuffer());
@@ -229,41 +210,78 @@ async function handleFly(request, url, env) {
 }
 
 /**
- * Handle the per user NextDNS route.
+ * Handle the per-account token route: allow-list → Fly MITM IP, everything
+ * else forwarded to the upstream family allocated for this segment
+ * (Google or Cloudflare 1.1.1.2, IPv4 + IPv6, fallback to the other family).
  *
  * @param {Request} request
  * @param {URL} url
  * @param {object} env
- * @param {string} profileId
+ * @param {string} segment token segment taken from the path
  * @returns {Promise<Response>}
  */
-async function handleNextDns(request, url, env, profileId) {
-  const base = String(env.NEXTDNS_BASE || 'https://dns.nextdns.io').replace(/\/+$/, '');
-  const target = `${base}${url.pathname}${url.search}`;
-
-  const headers = new Headers();
-  const accept = request.headers.get('accept');
-  if (accept) headers.set('accept', accept);
-  const contentType = request.headers.get('content-type');
-  if (contentType) headers.set('content-type', contentType);
-
-  let body;
-  if (request.method !== 'GET' && request.method !== 'HEAD') {
-    body = await request.arrayBuffer();
+async function handleAlloc(request, url, env, segment) {
+  if (isBlockedUA(request.headers.get('user-agent'))) {
+    return jsonResponse({ error: 'blocked', Status: 5 }, 403);
   }
+  const format = detectFormat(request, url);
+  const ip = flyProxyIp(env);
+  const family = familyForKey(segment);
 
-  try {
-    const upstream = await fetch(target, { method: request.method, headers, body });
-    const responseHeaders = baseHeaders({
-      'Content-Type': upstream.headers.get('content-type') || 'application/dns-message',
+  if (format === 'wire') {
+    const bytes = new Uint8Array(await request.arrayBuffer());
+    const question = parseWireQuestion(bytes);
+    if (!question) {
+      return jsonResponse({ error: 'Malformed DNS message', Status: 2 }, 400);
+    }
+    if (isWhitelisted(question.name)) {
+      const answer = buildWireResponse({
+        request: bytes,
+        ip: question.type === 1 ? ip : '',
+        ttl: FLY_TTL,
+      });
+      return new Response(answer, {
+        status: 200,
+        headers: baseHeaders({ 'Content-Type': 'application/dns-message' }),
+      });
+    }
+    const upstream = await forwardWire(bytes, { endpoints: wireEndpointsFor(family) });
+    if (upstream) {
+      return new Response(upstream, {
+        status: 200,
+        headers: baseHeaders({ 'Content-Type': 'application/dns-message', 'X-DoH-Family': family }),
+      });
+    }
+    const servfail = buildWireResponse({ request: bytes, ip: '', rcode: 2 });
+    return new Response(servfail, {
+      status: 200,
+      headers: baseHeaders({ 'Content-Type': 'application/dns-message' }),
     });
-    return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
-  } catch (err) {
-    return jsonResponse(
-      { error: `Không kết nối được NextDNS: ${(err && err.message) || err}`, Status: 2 },
-      502,
-    );
   }
+
+  const name = normalizeHost(url.searchParams.get('name') || '');
+  const type = (url.searchParams.get('type') || 'A').toUpperCase();
+  if (!name) {
+    return jsonResponse({ error: 'Thiếu tham số name', Status: 2 }, 400);
+  }
+  if (isWhitelisted(name)) {
+    return jsonResponse(buildFlyJsonAnswer(name, type, ip, FLY_TTL));
+  }
+  const answer = await resolveJson(name, type, { endpoints: jsonEndpointsFor(family) });
+  if (answer) {
+    return jsonResponse(answer);
+  }
+  return jsonResponse({
+    Status: 2,
+    TC: false,
+    RD: true,
+    RA: true,
+    AD: false,
+    CD: false,
+    Question: [{ name, type }],
+    Answer: [],
+    Comment: 'B1sTeam LocketGold - upstream unavailable',
+  });
 }
 
 /**
@@ -344,12 +362,12 @@ async function handleRequest(request, env = {}, ctx = {}) {
       return handleFly(request, url, env);
     }
 
-    const profileMatch = /^\/([A-Za-z0-9_-]{4,64})\/dns-query$/i.exec(pathname);
+    const profileMatch = /^\/([A-Za-z0-9_.\-]{4,128})\/dns-query$/i.exec(pathname);
     if (profileMatch) {
-      return handleNextDns(request, url, env, profileMatch[1]);
+      return handleAlloc(request, url, env, profileMatch[1]);
     }
 
     return jsonResponse({ error: 'Not found', service: SERVICE_NAME }, 404);
 }
 
-export { isWhitelisted, whitelistReason, normalizeHost, pickProfile };
+export { isWhitelisted, whitelistReason, normalizeHost };

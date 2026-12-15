@@ -11,7 +11,7 @@
 const crypto = require('crypto');
 const { getQuery, sendText, sendError, withErrorHandling } = require('./lib/http');
 const { authorizeLicenseAsync, hashLicenseKey } = require('./lib/license');
-const { findLicenseKey } = require('./lib/nextdns-store');
+const { findLicenseKey } = require('./lib/store');
 const { buildMobileconfig, loadCaDerBase64, DEFAULT_DNS_URL } = require('./lib/mobileconfig');
 
 /**

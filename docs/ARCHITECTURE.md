@@ -11,7 +11,7 @@ thế được cho nhau để luôn có ít nhất một đường hoạt độn
 
 | # | Tầng | Công nghệ | Nhiệm vụ |
 |---|------|-----------|-----------|
-| 1 | DoH Edge | Cloudflare Worker | Định tuyến DNS Locket → proxy Fly / NextDNS riêng |
+| 1 | DoH Edge | Cloudflare Worker | Định tuyến DNS Locket → proxy Fly / upstream phân bổ (Google/Cloudflare) |
 | 2 | MITM proxy | Go 1.25 trên Fly.io | Bơm entitlement + mở khung **qua mạng** |
 | 3 | Root CA hệ thống | ECDSA P-256 | Cho phép iOS giải mã TLS tới MITM proxy |
 | 4 | Worker khung | 6 × Cloudflare Worker | Phục vụ PNG khung Kawaii (round-robin) |
@@ -128,19 +128,18 @@ Mỗi worker phục vụ:
 * `GET /f/:id` → bytes PNG (thiếu asset → trả PNG 1×1 trong suốt, **không** 500)
 * `GET /health` → `{"ok":true,"worker":"b1steam-frames"}`
 
-### 2.2. Xoay vòng NextDNS 80%
+### 2.2. Phân bổ upstream theo tài khoản (Google / Cloudflare)
 
 ```
-nextdns/rotate.js
-  pickProfile(profiles, { profileId, ratio = 0.8 })
-  → 80% : profile NextDNS riêng của user (rewrite domain → IP Fly)
-  → 20% : profile dự phòng / direct
-  → fallback 1.1.1.1 khi profile bão hòa hoặc lỗi
+mọi tầng DoH (backend lib/dnsalloc · Worker dns-resolver · Go proxy · Worker dns/)
+  family = FNV-1a("b1steam:dns-alloc:" + key) % 2   (key = userId / token segment / IP)
+  → cloudflare : 1.1.1.2, 1.0.0.2 (IPv6: 2606:4700:4700::1112, ::1002) — chặn mã độc
+  → google     : 8.8.8.8, 8.8.4.4 (IPv6: 2001:4860:4860::8888, ::8844)
+  → upstream lỗi/chậm → thử IP còn lại trong họ → fallback họ bên kia
 ```
 
-Quyết định **ổn định theo user** (hash `profileId`) để cache/CDN hiệu quả, nhưng tỉ lệ
-tổng vẫn ~80%. Số liệu lượng truy vấn đọc từ
-`https://api.nextdns.io/profiles/<id>/analytics/status`.
+Phân bổ **cố định theo tài khoản** ở mọi tầng (cùng thuật toán hash) để cache/CDN
+hiệu quả; không còn hạn mức truy vấn hay tài khoản upstream riêng theo user.
 
 ---
 
@@ -148,7 +147,7 @@ tổng vẫn ~80%. Số liệu lượng truy vấn đọc từ
 
 | Dữ liệu | Lưu ở đâu | Ghi chú |
 |----------|-----------|---------|
-| DNS query của user | Không lưu ở worker Fly | NextDNS tự quản lý log của account |
+| DNS query của user | Không lưu ở worker Fly | Upstream Google/Cloudflare xử lý theo phân bổ tài khoản |
 | Ảnh người dùng | **Không lưu** | Proxy không ghi body |
 | Audit admin | D1 (`locketgold_audit`) | Chỉ `ip_hash` (sha256+salt), không lưu IP thô |
 | Hồ sơ .mobileconfig | Không lưu | Client tự cài, không gửi dữ liệu về B1sTeam |
@@ -161,7 +160,7 @@ tổng vẫn ~80%. Số liệu lượng truy vấn đọc từ
 ┌─────────────────────────────────────────────────────────────┐
 │ L7  CSP · HSTS preload · X-Frame-Options DENY · COOP/CORP   │
 ├─────────────────────────────────────────────────────────────┤
-│ L6  DoH riêng theo tài khoản (NextDNS) + HMAC payload       │
+│ L6  DoH riêng theo tài khoản (phân bổ Google/Cloudflare)    │
 ├─────────────────────────────────────────────────────────────┤
 │ L5  Rate-limit 3 tầng (proxy MITM · static · DoH)           │
 ├─────────────────────────────────────────────────────────────┤
@@ -203,8 +202,8 @@ trả `429`. Đây là ranh giới giữa "hỗ trợ người dùng" và "trở
 | Biến | Mặc định | Ý nghĩa |
 |------|----------|---------|
 | `FLY_PROXY_IP` | *đặt trong `[vars]`/secret, KHÔNG commit vào repo* | IP trả về cho domain trong allow-list (IP Fly.io MITM) |
-| `NEXTDNS_BASE` | `https://dns.nextdns.io` | Upstream NextDNS |
-| `PUBLIC_DOH` | `https://1.1.1.1/dns-query` | Fallback |
+
+Pool upstream cố định trong code (`src/resolve.js`): Cloudflare 1.1.1.2/1.0.0.2 (+IPv6 2606:4700:4700::1112/::1002) và Google 8.8.8.8/8.8.4.4 (+IPv6 2001:4860:4860::8888/::8844), tự fallback khi lỗi.
 
 ### 5.3. API / Admin
 
@@ -212,7 +211,7 @@ trả `429`. Đây là ranh giới giữa "hỗ trợ người dùng" và "trở
 |------|---------|
 | `LICENSE_SECRET` | Khóa HMAC-SHA256 ký license key (nếu bật lại license nội bộ) |
 | `ADMIN_PASSWORD` | Mật khẩu admin panel |
-| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | Lưu account NextDNS (tuỳ chọn) |
+| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | Lưu license key (tuỳ chọn) |
 | `D1_API_TOKEN` / `D1_DATABASE_ID` | Lưu vào Cloudflare D1 (tuỳ chọn) |
 
 ---
@@ -220,7 +219,7 @@ trả `429`. Đây là ranh giới giữa "hỗ trợ người dùng" và "trở
 ## 6. Kiểm thử
 
 ```bash
-node --test tests/                 # license · mobileconfig · rotation · scanner
+node --test tests/                 # license · mobileconfig · scanner
 node scanner/index.js --self-check # assert logic scanner
 node scanner/index.js --dns        # resolve host tìm thấy
 ```
@@ -241,7 +240,6 @@ cd proxy && go test ./...
 | `ios/` | Hồ sơ mẫu `.mobileconfig` | — (tham khảo) |
 | `ca/` | Root CA + sinh hồ sơ | Chạy 1 lần, offline |
 | `dns/` | Worker DoH | Cloudflare Workers (`doh.b1s.id.vn`) |
-| `nextdns/` | Engine + client | Dùng bởi `api/`, `dns/` |
 | `workers/frames/` | Worker khung | Cloudflare Workers × 6 |
 | `api/` | Handler HTTP | Vercel / Worker |
 | `admin/` | Bảng quản trị | Vercel / Worker |

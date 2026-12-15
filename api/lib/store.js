@@ -2,7 +2,7 @@
 
 /**
  * B1sTeam — LocketGold (Free)
- * Storage adapter for NextDNS accounts and license keys.
+ * Storage adapter for license keys.
  *
  * Backend priority chain:
  *   1. Cloudflare D1 REST  (D1_API_TOKEN + D1_DATABASE_ID [+ D1_ACCOUNT_ID])
@@ -15,12 +15,10 @@
 
 const crypto = require('crypto');
 
-const NEXTDNS_TABLE = 'nextdns_accounts';
 const LICENSE_TABLE = 'license_keys';
 
 /** In-memory fallback store (module scope => survives hot reloads in dev). */
 const memory = {
-  nextdns: new Map(),
   licenses: new Map(),
 };
 
@@ -140,271 +138,6 @@ async function supabaseRequest(table, options = {}) {
   } finally {
     clearTimeout(timer);
   }
-}
-
-/**
- * Normalise a stored row (rewrites may be a JSON string or an array).
- *
- * @param {object|null} row
- * @returns {object|null}
- */
-function normalizeRow(row) {
-  if (!row) return null;
-  const out = { ...row };
-  if (typeof out.rewrites === 'string') {
-    try {
-      out.rewrites = JSON.parse(out.rewrites);
-    } catch (_err) {
-      out.rewrites = [];
-    }
-  }
-  if (!Array.isArray(out.rewrites)) out.rewrites = out.rewrites ? [out.rewrites] : [];
-  if (typeof out.is_active === 'string') out.is_active = out.is_active !== '0' && out.is_active !== 'false';
-  if (typeof out.query_count === 'string') out.query_count = Number(out.query_count) || 0;
-  return out;
-}
-
-/**
- * @param {object} account
- * @returns {object} normalized account row
- */
-function normalizeAccount(account = {}) {
-  const now = new Date().toISOString();
-  return {
-    id: account.id || crypto.randomUUID(),
-    profile_id: String(account.profile_id || '').trim(),
-    profile_name: String(account.profile_name || account.name || '').trim(),
-    email: String(account.email || '').trim(),
-    password: String(account.password || ''),
-    dns_url: String(account.dns_url || '').trim(),
-    fly_ip: String(account.fly_ip || '').trim(),
-    rewrites: JSON.stringify(Array.isArray(account.rewrites) ? account.rewrites : []),
-    query_count: Number(account.query_count) || 0,
-    is_active: account.is_active === false ? 0 : 1,
-    created_at: account.created_at || now,
-    updated_at: now,
-  };
-}
-
-/**
- * Persist a NextDNS account (insert or update by profile_id).
- *
- * @param {object} account
- * @returns {Promise<object>} the stored row
- */
-async function saveNextDnsAccount(account) {
-  const row = normalizeAccount(account);
-  if (!row.profile_id) throw new Error('profile_id là bắt buộc');
-
-  const backend = getStoreBackend();
-  if (backend === 'd1') {
-    await d1Query(
-      `insert into ${NEXTDNS_TABLE}
-         (id, profile_id, profile_name, email, password, dns_url, fly_ip, rewrites, query_count, is_active, created_at, updated_at)
-       values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-       on conflict(profile_id) do update set
-         profile_name = excluded.profile_name,
-         email        = excluded.email,
-         password     = excluded.password,
-         dns_url      = excluded.dns_url,
-         fly_ip       = excluded.fly_ip,
-         rewrites     = excluded.rewrites,
-         query_count  = excluded.query_count,
-         is_active    = excluded.is_active,
-         updated_at   = excluded.updated_at`,
-      [
-        row.id,
-        row.profile_id,
-        row.profile_name,
-        row.email,
-        row.password,
-        row.dns_url,
-        row.fly_ip,
-        row.rewrites,
-        row.query_count,
-        row.is_active,
-        row.created_at,
-        row.updated_at,
-      ],
-    );
-    return row;
-  }
-
-  if (backend === 'supabase') {
-    const [result] = await supabaseRequest(NEXTDNS_TABLE, {
-      method: 'POST',
-      body: row,
-      query: 'on_conflict=profile_id',
-      prefer: 'resolution=merge-duplicates,return=representation',
-    });
-    return normalizeRow(result) || row;
-  }
-
-  memory.nextdns.set(row.profile_id, row);
-  return row;
-}
-
-/**
- * List every stored NextDNS account (newest first).
- *
- * @returns {Promise<object[]>}
- */
-async function listNextDnsAccounts() {
-  const backend = getStoreBackend();
-  if (backend === 'd1') {
-    const rows = await d1Query(
-      `select * from ${NEXTDNS_TABLE} order by created_at desc`,
-    );
-    return rows.map(normalizeRow).filter(Boolean);
-  }
-  if (backend === 'supabase') {
-    const rows = await supabaseRequest(NEXTDNS_TABLE, {
-      query: 'select=*&order=created_at.desc',
-    });
-    return rows.map(normalizeRow).filter(Boolean);
-  }
-  return Array.from(memory.nextdns.values())
-    .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
-    .map(normalizeRow);
-}
-
-/**
- * Find a single account by profile id.
- *
- * @param {string} profileId
- * @returns {Promise<object|null>}
- */
-async function getNextDnsAccount(profileId) {
-  const id = String(profileId || '').trim();
-  if (!id) return null;
-  const backend = getStoreBackend();
-  if (backend === 'd1') {
-    const rows = await d1Query(`select * from ${NEXTDNS_TABLE} where profile_id = ? limit 1`, [id]);
-    return normalizeRow(rows[0]);
-  }
-  if (backend === 'supabase') {
-    const rows = await supabaseRequest(NEXTDNS_TABLE, {
-      query: `select=*&profile_id=eq.${encodeURIComponent(id)}&limit=1`,
-    });
-    return normalizeRow(rows[0]);
-  }
-  return normalizeRow(memory.nextdns.get(id) || null);
-}
-
-/**
- * Patch an existing account.
- *
- * @param {string} profileId
- * @param {object} patch
- * @returns {Promise<object|null>}
- */
-async function updateNextDnsAccount(profileId, patch = {}) {
-  const id = String(profileId || '').trim();
-  if (!id) return null;
-  const allowed = [
-    'profile_name',
-    'email',
-    'password',
-    'dns_url',
-    'fly_ip',
-    'rewrites',
-    'query_count',
-    'is_active',
-  ];
-  const fields = [];
-  const values = [];
-  for (const field of allowed) {
-    if (!Object.prototype.hasOwnProperty.call(patch, field)) continue;
-    let value = patch[field];
-    if (field === 'rewrites') value = JSON.stringify(Array.isArray(value) ? value : []);
-    if (field === 'is_active') value = value ? 1 : 0;
-    fields.push(`${field} = ?`);
-    values.push(value);
-  }
-  if (!fields.length) return getNextDnsAccount(id);
-
-  const updatedAt = new Date().toISOString();
-  fields.push('updated_at = ?');
-  values.push(updatedAt);
-
-  const backend = getStoreBackend();
-  if (backend === 'd1') {
-    await d1Query(`update ${NEXTDNS_TABLE} set ${fields.join(', ')} where profile_id = ?`, [
-      ...values,
-      id,
-    ]);
-    return getNextDnsAccount(id);
-  }
-  if (backend === 'supabase') {
-    const body = {};
-    for (const field of allowed) {
-      if (!Object.prototype.hasOwnProperty.call(patch, field)) continue;
-      let value = patch[field];
-      if (field === 'rewrites') value = JSON.stringify(Array.isArray(value) ? value : []);
-      if (field === 'is_active') value = value ? 1 : 0;
-      body[field] = value;
-    }
-    body.updated_at = updatedAt;
-    await supabaseRequest(NEXTDNS_TABLE, {
-      method: 'PATCH',
-      body,
-      query: `profile_id=eq.${encodeURIComponent(id)}`,
-      prefer: 'return=minimal',
-    });
-    return getNextDnsAccount(id);
-  }
-
-  const current = memory.nextdns.get(id);
-  if (!current) return null;
-  const next = { ...current };
-  for (const field of allowed) {
-    if (!Object.prototype.hasOwnProperty.call(patch, field)) continue;
-    let value = patch[field];
-    if (field === 'rewrites') value = JSON.stringify(Array.isArray(value) ? value : []);
-    if (field === 'is_active') value = value ? 1 : 0;
-    next[field] = value;
-  }
-  next.updated_at = updatedAt;
-  memory.nextdns.set(id, next);
-  return normalizeRow(next);
-}
-
-/**
- * Delete an account.
- *
- * @param {string} profileId
- * @returns {Promise<boolean>} true when a row was removed
- */
-async function deleteNextDnsAccount(profileId) {
-  const id = String(profileId || '').trim();
-  if (!id) return false;
-  const backend = getStoreBackend();
-  if (backend === 'd1') {
-    const rows = await d1Query(`delete from ${NEXTDNS_TABLE} where profile_id = ? returning profile_id`, [id]);
-    return rows.length > 0;
-  }
-  if (backend === 'supabase') {
-    const rows = await supabaseRequest(NEXTDNS_TABLE, {
-      method: 'DELETE',
-      query: `profile_id=eq.${encodeURIComponent(id)}`,
-      prefer: 'return=representation',
-    });
-    return rows.length > 0;
-  }
-  return memory.nextdns.delete(id);
-}
-
-/**
- * Update the query counter of an account.
- *
- * @param {string} profileId
- * @param {number} queryCount
- * @returns {Promise<object|null>}
- */
-async function updateQueryUsage(profileId, queryCount) {
-  const id = String(profileId || '').trim();
-  if (!id) return null;
-  return updateNextDnsAccount(id, { query_count: Number(queryCount) || 0 });
 }
 
 /**
@@ -544,23 +277,15 @@ async function revokeLicenseKey(keyHash) {
  * Reset the in-memory fallback (used by tests).
  */
 function resetMemoryStore() {
-  memory.nextdns.clear();
   memory.licenses.clear();
 }
 
 module.exports = {
-  NEXTDNS_TABLE,
   LICENSE_TABLE,
   backendFlags,
   getStoreBackend,
   d1Query,
   supabaseRequest,
-  saveNextDnsAccount,
-  listNextDnsAccounts,
-  getNextDnsAccount,
-  updateNextDnsAccount,
-  deleteNextDnsAccount,
-  updateQueryUsage,
   saveLicenseKey,
   findLicenseKey,
   listLicenseKeys,

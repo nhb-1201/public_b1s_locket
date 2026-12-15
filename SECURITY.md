@@ -8,7 +8,7 @@
 | Thành phần | Private key nằm ở đâu? | Ghi chú |
 |---|---|---|
 | B1sTeam Root CA (CN=B1sTeam Root CA) | Fly.io (qua secret, KHÔNG commit vào repo) | Sinh leaf theo SNI — ngoài repo, không log |
-| Backend (`locket.b1s.id.vn`) | Cloudflare (không xuất) | DoH riêng + NextDNS tài khoản; không giữ CA |
+| Backend (`locket.b1s.id.vn`) | Cloudflare (không xuất) | DoH riêng phân bổ Google/Cloudflare theo tài khoản; không giữ CA |
 | DoH worker | — | Không log domain; không quan hệ tới nội dung request |
 | Frame workers | Cloudflare | Bắt buộc `x-b1s-proxy-key` (hoặc `x-b1s-license + x-b1s-device`) |
 

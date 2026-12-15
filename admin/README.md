@@ -7,10 +7,7 @@ CDN) + các endpoint quản trị.
 admin/
 ├─ public/index.html   # giao diện (dark + gold, tiếng Việt)
 ├─ api/                # endpoint quản trị
-│  ├─ auth.js          # đăng nhập / kiểm tra phiên / đăng xuất
-│  ├─ accounts.js      # danh sách + xoá tài khoản NextDNS
-│  ├─ rotate.js        # tỉ lệ xoay vòng 80% + xoay profile
-│  └─ usage.js         # lượt truy vấn của một profile
+│  └─ auth.js          # đăng nhập / kiểm tra phiên / đăng xuất
 └─ lib/auth.js         # ký & kiểm tra session token (HMAC-SHA256)
 ```
 
@@ -21,11 +18,6 @@ admin/
 | POST   | `/api/auth`                     | `{ password, remember }` → `{ ok, token, expiresAt }` |
 | GET    | `/api/auth`                     | Kiểm tra token hiện tại                            |
 | DELETE | `/api/auth`                     | Đăng xuất (xoá cookie)                            |
-| GET    | `/api/accounts`                 | Danh sách tài khoản NextDNS                        |
-| DELETE | `/api/accounts?profile_id=…`    | Xoá tài khoản                                      |
-| GET    | `/api/rotate`                   | Tỉ lệ xoay vòng hiện tại                          |
-| POST   | `/api/rotate`                   | `{ ratio }` đặt tỉ lệ · `{ profile_id }` xoay profile (cập nhật lại rewrite) |
-| GET    | `/api/usage?profile_id=…`       | Lượt truy vấn của profile                          |
 
 Mọi endpoint (trừ `POST /api/auth`) đều cần header
 `Authorization: Bearer <token>` (hoặc cookie `b1s_admin_token`).
@@ -46,10 +38,7 @@ Mọi endpoint (trừ `POST /api/auth`) đều cần header
 ## Giao diện
 
 * Cổng đăng nhập (mật khẩu + "ghi nhớ").
-* Thẻ số liệu: số tài khoản, tổng truy vấn, tỉ lệ xoay vòng, trạng thái API.
-* Công tắc bật/tắt chính sách "xoay vòng 80%".
-* Lưới thẻ tài khoản NextDNS: profile id, email, DNS URL, số truy vấn, nút
-  **Xoay / Usage / Xoá**.
+* Thẻ số liệu: trạng thái API.
 * Khu liên kết tải cho người dùng (module / conf / mobileconfig) kèm ô nhập
   license key.
 * Bảng trạng thái dịch vụ, tự làm mới mỗi 15 giây.

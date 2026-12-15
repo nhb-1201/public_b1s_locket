@@ -15,10 +15,13 @@ import {
   cacheSet,
   cacheGet,
   clearCache,
+  stableHash32,
+  familyForKey,
+  wireEndpointsFor,
+  jsonEndpointsFor,
 } from '../src/resolve.js';
 import { createRateLimiter, DEFAULT_LIMIT, DEFAULT_WINDOW_MS } from '../src/ratelimit.js';
-import { pickProfile, parsePool, stableHash } from '../src/rotator.js';
-import worker, { detectFormat, flyProxyIp, rotationRatio, clientIp } from '../src/index.js';
+import worker, { detectFormat, flyProxyIp, clientIp } from '../src/index.js';
 
 /**
  * Build a DNS query (wire format) for the given name.
@@ -163,36 +166,32 @@ test('the rate limiter allows 60 queries per 10 minutes', () => {
   assert.equal(limiter.check('1.2.3.4', now + DEFAULT_WINDOW_MS).allowed, true);
 });
 
-test('the rotation is deterministic and keeps the 80% ratio', () => {
-  const pool = [
-    { id: 'aaa', kind: 'nextdns' },
-    { id: 'bbb', kind: 'nextdns' },
-    { id: 'ccc', kind: 'nextdns' },
-  ];
-  const fallback = { id: 'fly', kind: 'fallback' };
+test('upstream allocation is deterministic per key (shared FNV-1a spec)', () => {
+  assert.equal(stableHash32('b1steam'), stableHash32('b1steam'));
+  assert.notEqual(stableHash32('a'), stableHash32('b'));
 
-  const first = pickProfile(pool, { profileId: 'user-42', ratio: 0.8, fallback });
-  const second = pickProfile(pool, { profileId: 'user-42', ratio: 0.8, fallback });
-  assert.equal(first.profile.id, second.profile.id);
-  assert.equal(first.route, second.route);
-
-  let hits = 0;
-  const samples = 20000;
-  for (let i = 0; i < samples; i += 1) {
-    const choice = pickProfile(pool, { profileId: `user-${i}`, ratio: 0.8, fallback });
-    if (choice.route === 'nextdns') hits += 1;
+  // Vector doi chieu da kiem chung voi backend (TS) va Go proxy (cung thuat toan).
+  const vectors = new Map([
+    ['user-123', 'google'],
+    ['b1steam-user-1', 'cloudflare'],
+    ['203.0.113.7', 'cloudflare'],
+    ['550e8400-e29b-41d4-a716-446655440000', 'cloudflare'],
+  ]);
+  for (const [key, want] of vectors) {
+    assert.equal(familyForKey(key), want, `${key} phải phân bổ ${want}`);
+    assert.equal(familyForKey(key), want, 'phân bổ phải ổn định khi gọi lại');
   }
-  const measured = hits / samples;
-  assert.ok(measured > 0.75 && measured < 0.85, `tỉ lệ đo được ${measured}`);
-});
 
-test('stableHash is stable and parsePool understands the env variable', () => {
-  assert.equal(stableHash('b1steam'), stableHash('b1steam'));
-  assert.notEqual(stableHash('a'), stableHash('b'));
-  const pool = parsePool(' abc123 , def456 ');
-  assert.equal(pool.length, 2);
-  assert.equal(pool[0].id, 'abc123');
-  assert.equal(pool[0].dns_url, 'https://dns.nextdns.io/abc123');
+  // Endpoint thu tu: ho phan bo truoc (IPv4 + IPv6), ho con lai fallback.
+  const wire = wireEndpointsFor('cloudflare');
+  assert.equal(wire[0], 'https://1.1.1.2/dns-query');
+  assert.equal(wire[1], 'https://1.0.0.2/dns-query');
+  assert.equal(wire[2], 'https://[2606:4700:4700::1112]/dns-query');
+  assert.equal(wire[4], 'https://8.8.8.8/dns-query');
+  const json = jsonEndpointsFor('google');
+  assert.equal(json[0], 'https://8.8.8.8/resolve');
+  assert.equal(json[2], 'https://[2001:4860:4860::8888]/resolve');
+  assert.equal(json[4], 'https://1.1.1.2/dns-query');
 });
 
 test('the worker answers the health probe', async () => {
@@ -244,7 +243,7 @@ test('the worker rate limits after the burst limit', async () => {
   assert.equal(body.limit, DEFAULT_LIMIT);
 });
 
-test('helper: detectFormat, flyProxyIp, rotationRatio and clientIp', () => {
+test('helper: detectFormat, flyProxyIp and clientIp', () => {
   const url = new URL('https://dns.b1s.id.vn/fly/dns-query?name=a.com');
   assert.equal(detectFormat(new Request(url, { headers: { Accept: 'application/dns-json' } }), url), 'json');
   assert.equal(
@@ -256,8 +255,6 @@ test('helper: detectFormat, flyProxyIp, rotationRatio and clientIp', () => {
   );
   assert.equal(flyProxyIp({ FLY_PROXY_IP: '1.2.3.4' }), '1.2.3.4');
   assert.equal(flyProxyIp({}), '0.0.0.0'); // không commit IP thật — mặc định luôn là 0.0.0.0
-  assert.equal(rotationRatio({ ROTATION_RATIO: '0.5' }), 0.5);
-  assert.equal(rotationRatio({}), 0.8);
   assert.equal(
     clientIp(new Request('https://dns.b1s.id.vn/', { headers: { 'CF-Connecting-IP': '9.9.9.9' } })),
     '9.9.9.9',

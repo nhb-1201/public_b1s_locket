@@ -9,8 +9,6 @@ trả về JSON khi lỗi.
 | Method | URL                                                        | Trả về                                              |
 | ------ | ---------------------------------------------------------- | --------------------------------------------------- |
 | GET    | `/api/generate-profile?key=B1S-XXXX-XXXX-XXXX`             | File `.mobileconfig` (Root CA + DoH)                 |
-| POST   | `/api/nextdns-create`                                      | Tạo tài khoản NextDNS, trả về DNS URL                |
-| GET    | `/api/nextdns-usage?profile_id=…`                          | Số truy vấn đã dùng của profile                       |
 | GET    | `/api/health`                                              | `{"ok":true,"service":"b1steam-api","version":"8.0.0","time":"…"}` |
 
 Alias ngắn (khai báo trong `vercel.json`): `/api/profile`.
@@ -32,7 +30,7 @@ Key không hợp lệ → **HTTP 401** với body `{"success":false,"error":"…
 | `keys.js`            | Định dạng `B1S-XXXX-XXXX-XXXX` (Crockford base32, bỏ I/L/O/U) + chuẩn hoá + sinh key |
 | `license.js`         | Phát hành / xác minh license (HMAC-SHA256, so sánh thời gian hằng số)          |
 | `mobileconfig.js`    | Bộ sinh plist XML (payload Root CA + payload DoH)                                |
-| `nextdns-store.js`   | Adapter lưu trữ: Cloudflare D1 REST → Supabase REST → bộ nhớ tạm               |
+| `store.js`           | Adapter lưu trữ license key: Cloudflare D1 REST → Supabase REST → bộ nhớ tạm   |
 | `http.js`            | Tiện ích HTTP dùng chung (CORS, JSON, parse body, bọc lỗi)                       |
 
 ## License key

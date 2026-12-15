@@ -4,7 +4,7 @@
 > B1sTeam — [b1s.id.vn](https://b1s.id.vn) · Zalo `083.3399.553`
 
 `public_b1s_locket` là **source-of-truth của toàn bộ hệ thống LocketGold (Free)**:
-proxy MITM bằng Go chạy trên Fly.io, Root CA, DoH + NextDNS xoay vòng, worker
+proxy MITM bằng Go chạy trên Fly.io, Root CA, DoH phân bổ Google/Cloudflare theo tài khoản, worker
 Cloudflare phục vụ khung, tới API, admin panel và SQL migration.
 
 > ⭐ **Chỉ còn Phương Thức 1 (DNS).** Phương Thức 2 (Shadowrocket / `.conf` / `.sgmodule`)
@@ -46,22 +46,21 @@ public_b1s_locket/
 │   └─ fly.toml             app b1steam-locketgold · region sin · TCP 443 + HTTP 8080
 ├─ ca/                      Root CA + sinh hồ sơ iOS (Python, chỉ cần `cryptography`)
 ├─ dns/                     ★ Cloudflare Worker DoH
-│   ├─ src/index.js          /<token>/dns-query (NextDNS riêng) · /fly/dns-query (allow-list → Fly)
+│   ├─ src/index.js          /<segment>/dns-query (phân bổ Google/Cloudflare) · /fly/dns-query (allow-list → Fly)
 │   ├─ src/whitelist.js      danh sách host Locket/RevenueCat/Firebase
-│   ├─ src/rotator.js        xoay vòng NextDNS 80%
+│   ├─ src/resolve.js        pool upstream + phân bổ theo hash + cache
 │   ├─ src/ratelimit.js      60 truy vấn / 10 phút / IP
 │   └─ wrangler.toml
-├─ nextdns/                 API client NextDNS + engine xoay vòng 80%
 ├─ workers/frames/          6 worker luân phiên phục vụ khung (b1steam-frames-1..6-<subdomain>.workers.dev)
 ├─ frame-worker/            ★ Worker photon WASM — VẼ KHUNG lên ảnh user (α) (b1steam-frame-raw)
 │   ├─ src/index.ts         POST /apply-frame (input_url → 1024² ảnh đã có khung) · /frame-raw (upload) · /health
 │   ├─ src/frames-data.ts   ảnh khung nhúng base64 (fallback) + URL CDN
 │   └─ wrangler.raw.toml    deploy: npx wrangler deploy --config wrangler.raw.toml (+ secret PROXY_SHARED_KEY)
-├─ api/                     Handler Vercel: .mobileconfig · nextdns-create/usage · health
+├─ api/                     Handler Vercel: .mobileconfig (license) · health
 ├─ admin/                   Bảng quản trị (HTML tĩnh) + API HMAC-session
 ├─ scanner/                 Quét IP/domain hardcode trong cây mã nguồn
 ├─ sql/migrations/          DDL SQLite/D1 + seed
-├─ tests/                   node:test — license · mobileconfig · rotation · scanner
+├─ tests/                   node:test — license · mobileconfig · scanner
 ├─ ios/                     Hồ sơ mẫu .mobileconfig (Phương Thức 1 — DNS)
 ├─ assets/                  Icon · khung · sticker
 └─ docs/ARCHITECTURE.md     Sơ đồ luồng dữ liệu chi tiết
@@ -77,7 +76,7 @@ public_b1s_locket/
     ▼
 ┌─────────────────────────────────────────────┐
 │ doh.b1s.id.vn  (Cloudflare Worker)           │
-│  /<token>/dns-query  → NextDNS riêng user    │
+│  /<segment>/dns-query → upstream phân bổ     │
 │  /fly/dns-query      → allow-list → IP Fly   │
 └─────────────────────────────────────────────┘
     │
@@ -147,7 +146,7 @@ fly deploy --depot=false --config fly.toml
 
 ```bash
 cd dns
-npx wrangler deploy        # cần biến FLY_PROXY_IP, NEXTDNS_PROFILE_*
+npx wrangler deploy        # cần secret FLY_PROXY_IP
 ```
 </details>
 

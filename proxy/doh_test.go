@@ -8,9 +8,11 @@ import (
 	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/netip"
+	"strings"
 	"testing"
 )
 
@@ -113,10 +115,45 @@ func TestDoHWhitelistedAAAANodata(t *testing.T) {
 	}
 }
 
-func TestDoHNonWhitelistedRefused(t *testing.T) {
+// stubUpstreamDung cho test phan bo: wire -> tra A 192.0.2.55; JSON -> Status 0 cung dia chi.
+func stubUpstreamForTest(t *testing.T) *httptest.Server {
+	t.Helper()
+	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.Contains(r.URL.Path, "resolve") {
+			w.Header().Set("Content-Type", "application/dns-json")
+			_, _ = w.Write([]byte(`{"Status":0,"Question":[{"name":"alloc-test.example","type":1}],"Answer":[{"name":"alloc-test.example","type":1,"TTL":60,"data":"192.0.2.55"}]}`))
+			return
+		}
+		body, _ := io.ReadAll(r.Body)
+		q, err := parseDoHQuestion(body)
+		if err != nil {
+			http.Error(w, "bad query", http.StatusBadRequest)
+			return
+		}
+		w.Header().Set("Content-Type", "application/dns-message")
+		_, _ = w.Write(buildDoHWireResponse(body, q, [4]byte{192, 0, 2, 55}, true))
+	}))
+}
+
+func withStubUpstreamPools(t *testing.T, srv *httptest.Server) {
+	t.Helper()
+	oldWire, oldJSON := dohWirePools, dohJSONPools
+	t.Cleanup(func() { dohWirePools, dohJSONPools = oldWire, oldJSON })
+	wire := srv.URL + "/dns-query"
+	dohWirePools = map[string][]string{"cloudflare": {wire}, "google": {wire}}
+	dohJSONPools = map[string][]string{
+		"cloudflare": {srv.URL + "/dns-query"},
+		"google":     {srv.URL + "/resolve"},
+	}
+}
+
+func TestDoHNonWhitelistedTokenForwardsUpstream(t *testing.T) {
 	t.Setenv("DOH_PATH_TOKEN", "testtoken123")
-	// Ngoài allow-list: REFUSED (RCODE 5), không có answer, ID khớp request.
-	q := buildWireQueryForTest(0x3333, "example.com", 1)
+	srv := stubUpstreamForTest(t)
+	defer srv.Close()
+	withStubUpstreamPools(t, srv)
+	// Token dùng chung hợp lệ -> phân bổ theo IP: forward upstream, có answer.
+	q := buildWireQueryForTest(0x3333, "alloc-test.example", 1)
 	req := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
 	req.Header.Set("Content-Type", "application/dns-message")
 	rec := httptest.NewRecorder()
@@ -125,7 +162,36 @@ func TestDoHNonWhitelistedRefused(t *testing.T) {
 		t.Fatalf("status %d", rec.Code)
 	}
 	body := rec.Body.Bytes()
-	if binary.BigEndian.Uint16(body[0:]) != 0x3333 {
+	ip, an := parseAnswerIPForTest(t, body)
+	if an != 1 || ip != [4]byte{192, 0, 2, 55} {
+		t.Fatalf("phải forward upstream có answer: ancount=%d ip=%v", an, ip)
+	}
+
+	// JSON: Status 0 từ upstream.
+	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=alloc-test.example&type=A", nil)
+	rec2 := httptest.NewRecorder()
+	handleFlyDNS(rec2, withDoHToken(req2))
+	var parsed struct {
+		Status int `json:"Status"`
+	}
+	if err := json.Unmarshal(rec2.Body.Bytes(), &parsed); err != nil || parsed.Status != 0 {
+		t.Fatalf("JSON phải Status 0 từ upstream, được err=%v body=%s", err, rec2.Body.String())
+	}
+}
+
+func TestDoHNonWhitelistedPublicRefused(t *testing.T) {
+	// Đường public /fly không token (Host doh.b1s.id.vn): REFUSED như cũ.
+	q := buildWireQueryForTest(0x4444, "example.com", 1)
+	req := httptest.NewRequest(http.MethodPost, "/fly/dns-query", bytes.NewReader(q))
+	req.Host = "doh.b1s.id.vn"
+	req.Header.Set("Content-Type", "application/dns-message")
+	rec := httptest.NewRecorder()
+	handleFlyDNS(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d", rec.Code)
+	}
+	body := rec.Body.Bytes()
+	if binary.BigEndian.Uint16(body[0:]) != 0x4444 {
 		t.Fatalf("ID response phải khớp request, được %x", binary.BigEndian.Uint16(body[0:]))
 	}
 	if rcode := body[3] & 0x0f; rcode != 5 {
@@ -137,13 +203,36 @@ func TestDoHNonWhitelistedRefused(t *testing.T) {
 
 	// JSON: Status 5.
 	req2 := httptest.NewRequest(http.MethodGet, "/fly/dns-query?name=example.com&type=A", nil)
+	req2.Host = "doh.b1s.id.vn"
 	rec2 := httptest.NewRecorder()
-	handleFlyDNS(rec2, withDoHToken(req2))
+	handleFlyDNS(rec2, req2)
 	var parsed struct {
 		Status int `json:"Status"`
 	}
 	if err := json.Unmarshal(rec2.Body.Bytes(), &parsed); err != nil || parsed.Status != 5 {
 		t.Fatalf("JSON phải Status 5, được err=%v body=%s", err, rec2.Body.String())
+	}
+}
+
+func TestDoHFamilyForKey(t *testing.T) {
+	// Vector doi chieu da kiem chung voi ban JS/TS (cung FNV-1a + namespace).
+	cases := map[string]string{
+		"user-123":                                  "google",
+		"b1steam-user-1":                            "cloudflare",
+		"203.0.113.7":                               "cloudflare",
+		"550e8400-e29b-41d4-a716-446655440000":      "cloudflare",
+	}
+	for key, want := range cases {
+		if got := dohFamilyForKey(key); got != want {
+			t.Fatalf("key %q: got %s want %s (on dinh ke ca khi goi lai: %s)", key, got, want, dohFamilyForKey(key))
+		}
+	}
+	seen := map[string]bool{}
+	for i := 0; i < 100; i++ {
+		seen[dohFamilyForKey("user-" + string(rune('0'+i%10)) + "-" + string(rune('A'+i/10)))] = true
+	}
+	if !seen["google"] || !seen["cloudflare"] {
+		t.Fatalf("100 khoa phai xuat hien ca 2 ho upstream: %v", seen)
 	}
 }
 

@@ -23,7 +23,7 @@ ios/
 ## Build / vận hành
 
 - Proxy MITM Fly.io: `proxy/` (Go) — xem `proxy/README.md`.
-- DoH: `dns/` (Cloudflare Worker) + `nextdns/` (rotation 80/20) — xem `dns/README.md`.
+- DoH: `dns/` (Cloudflare Worker, phân bổ upstream Google/Cloudflare theo tài khoản) — xem `dns/README.md`.
 - Worker khung: `workers/frames/` + `frame-worker/` — xem `workers/frames/README.md`.
-- API serverless (Vercel): `api/` — `generate-profile` (.mobileconfig cá nhân hóa), `nextdns-*`, `health`.
+- API serverless (Vercel): `api/` — `generate-profile` (.mobileconfig cá nhân hóa), `health`.
 - Landing page: `index.html` — hướng dẫn DNS 1 chạm.

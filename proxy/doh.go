@@ -7,10 +7,14 @@ package main
 //	/health/fly     probe doi chieu IP Fly (giong Worker ban hien tai)
 //
 // Host trong allow-list (supplementalMatchDomains) -> tra IP FLY_PROXY_IP
-// (MITM noi bo). Moi host khac -> forward upstream 1.1.1.1 kem cache RAM
-// 60s (ke ca wire). Rate limit rieng cho DNS (burst 600, refill 10/s/IP).
+// (MITM noi bo). Host ngoai allow-list: duong token theo tai khoan thi forward
+// sang ho upstream duoc phan bo co dinh (Google DNS hoac Cloudflare chan ma
+// doc 1.1.1.2, gom IPv4+IPv6; loi thi fallback ho con lai + cache RAM 60s);
+// duong public /fly khong token van REFUSED (khong phai open resolver).
+// Rate limit rieng cho DNS (burst 600, refill 10/s/IP).
 
 import (
+	"bytes"
 	"context"
 	"crypto/hmac"
 	"crypto/sha256"
@@ -605,6 +609,148 @@ func dohBlockedUA(ua string) bool {
 	return false
 }
 
+// ── Pool upstream duoc phan bo theo tai khoan (Google | Cloudflare) ────────
+// Cloudflare dung dai chan ma doc 1.1.1.2/1.0.0.2 (IPv6 ::1112/::1002); Google
+// 8.8.8.8/8.8.4.4 (IPv6 2001:4860:4860::8888/::8844). JSON API cua Google la
+// /resolve (khac /dns-query cua Cloudflare) nen hai map tach rieng — test co
+// the ghi de ca hai de tro vao stub server.
+var (
+	dohWirePools = map[string][]string{
+		"cloudflare": {
+			"https://1.1.1.2/dns-query",
+			"https://1.0.0.2/dns-query",
+			"https://[2606:4700:4700::1112]/dns-query",
+			"https://[2606:4700:4700::1002]/dns-query",
+		},
+		"google": {
+			"https://8.8.8.8/dns-query",
+			"https://8.8.4.4/dns-query",
+			"https://[2001:4860:4860::8888]/dns-query",
+			"https://[2001:4860:4860::8844]/dns-query",
+		},
+	}
+	dohJSONPools = map[string][]string{
+		"cloudflare": {
+			"https://1.1.1.2/dns-query",
+			"https://1.0.0.2/dns-query",
+			"https://[2606:4700:4700::1112]/dns-query",
+			"https://[2606:4700:4700::1002]/dns-query",
+		},
+		"google": {
+			"https://8.8.8.8/resolve",
+			"https://8.8.4.4/resolve",
+			"https://[2001:4860:4860::8888]/resolve",
+			"https://[2001:4860:4860::8844]/resolve",
+		},
+	}
+)
+
+// dohStableHash32: FNV-1a 32-bit tren byte UTF-8 — cung thuat toan voi backend
+// (lib/dnsalloc) va DoH Worker (dns-resolver) de phan bo khop nhau o moi tang.
+func dohStableHash32(s string) uint32 {
+	var h uint32 = 0x811c9dc5
+	for i := 0; i < len(s); i++ {
+		h ^= uint32(s[i])
+		h *= 0x01000193
+	}
+	return h
+}
+
+// dohFamilyForKey: ho upstream co dinh cho 1 khoa phan bo (userId tu token,
+// hoac IP client voi token dung chung).
+func dohFamilyForKey(key string) string {
+	if dohStableHash32("b1steam:dns-alloc:"+key)%2 == 0 {
+		return "cloudflare"
+	}
+	return "google"
+}
+
+// dohOrderedEndpoints: thu ho duoc phan bo truoc, ho con lai fallback.
+func dohOrderedEndpoints(pools map[string][]string, family string) []string {
+	other := "google"
+	if family == "google" {
+		other = "cloudflare"
+	}
+	out := append([]string(nil), pools[family]...)
+	return append(out, pools[other]...)
+}
+
+// dohForwardWire forward nguyen van query wire sang upstream theo ho phan bo.
+func dohForwardWire(query []byte, family string) []byte {
+	client := &http.Client{Timeout: 3500 * time.Millisecond}
+	for _, ep := range dohOrderedEndpoints(dohWirePools, family) {
+		ctx, cancel := context.WithTimeout(context.Background(), 3500*time.Millisecond)
+		req, err := http.NewRequestWithContext(ctx, http.MethodPost, ep, bytes.NewReader(query))
+		if err != nil {
+			cancel()
+			continue
+		}
+		req.Header.Set("Content-Type", "application/dns-message")
+		req.Header.Set("Accept", "application/dns-message")
+		resp, err := client.Do(req)
+		if err != nil {
+			cancel()
+			continue
+		}
+		body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+		_ = resp.Body.Close()
+		cancel()
+		if err == nil && resp.StatusCode == http.StatusOK && len(body) >= 12 {
+			return body
+		}
+	}
+	return nil
+}
+
+// dohForwardJSON truy van upstream JSON API theo ho phan bo, tra nguyen van body.
+func dohForwardJSON(name, qtype, family string) []byte {
+	client := &http.Client{Timeout: 3500 * time.Millisecond}
+	for _, ep := range dohOrderedEndpoints(dohJSONPools, family) {
+		ctx, cancel := context.WithTimeout(context.Background(), 3500*time.Millisecond)
+		u := ep + "?name=" + encodeQuery(name) + "&type=" + encodeQuery(qtype)
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
+		if err != nil {
+			cancel()
+			continue
+		}
+		req.Header.Set("Accept", "application/dns-json")
+		resp, err := client.Do(req)
+		if err != nil {
+			cancel()
+			continue
+		}
+		body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+		_ = resp.Body.Close()
+		cancel()
+		if err == nil && resp.StatusCode == http.StatusOK && len(body) > 0 {
+			return body
+		}
+	}
+	return nil
+}
+
+// dohAllocKey tra khoa phan bo upstream tu request:
+//   - token theo tai khoan hop le -> userId trong token.
+//   - token dung chung DOH_PATH_TOKEN -> IP client (phan bo on dinh theo IP).
+//   - duong public /fly khong token -> ("", false): khong phan bo, giu REFUSED.
+func dohAllocKey(r *http.Request) (string, bool) {
+	tok := r.PathValue("token")
+	if tok == "" {
+		return "", false
+	}
+	if uid, ok := dohUserTokenUID(tok); ok {
+		return uid, true
+	}
+	if want := strings.TrimSpace(os.Getenv("DOH_PATH_TOKEN")); want != "" && len(tok) == len(want) && subtle.ConstantTimeCompare([]byte(tok), []byte(want)) == 1 {
+		ip, _, err := net.SplitHostPort(r.RemoteAddr)
+		if err != nil {
+			ip = r.RemoteAddr
+		}
+		return ip, true
+	}
+	return "", false
+}
+
 // dohTokenOK kiem tra quyen goi DoH:
 //   - Token rieng theo tai khoan: <base64url(userId)>.<hmac32> voi
 //     DOH_TOKEN_SECRET (backend sinh, local nay kiem chung — khong can DB).
@@ -630,33 +776,42 @@ func dohTokenOK(r *http.Request) bool {
 	return false
 }
 
-// dohUserTokenValid kiem chung token theo tai khoan + danh sach chan rieng.
-func dohUserTokenValid(tok string) bool {
+// dohUserTokenUID kiem chung token theo tai khoan + danh sach chan rieng,
+// tra ve userId gia tri khi hop le (de phan bo upstream co dinh theo tai khoan).
+func dohUserTokenUID(tok string) (string, bool) {
 	secret := strings.TrimSpace(os.Getenv("DOH_TOKEN_SECRET"))
 	if secret == "" {
-		return false
+		return "", false
 	}
 	parts := strings.SplitN(tok, ".", 2)
 	if len(parts) != 2 || len(parts[1]) != 32 {
-		return false
+		return "", false
 	}
 	uidBytes, err := base64.RawURLEncoding.DecodeString(parts[0])
 	if err != nil {
-		return false
+		return "", false
 	}
 	uid := string(uidBytes)
 	if uid == "" {
-		return false
+		return "", false
 	}
 	for _, denied := range strings.Split(os.Getenv("DOH_DENY_USERS"), ",") {
 		if strings.TrimSpace(denied) == uid {
-			return false
+			return "", false
 		}
 	}
 	mac := hmac.New(sha256.New, []byte(secret))
 	mac.Write([]byte(uid))
 	expect := hex.EncodeToString(mac.Sum(nil))[:32]
-	return subtle.ConstantTimeCompare([]byte(parts[1]), []byte(expect)) == 1
+	if subtle.ConstantTimeCompare([]byte(parts[1]), []byte(expect)) != 1 {
+		return "", false
+	}
+	return uid, true
+}
+
+func dohUserTokenValid(tok string) bool {
+	_, ok := dohUserTokenUID(tok)
+	return ok
 }
 
 func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
@@ -720,8 +875,27 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 			_, _ = w.Write(buildDoHWireResponse(query, q, ipBytes, hasIP))
 			return
 		}
-		// Ngoài allow-list: REFUSED — resolver này chỉ phục vụ host Locket
-		// trong hồ sơ iOS; tên khác đi DNS nhà mạng (client tự fallback).
+		// Ngoài allow-list:
+		//   - Đường token (theo tài khoản/IP): forward sang họ upstream đã phân bổ
+		//     (Google hoặc Cloudflare 1.1.1.2, IPv4+IPv6), cache RAM 60s theo họ.
+		//   - Đường public /fly không token: REFUSED — tên khác đi DNS nhà mạng.
+		if allocKey, useAlloc := dohAllocKey(r); useAlloc {
+			family := dohFamilyForKey(allocKey)
+			cacheKey := fmt.Sprintf("alloc:%s|%s|%d|%d", family, q.name, q.qtype, q.class)
+			if cached := dohCacheGet(cacheKey); cached != nil {
+				_, _ = w.Write(cached)
+				return
+			}
+			if resp := dohForwardWire(query, family); resp != nil {
+				dohCacheSet(cacheKey, resp)
+				_, _ = w.Write(resp)
+				return
+			}
+			servfail := buildDoHWireResponse(query, q, [4]byte{}, false)
+			servfail[3] |= 0x02 // RCODE SERVFAIL — mọi upstream đều lỗi
+			_, _ = w.Write(servfail)
+			return
+		}
 		refused := buildDoHWireResponse(query, q, [4]byte{}, false)
 		refused[3] |= 0x05 // RCODE REFUSED
 		_, _ = w.Write(refused)
@@ -763,7 +937,28 @@ func handleFlyDNS(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(answer)
 		return
 	}
-	// Ngoài allow-list: REFUSED (Status 5) — không còn là open resolver.
+	// Ngoài allow-list: đường token -> forward upstream đã phân bổ (JSON nguyên văn);
+	// đường public -> REFUSED (Status 5) — không phải open resolver.
+	if allocKey, useAlloc := dohAllocKey(r); useAlloc {
+		family := dohFamilyForKey(allocKey)
+		cacheKey := fmt.Sprintf("alloc:%s|%s|%s|1", family, name, qtype)
+		if cached := dohCacheGet(cacheKey); cached != nil {
+			_, _ = w.Write(cached)
+			return
+		}
+		if resp := dohForwardJSON(name, qtype, family); resp != nil {
+			dohCacheSet(cacheKey, resp)
+			_, _ = w.Write(resp)
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"Status": 2, "TC": false, "RD": true, "RA": true, "AD": false, "CD": false,
+			"Question": []any{map[string]any{"name": name, "type": qtype}},
+			"Answer":   []any{},
+			"Comment":  "B1sTeam LocketGold - upstream unavailable",
+		})
+		return
+	}
 	_ = json.NewEncoder(w).Encode(map[string]any{
 		"Status": 5, "TC": false, "RD": true, "RA": true, "AD": false, "CD": false,
 		"Question": []any{map[string]any{"name": name, "type": qtype}},

@@ -6,23 +6,61 @@
  *   - RFC 8484 wire format (`application/dns-message`)
  *   - the JSON API (`application/dns-json`)
  *
- * The worker is never an open resolver: unknown names are resolved through
- * 1.1.1.1 / 1.0.0.1 only, and the allow-list hosts are answered locally.
+ * The public /fly route is never an open resolver (allow-list only, else
+ * REFUSED). Token routes resolve through the per-account upstream family
+ * (Google DNS or Cloudflare malware-blocking 1.1.1.2, IPv4 + IPv6), with
+ * automatic fallback to the other family.
  *
  * @module resolve
  */
 
-/** JSON capable upstream resolvers (Cloudflare 1.1.1.1 / 1.0.0.1). */
-export const UPSTREAM_JSON_ENDPOINTS = Object.freeze([
-  'https://1.1.1.1/dns-query',
-  'https://1.0.0.1/dns-query',
-]);
+/** Pool upstream theo ho: IP literal (IPv4 + IPv6), thu theo thu tu trong mang. */
+export const UPSTREAM_POOLS = Object.freeze({
+  cloudflare: Object.freeze(['1.1.1.2', '1.0.0.2', '2606:4700:4700::1112', '2606:4700:4700::1002']),
+  google: Object.freeze(['8.8.8.8', '8.8.4.4', '2001:4860:4860::8888', '2001:4860:4860::8844']),
+});
 
-/** Wire format capable upstream resolvers. */
-export const UPSTREAM_WIRE_ENDPOINTS = Object.freeze([
-  'https://1.1.1.1/dns-query',
-  'https://1.0.0.1/dns-query',
-]);
+/** JSON capable upstream resolvers (Cloudflare ho mac dinh). */
+export const UPSTREAM_JSON_ENDPOINTS = Object.freeze(wireEndpointsFor('cloudflare'));
+
+/** Wire format capable upstream resolvers (Cloudflare ho mac dinh). */
+export const UPSTREAM_WIRE_ENDPOINTS = Object.freeze(wireEndpointsFor('cloudflare'));
+
+/** FNV-1a 32-bit tren UTF-8 bytes — cung thuat toan voi backend (lib/dnsalloc) va Go proxy. */
+export function stableHash32(input) {
+  const bytes = new TextEncoder().encode(String(input ?? ''));
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < bytes.length; i += 1) {
+    hash ^= bytes[i];
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash >>> 0;
+}
+
+/** Ho upstream co dinh cho 1 khoa phan bo (token segment / userId / IP client). */
+export function familyForKey(key) {
+  return stableHash32(`b1steam:dns-alloc:${String(key ?? '')}`) % 2 === 0 ? 'cloudflare' : 'google';
+}
+
+function hostForIp(ip) {
+  return ip.includes(':') ? `[${ip}]` : ip;
+}
+
+function orderedFamilies(family) {
+  return family === 'google' ? ['google', 'cloudflare'] : ['cloudflare', 'google'];
+}
+
+/** Endpoint wire (RFC 8484) theo thu tu thu: ho phan bo truoc, ho con lai fallback. */
+export function wireEndpointsFor(family) {
+  return orderedFamilies(family).flatMap((f) => UPSTREAM_POOLS[f].map((ip) => `https://${hostForIp(ip)}/dns-query`));
+}
+
+/** Endpoint JSON theo thu tu thu: Cloudflare /dns-query, Google /resolve. */
+export function jsonEndpointsFor(family) {
+  return orderedFamilies(family).flatMap((f) =>
+    UPSTREAM_POOLS[f].map((ip) => (f === 'google' ? `https://${hostForIp(ip)}/resolve` : `https://${hostForIp(ip)}/dns-query`)),
+  );
+}
 
 /** Default TTL of the cached answers (seconds). */
 export const DEFAULT_TTL_SECONDS = 60;
@@ -353,7 +391,8 @@ async function timedFetch(url, options = {}) {
  */
 export async function resolveJson(name, type = 'A', options = {}) {
   const { endpoints = UPSTREAM_JSON_ENDPOINTS, useCache = true } = options || {};
-  const cacheKey = `json:${String(type).toUpperCase()}:${String(name).toLowerCase()}`;
+  // Tach cache theo upstream dau tien: 2 tai khoan khac ho khong dung chung dap an.
+  const cacheKey = `json:${endpoints[0] || ''}:${String(type).toUpperCase()}:${String(name).toLowerCase()}`;
 
   if (useCache) {
     const cached = cacheGet(cacheKey);
@@ -376,35 +415,6 @@ export async function resolveJson(name, type = 'A', options = {}) {
     }
   }
   return null;
-}
-
-/**
- * Resolve a name through the JSON API of an arbitrary DoH server
- * (used by the NextDNS rotation).
- *
- * @param {string} baseUrl e.g. "https://dns.nextdns.io/abc123"
- * @param {string} name
- * @param {string} [type]
- * @param {object} [options]
- * @returns {Promise<object|null>}
- */
-export async function resolveJsonVia(baseUrl, name, type = 'A', options = {}) {
-  const { useCache = true } = options || {};
-  const cacheKey = `via:${baseUrl}:${String(type).toUpperCase()}:${String(name).toLowerCase()}`;
-  if (useCache) {
-    const cached = cacheGet(cacheKey);
-    if (cached) return cached;
-  }
-  try {
-    const url = `${String(baseUrl).replace(/\/+$/, '')}/dns-query?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`;
-    const res = await timedFetch(url, { headers: { Accept: 'application/dns-json' } });
-    if (!res.ok) return null;
-    const answer = normalizeJsonAnswer(await res.json(), name, type);
-    if (useCache) cacheSet(cacheKey, answer);
-    return answer;
-  } catch (_err) {
-    return null;
-  }
 }
 
 /**

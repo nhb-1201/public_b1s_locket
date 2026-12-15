@@ -5,21 +5,14 @@ workers_dev = true
 
 # ---------------------------------------------------------------------------
 # B1sTeam — LocketGold (Free)
-# DoH worker: /fly/dns-query (allow-list + Fly.io MITM proxy) and
-# /<nextdnsProfileId>/dns-query (per user NextDNS profile).
+# DoH worker: /fly/dns-query (allow-list + Fly.io MITM proxy, public) và
+# /<segment>/dns-query (token theo tài khoản — phân bổ Google/Cloudflare).
 # ---------------------------------------------------------------------------
 
 [vars]
 # IP của Fly.io MITM — KHÔNG commit IP thật vào repo công khai.
 # Đặt giá trị thật bằng: npx wrangler secret put FLY_PROXY_IP
 # (KHÔNG khai FLY_PROXY_IP trong [vars] — trùng binding secret sẽ lỗi 10053.)
-# Share of the traffic that is served by a per user NextDNS profile.
-ROTATION_RATIO = "0.8"
-# Base URL of the NextDNS resolver.
-NEXTDNS_BASE = "https://dns.nextdns.io"
-# Comma separated list of NextDNS profile ids used by the rotation.
-# Example: NEXTDNS_POOL = "abc123,def456"
-NEXTDNS_POOL = ""
 
 [observability.logs]
 enabled = true
